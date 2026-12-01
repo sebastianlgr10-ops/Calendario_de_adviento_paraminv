@@ -1,0 +1,2076 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f0e6d5">
+  <title>Un diciembre para ti</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f0e6d5%22/><path d=%22M13 29h38v25H13z%22 fill=%22%23a33d4b%22/><path d=%22M10 22h44v10H10z%22 fill=%22%23a7864f%22/><path d=%22M28 22h8v32h-8z%22 fill=%22%23d9c49a%22/><path d=%22M32 22c-13 0-19-2-17-10 2-7 12-4 17 10Zm0 0c13 0 19-2 17-10-2-7-12-4-17 10Z%22 fill=%22%23853442%22 stroke=%22%23d9c49a%22 stroke-width=%223%22 stroke-linejoin=%22round%22/></svg>">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #244735;
+      --muted: #596c59;
+      --cream: #f0e6d5;
+      --paper: #faf6ef;
+      --rose: #a33d4b;
+      --coral: #853442;
+      --gold: #a7864f;
+      --green: #315b46;
+      --shadow: 0 18px 48px #24473520;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 12% 9%, #ffe1d2 0, transparent 26rem),
+        radial-gradient(ellipse at 90% 28%, #fff0bd 0, transparent 28rem),
+        linear-gradient(145deg, #fff8e9, #fff2e8 55%, #ffefdc);
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 72px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #875047;
+      font-size: .9rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid #f1d0a8;
+      border-radius: 13px;
+      background: #fffaf0;
+      font-size: 1.2rem;
+    }
+
+    .top-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .utility-button {
+      min-height: 42px;
+      padding: 9px 14px;
+      border: 1px solid #e8cdb5;
+      border-radius: 999px;
+      background: #fffaf2d9;
+      color: #684448;
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .utility-button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #874d361c; }
+    .utility-button.primary { border-color: #b94a55; background: #b94a55; color: white; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid #f0d7b8;
+      border-radius: 28px;
+      background: linear-gradient(115deg, #fffdf7f2, #fff5e5e8);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 24%;
+      bottom: -85px;
+      width: 210px;
+      height: 210px;
+      border: 1px solid #e8c67d55;
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #b26051;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 640px;
+      margin: 0;
+      color: #63373a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      margin: 17px 0 0;
+      color: #775a58;
+      font-size: clamp(.98rem, 1.5vw, 1.08rem);
+      line-height: 1.7;
+    }
+
+    .progress-card {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 156px;
+      aspect-ratio: 1;
+      align-content: center;
+      justify-items: center;
+      border: 1px solid #efcc9d;
+      border-radius: 50%;
+      background: #fff9ec;
+      box-shadow: 0 8px 26px #8d5b3020, inset 0 0 0 7px #fff3dc;
+      text-align: center;
+    }
+
+    .progress-number { color: #b44f55; font-family: Georgia, serif; font-size: 2.8rem; line-height: 1; }
+    .progress-label { margin-top: 8px; color: #725453; font-size: .78rem; font-weight: 700; line-height: 1.4; }
+
+    .season-note {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 22px 4px 15px;
+      color: #775c57;
+      font-size: .9rem;
+    }
+
+    .season-note .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px #dce8d9; }
+    .season-note strong { color: #5c403e; }
+
+    .calendar-board {
+      position: relative;
+      padding: clamp(18px, 3.5vw, 36px);
+      border: 1px solid #e8d1b3;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 18% 22%, #dfc19b2a 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 65%, #dfc19b26 0 1px, transparent 2px),
+        linear-gradient(135deg, #f8eedc, #f6e8d4);
+      background-size: 17px 17px, 23px 23px, auto;
+      box-shadow: 0 12px 32px #654c3020, inset 0 0 0 5px #fff9ee99;
+    }
+
+    .board-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 22px;
+    }
+
+    .board-heading h2 {
+      margin: 0;
+      color: #674346;
+      font-family: Georgia, serif;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 500;
+    }
+
+    .board-heading p { margin: 5px 0 0; color: #866c60; font-size: .88rem; }
+    .board-heading .season-year { color: #a45b50; font-size: .85rem; font-weight: 800; }
+
+    .gift-grid {
+      display: grid;
+      grid-auto-flow: dense;
+      grid-auto-rows: 104px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(11px, 2vw, 20px);
+      align-items: stretch;
+    }
+
+    .gift {
+      --wrap: #d76a68;
+      --wrap-dark: #b94f58;
+      --ribbon: #f4cb70;
+      position: relative;
+      isolation: isolate;
+      grid-column: span 1;
+      grid-row: span 1;
+      min-width: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid #94534655;
+      border-radius: 7px 7px 11px 11px;
+      background: var(--wrap);
+      box-shadow: 0 7px 0 var(--wrap-dark), 0 12px 18px #583c3028;
+      color: #fffdf4;
+      cursor: pointer;
+      transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+    }
+
+    .gift:nth-child(5n + 2) { --wrap: #e5a84e; --wrap-dark: #bf8137; --ribbon: #fff0bd; }
+    .gift:nth-child(5n + 3) { --wrap: #b96669; --wrap-dark: #91484f; --ribbon: #f5d894; }
+    .gift:nth-child(5n + 4) { --wrap: #718969; --wrap-dark: #526b55; --ribbon: #f4d184; }
+    .gift:nth-child(5n) { --wrap: #e47e5e; --wrap-dark: #bd5f49; --ribbon: #ffe3a2; }
+
+    .gift.size-wide { grid-column: span 2; }
+    .gift.size-tall { grid-row: span 2; }
+    .gift.size-large { grid-column: span 2; grid-row: span 2; }
+
+    .gift::before, .gift::after {
+      position: absolute;
+      z-index: -1;
+      background: var(--ribbon);
+      content: "";
+      opacity: .94;
+    }
+
+    .gift::before { top: 0; bottom: 0; left: 47%; width: 15%; }
+    .gift::after { top: 41%; right: 0; left: 0; height: 17%; }
+    .gift.opened::before, .gift.opened::after { display: none; }
+
+    .gift-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      text-shadow: 0 1px 2px #4e28284a;
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 1;
+      top: 7px;
+      left: 50%;
+      width: 36px;
+      height: 19px;
+      transform: translateX(-50%);
+    }
+
+    .gift-bow::before, .gift-bow::after {
+      position: absolute;
+      top: 2px;
+      width: 19px;
+      height: 13px;
+      border: 2px solid #fff4d8;
+      border-radius: 80% 30% 80% 30%;
+      background: var(--ribbon);
+      content: "";
+    }
+
+    .gift-bow::before { left: 0; transform: rotate(22deg); }
+    .gift-bow::after { right: 0; transform: scaleX(-1) rotate(22deg); }
+    .gift-day { font-family: Georgia, serif; font-size: clamp(1.65rem, 3.7vw, 2.5rem); font-weight: 700; line-height: 1; }
+    .gift-hint { margin-top: 8px; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+    .gift-lock { position: absolute; right: 9px; bottom: 8px; font-size: .8rem; filter: drop-shadow(0 1px 1px #492c2c88); }
+    .gift.opened { filter: saturate(.72); }
+    .gift.opened {
+      overflow: hidden;
+      border: 1px solid #bcae9e;
+      background: linear-gradient(145deg, #f8f6f0, #d8d1c6);
+      box-shadow: inset 0 0 0 3px #ffffff80, 0 6px 12px #583c3028;
+      color: #5e403b;
+    }
+    .gift-opened-art { position: absolute; inset: 5px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .opened-lid {
+      position: relative;
+      flex: 0 0 34%;
+      height: 74%;
+      transform: perspective(100px) rotateY(-12deg) rotate(-8deg);
+      border: 2px solid #f9f4e8;
+      background: linear-gradient(105deg, #f7f5ee 0 43%, var(--wrap) 44% 57%, #e8e4dc 58%);
+      box-shadow: -3px 4px 7px #39271e47;
+    }
+    .opened-lid::before, .opened-lid::after { position: absolute; content: ""; background: var(--ribbon); }
+    .opened-lid::before { top: 0; bottom: 0; left: 44%; width: 15%; }
+    .opened-lid::after { top: 44%; right: 0; left: 0; height: 15%; }
+    .opened-lid-bow {
+      position: absolute;
+      z-index: 1;
+      top: 35%;
+      left: 29%;
+      width: 25px;
+      height: 15px;
+      border: 3px solid var(--ribbon);
+      border-radius: 70% 30%;
+      filter: drop-shadow(0 1px 1px #492c2c66);
+      transform: rotate(-18deg);
+    }
+    .opened-lid-bow::after {
+      position: absolute;
+      top: 1px;
+      left: 8px;
+      width: 14px;
+      height: 11px;
+      border: 3px solid var(--ribbon);
+      border-radius: 30% 70%;
+      content: "";
+    }
+    .opened-box {
+      position: relative;
+      flex: 1;
+      height: 78%;
+      padding: 5px;
+      border: 3px solid #f7f3e8;
+      background: linear-gradient(145deg, var(--wrap) 0 18%, #d7c3a9 19% 23%, #f7f3e8 24% 100%);
+      box-shadow: inset 0 0 0 2px #c4b5a2, 2px 4px 7px #39271e38;
+    }
+    .opened-box-inner {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #d5c9b8;
+      background: linear-gradient(145deg, #d9d7d1, #fffdf8 64%, #e7e1d7);
+      box-shadow: inset 0 5px 12px #4e3b2e30;
+    }
+    .opened-preview {
+      max-width: 90%;
+      padding: 3px 5px;
+      border: 1px solid #e4d4b8;
+      border-radius: 4px;
+      background: #fffaf0e8;
+      color: #69464a;
+      font-size: clamp(.42rem, .8vw, .62rem);
+      font-weight: 800;
+      line-height: 1.15;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      text-align: center;
+      text-shadow: none;
+    }
+    .opened-preview-image { max-width: 100%; max-height: 100%; object-fit: cover; }
+    .gift.opened .gift-opened-art { gap: 3px; }
+    .gift.opened .opened-lid { flex-basis: 31%; height: 66%; }
+    .gift.opened .opened-box { height: 70%; min-width: 0; padding: 3px; border-width: 2px; }
+    .gift.opened .opened-preview { max-width: 94%; padding: 2px 3px; font-size: clamp(.42rem, .68vw, .56rem); }
+    .gift.opened.size-wide .gift-opened-art { inset: 6px 9px; gap: 7px; }
+    .gift.opened.size-wide .opened-lid { flex-basis: 25%; height: 62%; }
+    .gift.opened.size-wide .opened-box { height: 74%; }
+    .gift.opened.size-wide .opened-preview { line-clamp: 3; -webkit-line-clamp: 3; font-size: clamp(.48rem, .8vw, .68rem); }
+    .gift.opened.size-tall .gift-opened-art { inset: 5px 8px 25px; flex-direction: column; gap: 3px; }
+    .gift.opened.size-tall .opened-lid { flex: 0 0 27%; width: 63%; height: 27%; transform: perspective(100px) rotateX(10deg) rotate(-4deg); }
+    .gift.opened.size-tall .opened-box { flex: 1 1 auto; width: 86%; height: auto; }
+    .gift.opened.size-tall .opened-preview { max-width: 96%; font-size: clamp(.48rem, 1.8vw, .64rem); }
+    .gift.opened.size-large .gift-opened-art { inset: 8px; gap: 8px; }
+    .gift.opened.size-large .opened-lid { flex-basis: 32%; height: 78%; }
+    .gift.opened.size-large .opened-box { height: 84%; padding: 6px; border-width: 3px; }
+    .gift.opened.size-large .opened-preview { max-width: 88%; padding: 5px 8px; line-clamp: 4; -webkit-line-clamp: 4; font-size: clamp(.62rem, 1vw, .82rem); }
+    .gift.opened .gift-bow { display: none; }
+    .gift.opened .gift-inner {
+      inset: auto 4px 4px auto;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid #fff9;
+      border-radius: 50%;
+      background: #fffaf0e8;
+      color: #674346;
+      text-shadow: none;
+    }
+    .gift.opened .gift-day { font: 800 .7rem/1 "Trebuchet MS", "Segoe UI", sans-serif; }
+    .gift.opened .gift-hint, .gift.opened .gift-inner::after { display: none; }
+    .gift.just-opened::before {
+      animation: ribbon-flash .7s ease-out;
+    }
+    .gift.just-opened {
+      z-index: 4;
+      animation: gift-open .9s cubic-bezier(.16,.85,.25,1);
+    }
+    .gift.just-opened .gift-bow {
+      animation: bow-pop .72s cubic-bezier(.2,.9,.2,1) forwards;
+    }
+    @keyframes gift-open {
+      0% { transform: scale(.88) rotate(-4deg); filter: brightness(1); }
+      26% { transform: scale(1.12) rotate(3deg); box-shadow: 0 10px 0 var(--wrap-dark), 0 0 40px #fff2a7; filter: brightness(1.35); }
+      52% { transform: scale(1.04) rotate(-2deg); }
+      76% { transform: scale(1.08) rotate(1deg); }
+      100% { transform: scale(1) rotate(0); filter: saturate(.85); }
+    }
+    @keyframes bow-pop {
+      0% { transform: translateX(-50%) translateY(0) scale(1) rotate(0); opacity: 1; }
+      55% { transform: translateX(-50%) translateY(-24px) scale(1.35) rotate(-12deg); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(-38px) scale(.7) rotate(-24deg); opacity: 0; }
+    }
+    @keyframes ribbon-flash {
+      0% { filter: brightness(1); }
+      45% { filter: brightness(1.9); }
+      100% { filter: brightness(1); }
+    }
+    .gift:disabled { cursor: not-allowed; filter: saturate(.7) brightness(.93); }
+    .gift:not(:disabled):hover { z-index: 2; transform: translateY(-5px) rotate(-1deg); box-shadow: 0 11px 0 var(--wrap-dark), 0 19px 24px #583c3033; }
+    .gift:focus-visible, .utility-button:focus-visible, .modal button:focus-visible, .modal input:focus-visible, .modal textarea:focus-visible, .modal select:focus-visible {
+      outline: 3px solid #754fba;
+      outline-offset: 3px;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin: 23px 0 0;
+      color: #896f65;
+      font-family: Georgia, serif;
+      font-size: .95rem;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      overflow-y: auto;
+      padding: 20px;
+      place-items: center;
+      background: #3e292b99;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-card {
+      position: relative;
+      width: min(560px, 100%);
+      max-height: min(90vh, 900px);
+      overflow-y: auto;
+      padding: clamp(25px, 5vw, 40px);
+      border: 1px solid #efcfaa;
+      border-radius: 24px;
+      background: #fffaf1;
+      box-shadow: 0 24px 70px #2c191b66;
+    }
+    .modal.gift-opened .modal-card {
+      animation: surprise-reveal .82s cubic-bezier(.16,.85,.25,1) both;
+    }
+    .modal.gift-opened .modal-card::before {
+      position: absolute;
+      z-index: 0;
+      inset: -18px;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 8% 15%, #ffe67d 0 3px, transparent 4px),
+        radial-gradient(circle at 91% 22%, #f17871 0 3px, transparent 4px),
+        radial-gradient(circle at 12% 83%, #8ecf91 0 3px, transparent 4px),
+        radial-gradient(circle at 88% 78%, #8bd9e4 0 3px, transparent 4px),
+        radial-gradient(ellipse at center, #ffe27d33, transparent 65%);
+      content: "";
+      pointer-events: none;
+      animation: surprise-sparkle .82s ease-out both;
+    }
+    @keyframes surprise-reveal {
+      0% { transform: translateY(28px) scale(.78) rotate(-3deg); opacity: 0; filter: brightness(1.7); }
+      58% { transform: translateY(-5px) scale(1.035) rotate(1deg); opacity: 1; }
+      78% { transform: translateY(2px) scale(.99) rotate(-.4deg); }
+      100% { transform: translateY(0) scale(1) rotate(0); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes surprise-sparkle {
+      0% { opacity: 0; transform: scale(.75); }
+      35% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 0; transform: scale(1.15); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid #ead3bc;
+      border-radius: 50%;
+      background: #fffdf7;
+      cursor: pointer;
+      font-size: 1.15rem;
+    }
+
+    .modal-kicker { margin: 0 45px 8px 0; color: #bd6555; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .modal h2 { margin: 0 40px 12px 0; color: #63373a; font-family: Georgia, serif; font-size: clamp(1.75rem, 5vw, 2.35rem); font-weight: 500; line-height: 1.12; }
+    .modal-content { color: #705454; line-height: 1.75; white-space: pre-wrap; }
+    .modal-media { display: block; width: 100%; max-height: 360px; margin: 18px 0; border-radius: 14px; object-fit: contain; background: #f6eadb; }
+    audio.modal-media { width: 100%; }
+    .modal-action {
+      display: inline-flex;
+      min-height: 45px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #b94a55;
+      color: white;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .christmas-cabin {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      margin-top: 34px;
+      border: 1px solid #e7cfad;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 12% 18%, #fff 0 2px, transparent 3px),
+        radial-gradient(circle at 82% 12%, #fff 0 1.5px, transparent 3px),
+        linear-gradient(180deg, #b9d9df 0 58%, #f7f1df 58% 72%, #edf3ef 72%);
+      background-size: 80px 80px, 54px 54px, auto;
+      box-shadow: var(--shadow);
+    }
+    .cabin-snow {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 30%;
+      background: linear-gradient(160deg, transparent 20%, #fffaf0 21% 100%);
+    }
+    .cabin-house {
+      position: absolute;
+      z-index: 2;
+      bottom: 120px;
+      left: 50%;
+      width: 310px;
+      height: 245px;
+      transform: translateX(-50%);
+      border: 10px solid #fffaf0;
+      border-radius: 14px 14px 6px 6px;
+      background:
+        repeating-linear-gradient(0deg, #9f5d45 0 24px, #b97354 24px 48px);
+      box-shadow: 0 18px 30px #5f4b4226;
+    }
+    .cabin-roof {
+      position: absolute;
+      z-index: 3;
+      top: -92px;
+      left: -34px;
+      width: 358px;
+      height: 105px;
+      transform: rotate(-1deg);
+      clip-path: polygon(50% 0, 100% 82%, 94% 100%, 6% 100%, 0 82%);
+      background: #c8504c;
+      box-shadow: inset 0 -18px 0 #fff3dc;
+    }
+    .cabin-roof::after {
+      position: absolute;
+      right: 28px;
+      bottom: 12px;
+      left: 28px;
+      height: 7px;
+      border-radius: 20px;
+      background: repeating-linear-gradient(90deg, #fff7e6 0 18px, #dce9b2 18px 26px);
+      content: "";
+    }
+    .cabin-door {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 76px;
+      height: 118px;
+      transform: translateX(-50%);
+      border: 7px solid #f5dfb7;
+      border-bottom: 0;
+      border-radius: 38px 38px 0 0;
+      background: linear-gradient(135deg, #6d3d38, #4e3031);
+    }
+    .cabin-door::after {
+      position: absolute;
+      top: 58px;
+      right: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #efbd58;
+      content: "";
+    }
+    .cabin-window {
+      position: absolute;
+      top: 68px;
+      width: 58px;
+      height: 58px;
+      border: 7px solid #f6dfb2;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff4a8 0 18%, #eebc63 19% 38%, #9bd1d4 39%);
+      box-shadow: 0 0 20px #fff2a4;
+    }
+    .cabin-window.left { left: 34px; }
+    .cabin-window.right { right: 34px; }
+    .cabin-chimney {
+      position: absolute;
+      z-index: 2;
+      top: -119px;
+      right: 48px;
+      width: 42px;
+      height: 82px;
+      border: 6px solid #fff0d2;
+      background: #81504a;
+    }
+    .cabin-copy {
+      position: absolute;
+      z-index: 5;
+      top: 28px;
+      left: 28px;
+      max-width: 310px;
+      padding: 18px 20px;
+      border: 1px solid #f1d6ae;
+      border-radius: 18px;
+      background: #fffaf1e8;
+      box-shadow: 0 10px 24px #61798520;
+    }
+    .cabin-copy h2 { margin: 0 0 6px; color: #63373a; font-family: Georgia, serif; font-size: clamp(1.45rem, 4vw, 2.1rem); }
+    .cabin-copy p { margin: 0 0 14px; color: #755c58; line-height: 1.55; }
+    .cabin-gifts {
+      position: absolute;
+      z-index: 4;
+      right: 8%;
+      bottom: 54px;
+      display: flex;
+      align-items: end;
+      gap: 12px;
+    }
+    .mini-gift {
+      width: 58px;
+      height: 48px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, transparent 43%, #ffe3a2 43% 58%, transparent 58%), #bd5f66;
+      box-shadow: 0 8px 0 #93454c;
+    }
+    .mini-gift:nth-child(2) { width: 72px; height: 62px; background: linear-gradient(90deg, transparent 43%, #fff0bd 43% 58%, transparent 58%), #718969; box-shadow: 0 8px 0 #526b55; }
+    .mini-gift:nth-child(3) { width: 46px; height: 38px; background: linear-gradient(90deg, transparent 43%, #fff4d8 43% 58%, transparent 58%), #e5a84e; box-shadow: 0 8px 0 #bf8137; }
+    .letter-form { display: grid; gap: 12px; margin-top: 16px; }
+    .letter-form label { display: grid; gap: 7px; color: #624548; font-size: .88rem; font-weight: 800; }
+    .letter-form input, .letter-form textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddc4af;
+      border-radius: 10px;
+      background: #fffefa;
+      color: #4d3537;
+    }
+    .letter-form textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
+    .letter-error { min-height: 1.2em; margin: 0; color: #a1303d; font-size: .85rem; }
+
+    .garland-divider {
+      display: none;
+    }
+    .garland-divider.is-visible { opacity: 1; transform: translateY(0); }
+    .garland-divider svg { width: 100%; height: clamp(190px, 24vw, 260px); overflow: visible; }
+    .garland-wire-back { fill: none; stroke: #102b20; stroke-width: 12; stroke-linecap: round; }
+    .pine-canopy {
+      fill: none;
+      stroke: url(#pine-gradient);
+      stroke-width: 34;
+      stroke-linecap: round;
+      filter: drop-shadow(0 5px 3px #1e3b2b55);
+    }
+    .garland-wire { fill: none; stroke: #27382b; stroke-width: 4; stroke-linecap: round; }
+    .pine-stem { fill: none; stroke: #244b32; stroke-width: 9; stroke-linecap: round; }
+    .pine-needle {
+      fill: none;
+      stroke: url(#pine-gradient);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+    .pine-needle.highlight { stroke: #547a4a; stroke-width: 3; }
+    .lamp-wire { fill: none; stroke: #19221e; stroke-width: 3; }
+    .lamp-cap { fill: #242927; stroke: #101715; stroke-width: 2; }
+    .lamp-bulb {
+      fill: var(--bulb-color, url(#bulb-gradient));
+      stroke: var(--bulb-outline, #fff0b0);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 7px var(--bulb-glow, #ffd366)) drop-shadow(0 0 16px var(--bulb-glow, #ffbd4a));
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: bulb-swing 2.8s ease-in-out infinite alternate, bulb-glow 1.8s ease-in-out infinite alternate;
+    }
+    .lamp.red { --bulb-color: #ff5155; --bulb-glow: #ff3039; --bulb-outline: #ffd7b3; }
+    .lamp.gold { --bulb-color: #ffd34e; --bulb-glow: #ffca36; --bulb-outline: #fff1ae; }
+    .lamp.blue { --bulb-color: #52ddff; --bulb-glow: #25c9ff; --bulb-outline: #d3faff; }
+    .lamp.green { --bulb-color: #68ef82; --bulb-glow: #38e35d; --bulb-outline: #dbffe0; }
+    .lamp.violet { --bulb-color: #c97cff; --bulb-glow: #a64cff; --bulb-outline: #f5dcff; }
+    .lamp:nth-of-type(2n) .lamp-bulb { animation-delay: -.6s, -.4s; }
+    .lamp:nth-of-type(3n) .lamp-bulb { animation-delay: -1.1s, -.9s; }
+    .lamp-highlight { fill: #fffce5; opacity: .85; }
+    .lamp-bulb { transform: scale(2.4); }
+    @keyframes bulb-swing { to { transform: scale(2.4) rotate(4deg); } }
+    @keyframes bulb-glow {
+      from { opacity: .78; }
+      to { opacity: 1; filter: drop-shadow(0 0 10px var(--bulb-glow)) drop-shadow(0 0 24px var(--bulb-glow)); }
+    }
+    .christmas-cabin {
+      min-height: 700px;
+      border-color: #a9cad3;
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 50% 42%, #f6cc8340 0 10%, transparent 44%),
+        linear-gradient(180deg, #10243d 0%, #224665 48%, #b8d7dc 78%, #f8fbf2 79%);
+      box-shadow: 0 24px 60px #253c533b;
+      opacity: 0;
+      transform: translateY(36px) scale(.985);
+      transition: opacity 1.25s ease, transform 1.25s cubic-bezier(.2,.8,.2,1), min-height .8s ease;
+    }
+    .christmas-cabin.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+    .christmas-cabin.entered {
+      min-height: clamp(360px, calc((100vw - 160px) * .5625 + 104px), 780px);
+    }
+    .christmas-cabin::before, .christmas-cabin::after {
+      position: absolute;
+      z-index: 6;
+      top: -30px;
+      left: 4%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 70px 95px #fff, 180px 35px #fff, 290px 160px #fff, 390px 70px #fff, 510px 25px #fff, 630px 130px #fff, 750px 65px #fff, 870px 175px #fff, 970px 40px #fff, 1060px 115px #fff;
+      content: "";
+      pointer-events: none;
+      animation: cabin-snowfall 9s linear infinite;
+    }
+    .christmas-cabin::after { left: 28%; animation-delay: -4.5s; opacity: .7; }
+    @keyframes cabin-snowfall {
+      to { transform: translate3d(35px, 760px, 0); }
+    }
+    .cabin-snow {
+      z-index: 1;
+      height: 36%;
+      background:
+        radial-gradient(ellipse at 18% 80%, #fff 0 22%, transparent 23%),
+        radial-gradient(ellipse at 82% 86%, #f9fffb 0 28%, transparent 29%),
+        linear-gradient(180deg, transparent 0 15%, #e6f0ed 16%, #fff 85%);
+    }
+    .cabin-copy {
+      z-index: 8;
+      top: 20px;
+      left: 20px;
+      width: min(245px, calc(100% - 40px));
+      max-width: none;
+      padding: 12px 14px;
+      border: 2px solid #e8c77d;
+      background: #fff8e9ed;
+      text-align: left;
+    }
+    .cabin-copy h2 { margin-bottom: 5px; color: #28523e; font-size: clamp(1.05rem, 2.2vw, 1.35rem); }
+    .cabin-copy p { margin-bottom: 0; font-size: .82rem; line-height: 1.35; }
+    .cabin-status { margin-top: 7px !important; color: #8b3c3e !important; font-size: .74rem !important; font-weight: 800; }
+    .christmas-cabin.is-unlocked .cabin-status { color: #3e7046 !important; }
+    .cabin-house {
+      bottom: 116px;
+      width: min(580px, 96%);
+      height: 370px;
+      border: 0;
+      border-radius: 0;
+      background:
+        repeating-linear-gradient(0deg, #704638 0 22px, #89563d 22px 44px, #9b6244 44px 48px);
+      box-shadow: 0 25px 38px #12283a66, inset 0 0 0 12px #50352f;
+      transition: transform .9s ease, opacity .8s ease;
+    }
+    .cabin-house::before {
+      position: absolute;
+      z-index: 4;
+      top: -158px;
+      left: -9%;
+      width: 118%;
+      height: 185px;
+      clip-path: polygon(50% 0, 100% 85%, 94% 100%, 6% 100%, 0 85%);
+      background:
+        linear-gradient(180deg, #f8ffff 0 12%, transparent 13%),
+        repeating-linear-gradient(165deg, #263d39 0 22px, #35584a 22px 44px, #47704f 44px 48px);
+      filter: drop-shadow(0 14px 0 #e7f2ef) drop-shadow(0 20px 10px #172a3c66);
+      content: "";
+    }
+    .cabin-roof {
+      z-index: 5;
+      top: -130px;
+      left: 4%;
+      width: 92%;
+      height: 145px;
+      transform: none;
+      clip-path: polygon(50% 0, 100% 86%, 96% 100%, 4% 100%, 0 86%);
+      background: linear-gradient(180deg, #eaf5f2 0 16%, #4f342d 17% 23%, #b04442 24% 100%);
+      box-shadow: inset 0 -16px 0 #fff8e5;
+    }
+    .cabin-roof::after {
+      right: 8%;
+      bottom: 11px;
+      left: 8%;
+      height: 9px;
+      background: repeating-linear-gradient(90deg, #fdf2d1 0 26px, #d74f47 26px 34px, #fdf2d1 34px 60px);
+      box-shadow: 0 0 14px #ffe38c;
+    }
+    .cabin-house .cabin-chimney {
+      z-index: 3;
+      top: -155px;
+      right: 14%;
+      width: 58px;
+      height: 120px;
+      border: 8px solid #e6dac1;
+      background: repeating-linear-gradient(0deg, #8a4938 0 23px, #b05d47 23px 46px);
+      box-shadow: 5px 8px 10px #142b3c66;
+    }
+    .cabin-house .cabin-window {
+      z-index: 5;
+      top: 90px;
+      width: 82px;
+      height: 92px;
+      border: 9px solid #e9d2a7;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, transparent 46%, #e9d2a7 46% 54%, transparent 54%),
+        linear-gradient(0deg, transparent 46%, #e9d2a7 46% 54%, transparent 54%),
+        linear-gradient(135deg, #ffedaa, #ed9b4e);
+      box-shadow: 0 0 34px #ffd36f, inset 0 0 15px #fff2aa;
+      animation: window-glow 2.8s ease-in-out infinite alternate;
+    }
+    .cabin-house .cabin-window.left { left: 9%; }
+    .cabin-house .cabin-window.right { right: 9%; }
+    @keyframes window-glow { to { box-shadow: 0 0 55px #ffda7c, inset 0 0 23px #fff8cf; } }
+    .cabin-house .cabin-door {
+      z-index: 6;
+      width: 98px;
+      height: 168px;
+      border: 9px solid #e9d2a7;
+      border-bottom: 0;
+      border-radius: 48px 48px 0 0;
+      background:
+        linear-gradient(90deg, transparent 46%, #9d7043 46% 53%, transparent 53%),
+        linear-gradient(0deg, transparent 46%, #9d7043 46% 53%, transparent 53%),
+        linear-gradient(135deg, #50342e, #754535);
+      box-shadow: inset 0 0 22px #241715, 0 6px 12px #152b3c77;
+      cursor: pointer;
+      transition: transform .7s ease, filter .3s ease;
+    }
+    .cabin-house .cabin-door:hover { filter: brightness(1.2); transform: translateX(-50%) perspective(600px) rotateY(-9deg); }
+    .cabin-house .cabin-door:disabled { cursor: not-allowed; filter: grayscale(.65) brightness(.72); }
+    .cabin-door::after { top: 82px; right: 11px; width: 12px; height: 12px; box-shadow: 0 0 10px #ffd86c; }
+    .cabin-garland {
+      position: absolute;
+      z-index: 7;
+      top: 16px;
+      right: 8%;
+      left: 8%;
+      height: 85px;
+      border-top: 6px solid #294c37;
+      border-radius: 0 0 50% 50%;
+      pointer-events: none;
+    }
+    .cabin-garland::before {
+      position: absolute;
+      inset: -2px 0 auto;
+      height: 24px;
+      background: radial-gradient(circle, #f84c4c 0 5px, transparent 6px) 0 0 / 58px 24px,
+        radial-gradient(circle, #ffdc61 0 5px, transparent 6px) 29px 11px / 58px 24px,
+        radial-gradient(circle, #60d9ed 0 5px, transparent 6px) 14px 14px / 82px 24px;
+      content: "";
+      animation: garland-glow 1.1s steps(2, end) infinite alternate;
+    }
+    @keyframes garland-glow { to { filter: brightness(1.7) drop-shadow(0 0 6px #fff); } }
+    .cabin-wreath {
+      position: absolute;
+      z-index: 7;
+      top: 93px;
+      left: 50%;
+      width: 58px;
+      height: 58px;
+      transform: translateX(-50%);
+      border: 11px dotted #3a7b45;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #8f3a34, 0 0 16px #f4d276;
+      pointer-events: none;
+    }
+    .cabin-wreath::after {
+      position: absolute;
+      top: -17px;
+      left: 12px;
+      width: 25px;
+      height: 15px;
+      background: #c83d42;
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 75% 100%, 50% 63%, 25% 100%);
+      content: "";
+    }
+    .cabin-house .cabin-door .door-label {
+      position: absolute;
+      bottom: -34px;
+      left: 50%;
+      width: 180px;
+      transform: translateX(-50%);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      text-shadow: 0 2px 6px #10243d;
+    }
+    .cabin-gifts { display: none; }
+    .cabin-interior {
+      position: absolute;
+      z-index: 12;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      background: #180e13;
+      transition: opacity .9s ease .25s, visibility 0s linear 1.15s;
+    }
+    .christmas-cabin.entered .cabin-interior { opacity: 1; visibility: visible; transition-delay: .1s, 0s; }
+    .christmas-cabin.entered .cabin-house { transform: translateX(-50%) scale(.86); opacity: 0; pointer-events: none; }
+    .christmas-cabin.entered .cabin-copy { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+    .interior-room {
+      position: relative;
+      width: min(100%, 1100px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 9px solid #28171b;
+      background: #160e18;
+      box-shadow: 0 0 55px #ffb84c38, 0 20px 60px #0009;
+      image-rendering: pixelated;
+      animation: room-arrive .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes room-arrive { from { transform: scale(.9); filter: brightness(.4); } to { transform: scale(1); filter: brightness(1); } }
+    .letter-entry {
+      position: absolute;
+      z-index: 8;
+      right: 12px;
+      bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: calc(100% - 24px);
+    }
+    .cabin-exit {
+      position: absolute;
+      z-index: 14;
+      top: 12px;
+      right: 12px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border: 1px solid #f3d48a;
+      border-radius: 999px;
+      background: #fff8e9ed;
+      box-shadow: 0 5px 16px #0006;
+      color: #63373a;
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .cabin-exit:hover { background: #fff; }
+    .letter-entry .utility-button { min-height: 38px; padding: 7px 12px; border: 2px solid #ffd66b; background: #b7363f; box-shadow: 0 0 18px #ffcb5b88; font-size: .78rem; }
+    .letter-entry .read-letter-button { border-color: #e8d7a2; background: #fff8e9ed; box-shadow: 0 0 14px #ffcb5b55; color: #63373a; }
+    .christmas-cabin.entered .letter-entry { animation: letter-appear .8s ease .8s both; }
+    @keyframes letter-appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 700px) {
+      .christmas-cabin { min-height: 590px; }
+      .christmas-cabin.entered { min-height: clamp(220px, calc((100vw - 44px) * .5625 + 28px), 420px); }
+      .cabin-copy { top: 12px; left: 12px; width: min(220px, calc(100% - 24px)); padding: 10px 11px; }
+      .cabin-copy h2 { font-size: 1.08rem; }
+      .cabin-copy p { font-size: .72rem; }
+      .cabin-status { font-size: .66rem !important; }
+      .cabin-house { bottom: 95px; transform: translateX(-50%) scale(.78); transform-origin: bottom center; }
+      .christmas-cabin.entered .cabin-house { transform: translateX(-50%) scale(.68); }
+      .cabin-interior { padding: 12px; }
+      .interior-room { width: 100%; aspect-ratio: 16 / 9; border-width: 5px; }
+      .letter-entry { right: 7px; bottom: 7px; gap: 5px; }
+      .cabin-exit { top: 8px; right: 8px; min-height: 34px; padding: 6px 10px; font-size: .72rem; }
+      .letter-entry .utility-button { min-height: 33px; min-width: 0; padding: 6px 9px; font-size: .65rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .christmas-cabin, .christmas-cabin *, .garland-divider * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(420px, calc(100% - 40px));
+      padding: 13px 18px;
+      border: 1px solid #d7bc8c;
+      border-radius: 12px;
+      background: #fff9e9;
+      box-shadow: var(--shadow);
+      color: #664349;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .page::before, .page::after { display: none; }
+      .hero { grid-template-columns: minmax(0, 1fr) auto; gap: 15px; padding: 28px; }
+      .progress-card { width: 118px; }
+      .progress-number { font-size: 2.3rem; }
+      .gift-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 92px; }
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 44px, 480px); padding-top: 16px; }
+      .topbar { align-items: flex-start; margin-bottom: 19px; }
+      .brand { gap: 7px; font-size: .7rem; }
+      .brand-mark { width: 33px; height: 33px; }
+      .top-actions { justify-content: flex-end; gap: 6px; }
+      .utility-button { min-height: 37px; padding: 7px 10px; font-size: .78rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 19px; padding: 25px 22px; border-radius: 22px; }
+      .progress-card { position: absolute; top: 20px; right: 19px; width: 78px; box-shadow: inset 0 0 0 4px #fff3dc; }
+      .progress-number { font-size: 1.65rem; }
+      .progress-label { margin-top: 4px; font-size: .57rem; }
+      .hero-copy { max-width: 82%; margin-top: 13px; font-size: .91rem; }
+      .hero h1 { max-width: 74%; font-size: clamp(2rem, 10vw, 2.75rem); }
+      .season-note { align-items: flex-start; font-size: .79rem; line-height: 1.5; }
+      .calendar-board { padding: 16px 12px 20px; border-radius: 20px; }
+      .board-heading { align-items: flex-start; margin: 0 3px 17px; }
+      .board-heading p { max-width: 230px; font-size: .78rem; line-height: 1.45; }
+      .board-heading .season-year { padding-top: 4px; white-space: nowrap; }
+      .gift-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 82px; gap: 13px 10px; }
+      .gift.size-wide { grid-column: span 2; }
+      .gift.size-large { grid-column: span 2; grid-row: span 2; }
+      .gift-bow { top: 5px; transform: translateX(-50%) scale(.8); }
+      .gift-hint { font-size: .61rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 4%, #d9c49a66, transparent 30rem),
+        radial-gradient(ellipse at 90% 30%, #87977a30, transparent 34rem),
+        linear-gradient(145deg, #f0e6d5, #faf6ef 54%, #e8ddc9);
+    }
+    .brand { color: #315b46; }
+    .brand-mark {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #a33d4b;
+    }
+    .utility-button {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #244735;
+    }
+    .utility-button.primary { border-color: #853442; background: #853442; }
+    .hero {
+      border-color: #d9c49a;
+      background: linear-gradient(115deg, #faf6eff2, #f0e6d5ed);
+      box-shadow: 0 18px 48px #2447351c;
+    }
+    .hero::after { border-color: #a7864f55; }
+    .eyebrow, .modal-kicker { color: #a33d4b; }
+    h1, .board-heading h2, .modal h2 { color: #244735; }
+    .hero-copy, .board-heading p, .modal-content { color: #596c59; }
+    .progress-card {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      box-shadow: 0 8px 26px #2447351c, inset 0 0 0 7px #f0e6d5;
+    }
+    .progress-number { color: #853442; }
+    .progress-label, .season-note { color: #596c59; }
+    .season-note .dot { background: #315b46; box-shadow: 0 0 0 4px #87977a55; }
+    .season-note strong, .board-heading .season-year { color: #853442; }
+    .calendar-board {
+      border-color: #d9c49a;
+      background:
+        radial-gradient(circle at 18% 22%, #a7864f20 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 65%, #a7864f18 0 1px, transparent 2px),
+        linear-gradient(135deg, #faf6ef, #f0e6d5);
+      box-shadow: 0 12px 32px #2447351a, inset 0 0 0 5px #fffaf4a8;
+    }
+    .gift {
+      --wrap: #a33d4b;
+      --wrap-dark: #6f2938;
+      --ribbon: #d9c49a;
+      border-color: #6f293866;
+      box-shadow: 0 7px 0 var(--wrap-dark), 0 12px 18px #24473526;
+    }
+    .gift:nth-child(5n + 2) { --wrap: #315b46; --wrap-dark: #244735; --ribbon: #d9c49a; }
+    .gift:nth-child(5n + 3) { --wrap: #853442; --wrap-dark: #6f2938; --ribbon: #f0e6d5; }
+    .gift:nth-child(5n + 4) { --wrap: #87977a; --wrap-dark: #596c59; --ribbon: #faf6ef; }
+    .gift:nth-child(5n) { --wrap: #a7864f; --wrap-dark: #765d37; --ribbon: #f0e6d5; }
+    .gift.opened {
+      border-color: #a7864f99;
+      background: linear-gradient(145deg, #faf6ef, #e5dccd);
+      color: #244735;
+    }
+    .opened-box { background: linear-gradient(145deg, var(--wrap) 0 18%, #d9c49a 19% 23%, #faf6ef 24% 100%); }
+    .opened-box-inner { border-color: #d9c49a; background: linear-gradient(145deg, #e8ddc9, #faf6ef 64%, #d9c49a); }
+    .opened-preview { border-color: #d9c49a; background: #faf6ef; color: #244735; }
+    .gift.opened .gift-inner { color: #244735; }
+    .gift:focus-visible, .utility-button:focus-visible, .modal button:focus-visible, .modal input:focus-visible, .modal textarea:focus-visible, .modal select:focus-visible {
+      outline-color: #a7864f;
+    }
+    .footer-note { color: #596c59; }
+    .modal {
+      background: #244735b8;
+      backdrop-filter: blur(7px);
+    }
+    .modal-card {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      box-shadow: 0 24px 70px #17291f80;
+    }
+    .modal-close {
+      border-color: #d9c49a;
+      background: #f0e6d5;
+      color: #244735;
+    }
+    .modal-media { background: #f0e6d5; }
+    .modal-action { background: #853442; }
+    .letter-form label { color: #244735; }
+    .letter-form input, .letter-form textarea {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #244735;
+    }
+    .letter-form input:focus, .letter-form textarea:focus { outline-color: #a7864f; }
+    .letter-error { color: #853442; }
+    .toast {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #244735;
+    }
+
+    .christmas-cabin {
+      border-color: #315b46;
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 52% 59%, #a7864f55 0, transparent 34%),
+        radial-gradient(ellipse at 49% 18%, #87977a30 0, transparent 42%),
+        radial-gradient(circle at 15% 16%, #f0e6d5 0 1px, transparent 2px),
+        radial-gradient(circle at 84% 22%, #faf6ef 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 36% 35%, #f0e6d5 0 1px, transparent 2px),
+        linear-gradient(180deg, #244735 0%, #315b46 62%, #87977a 100%);
+      background-size: auto, auto, 97px 83px, 131px 107px, 167px 139px, auto;
+      box-shadow: 0 24px 60px #24473538;
+    }
+    .cabin-landscape {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .cabin-snow {
+      z-index: 2;
+      height: 31%;
+      background:
+        radial-gradient(ellipse at 20% 28%, #faf6ef 0 18%, transparent 19%),
+        radial-gradient(ellipse at 82% 32%, #f0e6d5 0 23%, transparent 24%),
+        linear-gradient(180deg, transparent 0 10%, #d9c49a 11%, #faf6ef 43%, #f0e6d5 100%);
+    }
+    .cabin-copy {
+      border-color: #d9c49a;
+      border-radius: 16px;
+      background: #faf6eff2;
+      box-shadow: 0 12px 28px #17291f55;
+      backdrop-filter: blur(8px);
+    }
+    .cabin-copy h2 { color: #244735; }
+    .cabin-copy p { color: #596c59; }
+    .cabin-status { color: #853442 !important; }
+    .christmas-cabin.is-unlocked .cabin-status { color: #315b46 !important; }
+    .cabin-house {
+      z-index: 3;
+      bottom: 112px;
+      width: min(590px, 94%);
+      height: 315px;
+      border: 0;
+      background:
+        radial-gradient(ellipse at 3% 50%, #382d29 0 7px, transparent 8px) 0 0 / 105px 58px,
+        radial-gradient(ellipse at 97% 50%, #382d29 0 7px, transparent 8px) 0 29px / 105px 58px,
+        repeating-linear-gradient(0deg, transparent 0 27px, #302820 28px 32px),
+        repeating-linear-gradient(0deg, #49362d 0 12px, #644738 13px 26px, #382d29 27px 30px, #74503a 31px 43px);
+      box-shadow: 0 26px 42px #17291f80, inset 0 8px 18px #d9c49a18;
+    }
+    .cabin-house::before {
+      display: none;
+    }
+    .cabin-house::after {
+      position: absolute;
+      z-index: 6;
+      right: 38%;
+      bottom: -1px;
+      left: 38%;
+      height: 36px;
+      border: 0;
+      background: linear-gradient(180deg, #d9c49a 0 6px, #49362d 7px 13px, #76543d 14px 26px, #a7864f 27px 32px, transparent 33px);
+      box-shadow: 0 12px 20px #17291f66;
+      content: "";
+    }
+    .cabin-roof {
+      top: -135px;
+      left: -6%;
+      width: 112%;
+      height: 170px;
+      clip-path: polygon(50% 0, 100% 86%, 96% 100%, 4% 100%, 0 86%);
+      background:
+        linear-gradient(164deg, transparent 0 47%, #d9c49a 47.2% 49%, transparent 49.3%),
+        linear-gradient(16deg, transparent 0 47%, #87977a 47.2% 49%, transparent 49.3%),
+        repeating-linear-gradient(164deg, #faf6ef 0 28px, #e5dccd 29px 31px, #faf6ef 32px 55px);
+      box-shadow: inset 0 -12px 0 #d9c49a, 0 16px 14px #17291f55;
+    }
+    .cabin-roof::after {
+      right: 8%;
+      bottom: 7px;
+      left: 8%;
+      height: 11px;
+      background: repeating-linear-gradient(90deg, #faf6ef 0 23px, #d9c49a 24px 28px);
+      box-shadow: 0 4px 12px #17291f55;
+    }
+    .cabin-house .cabin-chimney {
+      top: -153px;
+      right: 17%;
+      width: 54px;
+      height: 102px;
+      border: 7px solid #d9c49a;
+      background: repeating-linear-gradient(0deg, #6f2938 0 20px, #853442 21px 38px);
+      box-shadow: 4px 8px 12px #17291f88;
+    }
+    .cabin-chimney::after {
+      position: absolute;
+      top: -52px;
+      left: 8px;
+      width: 26px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 90%, #d9c49a70, #f0e6d51f 62%, transparent 70%);
+      content: "";
+      animation: chimney-smoke 4s ease-out infinite;
+    }
+    @keyframes chimney-smoke {
+      to { transform: translate(-8px, -24px) scale(1.5); opacity: 0; }
+    }
+    .cabin-house .cabin-window {
+      top: 79px;
+      width: 78px;
+      height: 91px;
+      border: 8px solid #d9c49a;
+      border-radius: 3px;
+      background:
+        linear-gradient(90deg, transparent 46%, #d9c49a 47% 53%, transparent 54%),
+        linear-gradient(0deg, transparent 46%, #d9c49a 47% 53%, transparent 54%),
+        linear-gradient(135deg, #f7e3a8, #a7864f);
+      box-shadow: 0 0 30px #d9c49a99, inset 0 0 18px #faf6ef;
+      animation: window-glow 3s ease-in-out infinite alternate;
+    }
+    .cabin-house .cabin-window.left { left: 12%; }
+    .cabin-house .cabin-window.right { right: 12%; }
+    .cabin-house .cabin-door {
+      z-index: 6;
+      width: 86px;
+      height: 151px;
+      border: 8px solid #a7864f;
+      border-bottom: 0;
+      border-radius: 5px 5px 0 0;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 22px, #382d29 23px 26px),
+        linear-gradient(90deg, transparent 47%, #a7864f 48% 52%, transparent 53%),
+        linear-gradient(135deg, #853442, #6f2938);
+      box-shadow: inset 0 0 18px #24473555, 0 4px 10px #17291f66;
+    }
+    .cabin-door::after {
+      top: 75px;
+      right: 9px;
+      width: 10px;
+      height: 10px;
+      background: #d9c49a;
+      box-shadow: 0 0 10px #d9c49a;
+    }
+    .cabin-garland {
+      z-index: 7;
+      top: 8px;
+      right: 10%;
+      left: 10%;
+      height: 64px;
+      border-top: 5px solid #244735;
+      border-radius: 0 0 50% 50%;
+    }
+    .cabin-garland::before {
+      height: 21px;
+      background:
+        radial-gradient(circle, #a33d4b 0 4px, transparent 5px) 0 0 / 54px 21px,
+        radial-gradient(circle, #d9c49a 0 4px, transparent 5px) 27px 10px / 54px 21px,
+        radial-gradient(circle, #87977a 0 4px, transparent 5px) 13px 14px / 82px 21px;
+      animation: garland-glow 1.8s ease-in-out infinite alternate;
+    }
+    .cabin-wreath {
+      top: 83px;
+      width: 50px;
+      height: 50px;
+      border: 10px dotted #315b46;
+      box-shadow: 0 0 0 3px #853442, 0 0 14px #d9c49a;
+    }
+    .cabin-wreath::after { background: #a33d4b; }
+    .cabin-house .cabin-door .door-label {
+      width: 210px;
+      bottom: -42px;
+      padding: 7px 10px;
+      border: 1px solid #d9c49a;
+      border-radius: 999px;
+      background: #244735e8;
+      color: #faf6ef;
+      text-shadow: 0 2px 6px #17291f;
+    }
+    .cabin-interior {
+      background:
+        radial-gradient(ellipse at center, #a7864f26, transparent 68%),
+        #17291f;
+    }
+    .interior-room {
+      border: 9px solid #244735;
+      background: #244735;
+      box-shadow: 0 0 55px #d9c49a38, 0 20px 60px #0009;
+    }
+    .interior-scene { display: block; width: 100%; height: 100%; }
+    .fire-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: fire-flicker .7s ease-in-out infinite alternate;
+    }
+    .fire-flame.delay { animation-delay: -.35s; }
+    @keyframes fire-flicker {
+      to { transform: scaleY(.88) skewX(3deg); filter: brightness(1.2); }
+    }
+    .cabin-exit {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #244735;
+    }
+    .letter-entry .utility-button {
+      border-color: #d9c49a;
+      background: #853442;
+      box-shadow: 0 5px 18px #17291f77;
+    }
+    .letter-entry .read-letter-button {
+      border-color: #d9c49a;
+      background: #faf6ef;
+      color: #244735;
+    }
+    @media (max-width: 700px) {
+      .cabin-house { bottom: 96px; height: 275px; transform: translateX(-50%) scale(.92); transform-origin: bottom center; }
+      .cabin-roof { top: -119px; height: 137px; }
+      .cabin-house .cabin-window { top: 64px; width: 62px; height: 76px; }
+      .cabin-house .cabin-door { width: 74px; height: 132px; }
+      .cabin-wreath { top: 69px; width: 42px; height: 42px; }
+      .cabin-garland { top: 2px; height: 52px; }
+      .cabin-house::after { height: 26px; }
+      .cabin-house .cabin-chimney { top: -136px; height: 84px; }
+      .christmas-cabin.entered .cabin-house { transform: translateX(-50%) scale(.86); }
+      .interior-scene { min-height: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">❄</span><span>Calendario de Adviento para Jenni</span></div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">24 días · 24 sorpresas</p>
+        <h1 id="page-title">Un regalo para cada día mi amor.</h1>
+        <p class="hero-copy">Preparé pequeñas sorpresas para hacer más bonita nuestra navidad, Hay una caja para cada día, pero tendrás que esperar para abrirlos todos. ♡</p>
+      </div>
+      <div class="progress-card" aria-live="polite">
+        <span class="progress-number" id="opened-count">0/24</span>
+        <span class="progress-label" id="progress-label">regalos<br>descubiertos</span>
+      </div>
+    </section>
+
+    <p class="season-note"><span class="dot" aria-hidden="true"></span><span id="season-message">Las cajitas se abrirán una por día, del 1 al 24 de diciembre.</span></p>
+
+    <section class="calendar-board" aria-labelledby="calendar-title">
+      <div class="board-heading">
+        <div>
+          <h2 id="calendar-title">Tu calendario de adviento</h2>
+          <p>Los días están mezclados: busca la fecha de hoy.</p>
+        </div>
+        <span class="season-year" id="season-year"></span>
+      </div>
+      <div class="gift-grid" id="gift-grid" aria-label="Cajitas de regalo del calendario de adviento"></div>
+    </section>
+    <div class="garland-divider" aria-hidden="true">
+      <svg viewBox="0 0 1100 220" preserveAspectRatio="none" role="presentation">
+        <defs>
+          <linearGradient id="pine-gradient" x1="0" x2="0.8" y1="0" y2="1">
+            <stop offset="0" stop-color="#75905a"></stop>
+            <stop offset=".48" stop-color="#315f3b"></stop>
+            <stop offset="1" stop-color="#153b2a"></stop>
+          </linearGradient>
+          <linearGradient id="bulb-gradient" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#fffde1"></stop>
+            <stop offset=".38" stop-color="#ffe999"></stop>
+            <stop offset="1" stop-color="#ffad3d"></stop>
+          </linearGradient>
+          <filter id="bulb-glow" x="-150%" y="-150%" width="400%" height="400%">
+            <feGaussianBlur stdDeviation="5" result="blur"></feGaussianBlur>
+            <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+          <filter id="bulb-glow-bright" x="-200%" y="-200%" width="500%" height="500%">
+            <feGaussianBlur stdDeviation="10" result="blur"></feGaussianBlur>
+            <feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+          </filter>
+          <g id="pine-sprig">
+            <path class="pine-stem" d="M0 62 Q38 36 83 48 Q116 56 153 38"></path>
+            <path class="pine-needle" d="M13 57L3 25M13 57L-12 38M27 50L17 15M27 50L4 29M42 45L33 8M42 45L18 24M57 44L51 11M57 44L34 21M73 46L71 12M73 46L51 24M89 47L91 17M89 47L69 28M105 46L112 20M105 46L87 29M121 43L133 22M121 43L104 29M137 41L153 25"></path>
+            <path class="pine-needle highlight" d="M8 53L3 32M23 49L20 24M39 44L36 18M56 42L54 21M74 43L74 21M93 44L98 25M111 42L121 27M130 39L144 30"></path>
+            <path class="pine-needle" d="M20 53L13 79M38 46L31 75M58 44L54 73M79 46L79 73M100 45L106 70M122 42L135 64M142 39L158 57"></path>
+          </g>
+        </defs>
+        <path class="garland-wire-back" d="M0 46 C165 43 198 174 365 149 C518 127 570 38 719 47 C887 58 938 178 1100 52"></path>
+        <path class="pine-canopy" d="M0 46 C165 43 198 174 365 149 C518 127 570 38 719 47 C887 58 938 178 1100 52"></path>
+        <g opacity=".96">
+          <use href="#pine-sprig" x="-27" y="-2" transform="rotate(-13 50 55)"></use>
+          <use href="#pine-sprig" x="85" y="24" transform="rotate(13 140 70)"></use>
+          <use href="#pine-sprig" x="205" y="78" transform="rotate(18 260 100)"></use>
+          <use href="#pine-sprig" x="325" y="96" transform="rotate(-9 380 110)"></use>
+          <use href="#pine-sprig" x="445" y="69" transform="rotate(-20 500 85)"></use>
+          <use href="#pine-sprig" x="565" y="24" transform="rotate(3 620 45)"></use>
+          <use href="#pine-sprig" x="685" y="25" transform="rotate(16 740 48)"></use>
+          <use href="#pine-sprig" x="805" y="72" transform="rotate(18 860 95)"></use>
+          <use href="#pine-sprig" x="925" y="75" transform="rotate(-10 980 100)"></use>
+          <use href="#pine-sprig" x="1035" y="20" transform="rotate(-18 1080 50)"></use>
+        </g>
+        <path class="garland-wire" d="M0 46 C165 43 198 174 365 149 C518 127 570 38 719 47 C887 58 938 178 1100 52"></path>
+        <g class="lamp red">
+          <path class="lamp-wire" d="M82 54v22"></path><rect class="lamp-cap" x="77" y="72" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M78 80h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="80" cy="84" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp gold">
+          <path class="lamp-wire" d="M191 77v20"></path><rect class="lamp-cap" x="186" y="93" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M187 101h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="189" cy="105" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp blue">
+          <path class="lamp-wire" d="M304 125v19"></path><rect class="lamp-cap" x="299" y="140" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M300 148h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="302" cy="152" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp green">
+          <path class="lamp-wire" d="M415 148v19"></path><rect class="lamp-cap" x="410" y="163" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M411 171h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="413" cy="175" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp violet">
+          <path class="lamp-wire" d="M527 111v22"></path><rect class="lamp-cap" x="522" y="129" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M523 137h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="525" cy="141" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp red">
+          <path class="lamp-wire" d="M640 61v21"></path><rect class="lamp-cap" x="635" y="78" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M636 86h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="638" cy="90" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp gold">
+          <path class="lamp-wire" d="M754 53v21"></path><rect class="lamp-cap" x="749" y="70" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M750 78h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="752" cy="82" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp blue">
+          <path class="lamp-wire" d="M868 91v21"></path><rect class="lamp-cap" x="863" y="108" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M864 116h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="866" cy="120" rx="1.4" ry="3"></ellipse>
+        </g>
+        <g class="lamp green">
+          <path class="lamp-wire" d="M978 128v20"></path><rect class="lamp-cap" x="973" y="144" width="10" height="9" rx="2"></rect><path class="lamp-bulb" d="M974 152h8v8c0 3-2 6-4 6s-4-3-4-6z"></path><ellipse class="lamp-highlight" cx="976" cy="156" rx="1.4" ry="3"></ellipse>
+        </g>
+      </svg>
+    </div>
+    <section class="christmas-cabin" id="christmas-cabin" aria-labelledby="cabin-title">
+      <div class="cabin-copy">
+        <h2 id="cabin-title">Una cabañita </h2>
+        <p>Una sorpresa más te espera detrás de la puerta amor ❤️</p>
+        <p class="cabin-status" id="cabin-status" aria-live="polite"></p>
+      </div>
+      <svg class="cabin-landscape" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 400 135 180 260 400 365 220 500 425 660 185 815 410 960 210 1200 430V700H0Z" fill="#244735" opacity=".8"></path>
+        <path d="m52 328 83-148 87 148-33-24-54-98-51 99zm248 85 65-193 76 203-31-30-45-123-42 123zm256-26 104-202 106 207-42-34-64-125-61 126zm285 24 118-201 119 207-45-36-74-128-69 129z" fill="#315b46"></path>
+        <path d="m87 265 48-85 51 86-47-26zm255 70 23-68 29 74-27-23zm258-67 56-108 58 112-55-39zm285 62 62-107 65 113-64-43z" fill="#f0e6d5"></path>
+        <path d="M0 500q185-100 370 2t390 0q225-91 440 15v183H0Z" fill="#87977a"></path>
+        <path d="M0 568q160-75 350-4t420-6q235-85 430-5v147H0Z" fill="#f0e6d5"></path>
+        <path d="M0 618q210-63 390 4t410-4q210-70 400 2v80H0Z" fill="#faf6ef"></path>
+      </svg>
+      <div class="cabin-snow" aria-hidden="true"></div>
+      <div class="cabin-house" aria-label="Cabaña navideña decorada">
+        <div class="cabin-chimney"></div>
+        <div class="cabin-roof"></div>
+        <div class="cabin-window left"></div>
+        <div class="cabin-window right"></div>
+        <div class="cabin-garland"></div>
+        <div class="cabin-wreath"></div>
+        <button class="cabin-door" id="cabin-door" type="button" aria-label="Tocar la puerta para entrar a la cabaña">
+          <span class="door-label" id="door-label"> Abre los 24 regalos para entrar</span>
+        </button>
+      </div>
+      <div class="cabin-interior" aria-hidden="true">
+        <button class="cabin-exit" id="cabin-exit" type="button">↩ Salir de la cabaña</button>
+        <div class="interior-room">
+          <svg class="interior-scene" viewBox="0 0 960 540" role="img" aria-labelledby="room-title room-desc" preserveAspectRatio="xMidYMid slice">
+            <title id="room-title">Interior navideño de la cabaña</title>
+            <desc id="room-desc">Una sala de troncos cálida y detallada, con chimenea de piedra encendida, guirnalda, árbol decorado, regalos y una ventana arqueada con pinos nevados.</desc>
+            <defs>
+              <linearGradient id="room-wood" x2="0" y2="1">
+                <stop stop-color="#795338"></stop><stop offset=".48" stop-color="#5a3d2c"></stop><stop offset="1" stop-color="#392b24"></stop>
+              </linearGradient>
+              <linearGradient id="room-floor" x2="0" y2="1">
+                <stop stop-color="#9b7045"></stop><stop offset="1" stop-color="#513b2b"></stop>
+              </linearGradient>
+              <linearGradient id="window-night" x2="0" y2="1">
+                <stop stop-color="#244735"></stop><stop offset=".56" stop-color="#315b46"></stop><stop offset="1" stop-color="#87977a"></stop>
+              </linearGradient>
+              <linearGradient id="fire-glow" x2="0" y2="1">
+                <stop stop-color="#f0e6d5"></stop><stop offset=".28" stop-color="#d9c49a"></stop><stop offset="1" stop-color="#a7864f"></stop>
+              </linearGradient>
+              <linearGradient id="stone" x2="0" y2="1">
+                <stop stop-color="#b9a98e"></stop><stop offset="1" stop-color="#756553"></stop>
+              </linearGradient>
+              <filter id="room-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="18"></feGaussianBlur>
+              </filter>
+              <clipPath id="window-clip">
+                <path d="M477 278V154a89 89 0 0 1 178 0v124z"></path>
+              </clipPath>
+            </defs>
+            <rect width="960" height="540" fill="#244735"></rect>
+            <rect width="960" height="412" fill="url(#room-wood)"></rect>
+            <path d="M0 45h960M0 102h960M0 159h960M0 216h960M0 273h960M0 330h960M0 387h960" stroke="#2f2822" stroke-width="10" opacity=".8"></path>
+            <path d="M0 50h960M0 107h960M0 164h960M0 221h960M0 278h960M0 335h960M0 392h960" stroke="#a7864f" stroke-width="2" opacity=".46"></path>
+            <path d="M40 16h205M350 16h190M680 16h230M95 74h130M260 132h180M25 190h210M700 215h200M115 302h180M680 360h190" stroke="#d9c49a" stroke-width="2" opacity=".12"></path>
+            <path d="M0 412h960v128H0z" fill="url(#room-floor)"></path>
+            <path d="M0 423h960M0 477h960M0 532h960M85 412l-45 128m204-128-21 128m200-128 8 128m190-128 25 128m180-128 46 128m70-128 62 128" stroke="#392b24" stroke-width="6" opacity=".72"></path>
+
+            <ellipse cx="231" cy="371" rx="214" ry="180" fill="#d9c49a" opacity=".3" filter="url(#room-glow)"></ellipse>
+            <path d="M63 351V185l34-29h225l36 30v166z" fill="url(#stone)" stroke="#4e4438" stroke-width="9"></path>
+            <path d="M68 189h288M66 233h286M65 278h288M64 324h290" stroke="#51483e" stroke-width="7"></path>
+            <path d="M85 169l32-24h51l-19 37H83zm95-13h58l-13 31h-67zm72-1h62l25 29h-74zM75 211h70l-12 35H70zm94 5h62l-16 30h-61zm94-2h75l7 31h-70zM77 256h52l-13 35H68zm75 5h78l-12 34h-75zm102-1h88l-20 35h-78zM70 304h78l-17 33H68zm94 2h82l-15 31h-76zm100-2h90l-4 32h-93z" fill="#c6b89d" opacity=".48"></path>
+            <path d="M107 340V291a77 77 0 0 1 154 0v49z" fill="#2a211b" stroke="#d9c49a" stroke-width="8"></path>
+            <path d="M121 339v-46a63 63 0 0 1 126 0v46z" fill="#241b16"></path>
+            <ellipse cx="184" cy="339" rx="61" ry="13" fill="#d9c49a" opacity=".55"></ellipse>
+            <path d="M146 338c-4-28 15-37 18-68 24 20 21 34 19 49 15-16 17-28 16-43 28 29 35 43 23 62z" fill="#a33d4b" class="fire-flame"></path>
+            <path d="M163 338c-2-17 9-23 13-42 15 14 17 26 13 42z" fill="#d9c49a" class="fire-flame delay"></path>
+            <path d="M53 176h321v-18H53z" fill="#392b24" stroke="#d9c49a" stroke-width="4"></path>
+            <path d="M65 151h297v18H65z" fill="#a7864f" stroke="#5b452d" stroke-width="4"></path>
+            <path d="M88 147c20-48 54-57 96-48 38-42 105-31 125 15 32 7 47 23 49 36" fill="none" stroke="#315b46" stroke-width="16" stroke-linecap="round"></path>
+            <path d="M105 128l-9-17m42 5 1-23m48 2 14-21m42 21 21-16m39 27 21-19m22 38 22-7" stroke="#87977a" stroke-width="9" stroke-linecap="round"></path>
+            <circle cx="131" cy="107" r="7" fill="#a33d4b"></circle><circle cx="194" cy="86" r="7" fill="#d9c49a"></circle><circle cx="257" cy="91" r="7" fill="#a33d4b"></circle><circle cx="320" cy="119" r="7" fill="#d9c49a"></circle>
+            <path d="M196 76c-8-13-24-4-14 6l14 12 14-12c10-10-6-19-14-6z" fill="#a33d4b"></path>
+            <path d="M117 195h26v48h-26zm53 0h26v48h-26zm54 0h26v48h-26z" fill="#a33d4b"></path>
+            <path d="M130 195v48m53-48v48m54-48v48" stroke="#f0e6d5" stroke-width="5"></path>
+            <path d="M124 206l13 13m0-13-13 13m41-13 13 13m0-13-13 13m41-13 13 13m0-13-13 13" stroke="#d9c49a" stroke-width="3"></path>
+
+            <path d="M467 283V154a99 99 0 0 1 198 0v129z" fill="#a7864f" stroke="#49362d" stroke-width="13"></path>
+            <path d="M477 278V154a89 89 0 0 1 178 0v124z" fill="url(#window-night)"></path>
+            <g clip-path="url(#window-clip)">
+              <path d="M476 218q75-44 179-4v70H476z" fill="#244735"></path>
+              <path d="m502 244 30-88 34 88zm37 34 43-128 47 128zm81-27 21-71 30 71z" fill="#315b46"></path>
+              <path d="m513 202 19-46 18 47m22 28 33-80 31 82m18-6 10-34 11 34" fill="none" stroke="#f0e6d5" stroke-width="9" opacity=".88"></path>
+              <path d="M476 259q49-25 91-8t90-5v37H476z" fill="#f0e6d5"></path>
+              <g fill="#faf6ef">
+                <circle cx="508" cy="131" r="3"></circle><circle cx="564" cy="112" r="2.5"></circle><circle cx="620" cy="145" r="3"></circle><circle cx="593" cy="177" r="2.5"></circle><circle cx="535" cy="185" r="2"></circle>
+              </g>
+            </g>
+            <path d="M566 73v207m-89-101h178" stroke="#a7864f" stroke-width="12"></path>
+            <path d="M458 286h218v18H458z" fill="#d9c49a" stroke="#49362d" stroke-width="5"></path>
+            <path d="M475 309h185" stroke="#49362d" stroke-width="7"></path>
+
+            <path d="M804 151c-13 21-22 43-28 69-22 17-35 48-37 90h159c-3-42-17-73-39-90-7-26-16-48-29-69z" fill="#244735" stroke="#1b3528" stroke-width="6"></path>
+            <path d="M775 234h128M754 275h168M742 316h190" stroke="#87977a" stroke-width="8" opacity=".75"></path>
+            <path d="M854 151c-18 25-29 46-36 71-25 21-40 48-44 89" fill="none" stroke="#315b46" stroke-width="12"></path>
+            <path d="M825 151l10-25 11 25 22 2-17 14 7 21-23-12-20 12 7-21-18-14z" fill="#d9c49a" stroke="#a7864f" stroke-width="3"></path>
+            <path d="M800 221c23 22 45 38 76 58m-85-7 92-37m-112 80 119-18" fill="none" stroke="#d9c49a" stroke-width="5" opacity=".9"></path>
+            <g fill="#a33d4b" stroke="#f0e6d5" stroke-width="2">
+              <circle cx="790" cy="240" r="8"></circle><circle cx="863" cy="257" r="8"></circle><circle cx="826" cy="287" r="8"></circle><circle cx="777" cy="318" r="8"></circle><circle cx="887" cy="319" r="8"></circle>
+            </g>
+            <g fill="#d9c49a">
+              <circle cx="824" cy="218" r="5"></circle><circle cx="879" cy="287" r="5"></circle><circle cx="802" cy="286" r="5"></circle><circle cx="851" cy="323" r="5"></circle>
+            </g>
+            <path d="M814 340h42v71h-42z" fill="#6f2938"></path>
+            <path d="M780 416h95v-65h-95z" fill="#853442" stroke="#d9c49a" stroke-width="4"></path>
+            <path d="M826 351v65m-46-34h95" stroke="#d9c49a" stroke-width="7"></path>
+            <path d="M884 394h54v-42h-54z" fill="#315b46" stroke="#d9c49a" stroke-width="4"></path>
+            <path d="M911 352v42m-27-22h54" stroke="#a7864f" stroke-width="6"></path>
+
+            <ellipse cx="530" cy="470" rx="230" ry="48" fill="#d9c49a" opacity=".38"></ellipse>
+            <ellipse cx="530" cy="464" rx="199" ry="33" fill="#87977a" stroke="#a7864f" stroke-width="5"></ellipse>
+            <ellipse cx="530" cy="464" rx="159" ry="23" fill="none" stroke="#f0e6d5" stroke-width="4"></ellipse>
+            <path d="M484 462c20-20 52-20 72 0-20 20-52 20-72 0z" fill="none" stroke="#a33d4b" stroke-width="4"></path>
+
+            <path d="M48 33c90 52 159 50 231 3s147-43 228-1 144 47 232 0 137-44 183-13" fill="none" stroke="#382d23" stroke-width="5"></path>
+            <g fill="#d9c49a" stroke="#faf6ef" stroke-width="2">
+              <path d="M111 41h10v13c0 8-10 8-10 0z"></path><path d="M205 58h10v13c0 8-10 8-10 0z"></path><path d="M309 45h10v13c0 8-10 8-10 0z"></path><path d="M422 32h10v13c0 8-10 8-10 0z"></path><path d="M545 43h10v13c0 8-10 8-10 0z"></path><path d="M668 55h10v13c0 8-10 8-10 0z"></path><path d="M778 43h10v13c0 8-10 8-10 0z"></path><path d="M880 26h10v13c0 8-10 8-10 0z"></path>
+            </g>
+            <circle cx="116" cy="48" r="18" fill="#d9c49a" opacity=".2" filter="url(#room-glow)"></circle>
+            <circle cx="427" cy="38" r="18" fill="#d9c49a" opacity=".2" filter="url(#room-glow)"></circle>
+          </svg>
+          <div class="letter-entry">
+            <!-- CARTA DE SEBAS: su texto se personaliza en LETTER_FROM_SEBAS, en el script. -->
+            <button class="utility-button read-letter-button" id="read-sebas-letter" type="button">💌 Ver la carta de Sebas</button>
+            <!-- CARTA DE NAVIDAD: formulario y preguntas configurables en openLetter(), en el script. -->
+            <button class="utility-button primary" id="write-letter" type="button">Escribir mi carta de Navidad 👅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="footer-note">Hecho con mucho amor, solo para ti pechocha<span aria-hidden="true">♡</span></p>
+  </main>
+
+  <div class="modal" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <button class="modal-close" type="button" aria-label="Cerrar">×</button>
+      <p class="modal-kicker" id="modal-kicker"></p>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script>
+    (() => {
+      const OPENED_KEY = "adviento-amor-abiertos-v2";
+      // CARTA DE SEBAS: edita el texto entre las comillas invertidas; puedes escribir varias líneas.
+      const LETTER_FROM_SEBAS = `Escribe aquí la carta de Sebas para Jenni.`;
+      // REGALOS: usa rutas relativas desde esta carpeta, por ejemplo "regalos/dia-01.jpg".
+      // Extensiones comunes: imagen .jpg/.png/.webp, audio .mp3/.wav/.ogg, video .mp4/.webm.
+      // Puedes usar varios medios por regalo. Para enlaces extra usa actionLabel y actionUrl.
+      const PRELOADED_GIFTS = {
+        // REGALO DÍA 1
+        1: { type: "photo", title: "Sorpresa · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso o un regalo para esta navidad corazon,tal vez no quieras escoger nada por que ya te conosco, pero quiero darte algo lindo que de verdad quieras y te guste esta navidad JAJAJAJA ☹️💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 2
+        2: { type: "photo", title: "Sorpresa · día 2", text: "Holiiiii mi amorcioo lindo hoy es el dia dos de las 24 sorpresas,se me hace mucho 24 dias JAJAJJA no tengo tanta imaginacion para las sorpresas corazon ☹️,hoy de sorpresa son unas pequeñas palabras que te escribi hace poquito:  _______________________________________________________  Jenni,mi vida esto que te escribo es para agradecerte todo lo que tu haces por mi,tal vez esto sea una carta mas, pero en ella te espreso todo el amor,cariño y felicidad que siento por ti,cuando te digo que yo te amo mucho mas no lo digo por que si,lo digo por que de verdad lo siento, cuando estamos sentados en el recreo y te miro me doy cuenta de la suerte que tengo,como algien como yo,tiene algo tan lindo como tu en su vida que realmete lo ama,no se si tedas cuenta pero podria pasarme toda una vida viendote y admirando tu linda carita que me llena de alegria y que tiene la fantastica habilidad de hacerme sonreir nadamas de verla,esta navidad es la segunda junto a ti y espero que no sea la ultima corazon,quiro que algun dia podamos cenar juntos en navidad, armar juntos el arbol de navidad,adornar nuestra casita y tal vez ser los reyes magos no lo cres??JAJAJAJ 🥹 quiero pasar toda mi vida a tu lado Jenni me llenes de alegria y me complemetas tan bien que es impodible decribirlo,te amo mucgo muchooo muchisimooo amor. con cariño,sebas, un loco muy enamorado de ti ❤️. ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 3
+        3: { type: "audio", title: "Sorpresa · día 3",text:"Holaaa amor ya es el tercer diaaaa,hoy que es jueves no se a que hora lo vayas a ver esto pero espero en la mañana por que como es el ultimo dia de clases esta sorpresa te la voy a dar ahi 💕,te amoooooo  ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 4
+        4: { type: "ticket", title: "Sorpresa · día 4", text: "Este es el contenido de ejemplo del día 4. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 5
+        5: { type: "date", title: "Sorpresa · día 5", text: "Este es el contenido de ejemplo del día 5. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 6
+        6: { type: "real", title: "Sorpresa · día 6", text: "Este es el contenido de ejemplo del día 6. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 7
+        7: { type: "text", title: "Sorpresa · día 7", text: "Este es el contenido de ejemplo del día 7. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 8
+        8: { type: "photo", title: "Sorpresa · día 8", text: "Este es el contenido de ejemplo del día 8. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 9
+        9: { type: "audio", title: "Sorpresa · día 9", text: "Este es el contenido de ejemplo del día 9. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 10
+        10: { type: "ticket", title: "Sorpresa · día 10", text: "Este es el contenido de ejemplo del día 10. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 11
+        11: { type: "date", title: "Sorpresa · día 11", text: "Este es el contenido de ejemplo del día 11. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 12
+        12: { type: "real", title: "Sorpresa  · día 12", text: "Este es el contenido de ejemplo del día 12. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 13
+        13: { type: "text", title: "Sorpresa  · día 13", text: "Este es el contenido de ejemplo del día 13. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 14
+        14: { type: "photo", title: "Sorpresa · día 14", text: "Este es el contenido de ejemplo del día 14. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 15
+        15: { type: "audio", title: "Sorpresa · día 15", text: "Este es el contenido de ejemplo del día 15. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 16
+        16: { type: "ticket", title: "Sorpresa · día 16", text: "Este es el contenido de ejemplo del día 16. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 17
+        17: { type: "date", title: "Sorpresa · día 17", text: "Este es el contenido de ejemplo del día 17. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 18
+        18: { type: "real", title: "Sorpresa · día 18", text: "Este es el contenido de ejemplo del día 18. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 19
+        19: { type: "text", title: "Sorpresa  · día 19", text: "Este es el contenido de ejemplo del día 19. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 20
+        20: { type: "photo", title: "Sorpresa · día 20", text: "Este es el contenido de ejemplo del día 20. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 21
+        21: { type: "audio", title: "Sorpresa · día 21", text: "Este es el contenido de ejemplo del día 21. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 22
+        22: { type: "ticket", title: "Sorpresa · día 22", text: "Este es el contenido de ejemplo del día 22. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 23
+        23: { type: "date", title: "Sorpresa · día 23", text: "Este es el contenido de ejemplo del día 23. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // REGALO DÍA 24: conserva type "letter" para que el calendario lo trate como carta.
+        24: { type: "letter", title: "Sorpresa · día 24", text: "Este regalo estará disponible mañana.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" }
+      };
+      const defaultGifts = Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
+        const day = index + 1;
+        const type = day === 24 ? "letter" : ["text", "photo", "audio", "ticket", "date", "real"][(day - 1) % 6];
+        return [day, { type, title: day === 24 ? "Para ti, mi amor" : "Una sorpresa para ti", text: "", imageUrl: "", audioUrl: "", videoUrl: "", mediaUrl: "", actionLabel: "", actionUrl: "" }];
+      }));
+      const shuffledDays = [7, 18, 3, 22, 11, 1, 15, 24, 5, 20, 9, 13, 2, 17, 6, 21, 12, 4, 19, 8, 23, 14, 10, 16];
+      const sizes = ["", "size-wide", "", "size-tall", "", "size-large", "", "", "size-wide", "", "size-tall", "", "", "size-large", "", "size-wide", "", "size-tall", "", "", "size-large", "", "", "size-wide"];
+      const initialDate = new Date();
+      let seasonYear = initialDate.getFullYear();
+      let maxAvailable = initialDate.getMonth() === 11 ? Math.min(24, initialDate.getDate()) : 0;
+      let seasonStoreKey = `${OPENED_KEY}-${seasonYear}`;
+      const grid = document.getElementById("gift-grid");
+      const modal = document.getElementById("gift-modal");
+      const modalBody = document.getElementById("modal-body");
+      const toast = document.getElementById("toast");
+      const cabinSection = document.getElementById("christmas-cabin");
+      const cabinDoor = document.getElementById("cabin-door");
+      let lastFocused = null;
+      let toastTimer;
+      let recentlyOpenedDay = null;
+      let recentlyOpenedTimer = 0;
+      let openModalTimer = 0;
+      let midnightRefreshTimer = 0;
+
+      function readGifts() {
+        return Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
+          const day = index + 1;
+          const preloaded = PRELOADED_GIFTS[day] || {};
+          return [day, { ...defaultGifts[day], ...preloaded, type: day === 24 ? "letter" : (preloaded.type || defaultGifts[day].type) }];
+        }));
+      }
+
+      function readOpened() {
+        try {
+          const value = JSON.parse(localStorage.getItem(seasonStoreKey) || "[]");
+          return Array.isArray(value) ? value.filter(day => Number.isInteger(day) && day >= 1 && day <= 24) : [];
+        } catch (error) {
+          console.error("No se pudo leer el progreso del calendario.", error);
+          return [];
+        }
+      }
+
+      let gifts = readGifts();
+      let openedDays = new Set(readOpened());
+
+      function saveOpened() {
+        localStorage.setItem(seasonStoreKey, JSON.stringify([...openedDays]));
+      }
+
+      function refreshCalendarDate() {
+        const currentDate = new Date();
+        const currentYear = currentDate.getFullYear();
+        const yearChanged = currentYear !== seasonYear;
+        if (yearChanged) {
+          seasonYear = currentYear;
+          seasonStoreKey = `${OPENED_KEY}-${seasonYear}`;
+          openedDays = new Set(readOpened());
+        }
+        const updatedMaxAvailable = currentDate.getMonth() === 11 ? Math.min(24, currentDate.getDate()) : 0;
+        if (yearChanged || updatedMaxAvailable !== maxAvailable) {
+          maxAvailable = updatedMaxAvailable;
+          document.getElementById("season-year").textContent = seasonYear;
+          renderCalendar();
+        }
+      }
+
+      function scheduleMidnightRefresh() {
+        if (midnightRefreshTimer) window.clearTimeout(midnightRefreshTimer);
+        const now = new Date();
+        const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        midnightRefreshTimer = window.setTimeout(() => {
+          midnightRefreshTimer = 0;
+          refreshCalendarDate();
+          scheduleMidnightRefresh();
+        }, Math.max(1, nextMidnight.getTime() - now.getTime()));
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+      }
+
+      function renderProgress() {
+        const opened = [...openedDays].filter(day => day <= maxAvailable).length;
+        const totalShown = maxAvailable || 24;
+        const cabinUnlocked = Array.from({ length: 24 }, (_, index) => openedDays.has(index + 1)).every(Boolean);
+        document.getElementById("opened-count").textContent = `${opened}/${totalShown}`;
+        document.getElementById("progress-label").innerHTML = maxAvailable ? "abiertos<br>hasta hoy" : "regalos<br>descubiertos";
+        cabinSection.classList.toggle("is-unlocked", cabinUnlocked);
+        cabinSection.classList.toggle("is-locked", !cabinUnlocked);
+        cabinDoor.disabled = !cabinUnlocked;
+        cabinDoor.setAttribute("aria-label", cabinUnlocked ? "Tocar la puerta para entrar a la cabaña" : "Cabaña bloqueada; abre los 24 regalos para entrar");
+        document.getElementById("door-label").textContent = cabinUnlocked ? "Toca para entrar ♡" : " Abre los 24 regalos para entrar";
+        document.getElementById("cabin-status").textContent = cabinUnlocked
+          ? "¡Ya descubriste los 24 regalos! La cabaña está abierta 💕"
+          : `Descubre los 24 regalos para desbloquear la cabaña (${openedDays.size}/24).`;
+        const seasonMessage = document.getElementById("season-message");
+        if (maxAvailable === 0) {
+          seasonMessage.textContent = `Tu calendario está listo para diciembre de ${seasonYear}.`;
+        } else if (maxAvailable === 24) {
+          seasonMessage.textContent = "¡Ya están disponibles las 24 cajitas! Puedes abrir las que te falten.";
+        } else {
+          seasonMessage.innerHTML = `<strong>Hoy puedes abrir hasta el día ${maxAvailable}.</strong> Cada cajita se guarda cuando la descubres.`;
+        }
+      }
+
+      function renderCalendar() {
+        grid.replaceChildren();
+        shuffledDays.forEach((day, index) => {
+          const button = document.createElement("button");
+          const canOpen = day <= maxAvailable;
+          button.type = "button";
+          button.dataset.day = String(day);
+          button.className = `gift ${sizes[index]}${openedDays.has(day) ? " opened" : ""}${recentlyOpenedDay === day ? " just-opened" : ""}`;
+          button.disabled = !canOpen;
+          button.setAttribute("aria-label", `Día ${day}${openedDays.has(day) ? ", abierto" : canOpen ? ", abrir regalo" : ", bloqueado hasta el día " + day}`);
+          button.innerHTML = `${openedDays.has(day) ? '<span class="gift-opened-art" aria-hidden="true"><span class="opened-lid"><span class="opened-lid-bow"></span></span><span class="opened-box"><span class="opened-box-inner"><span class="opened-preview"></span></span></span></span>' : '<span class="gift-bow" aria-hidden="true"></span>'}<span class="gift-inner"><span class="gift-day">${day}</span><span class="gift-hint">${openedDays.has(day) ? "descubierto" : "una sorpresa"}</span></span>${canOpen ? "" : '<span class="gift-lock" aria-hidden="true">🔒</span>'}`;
+          if (openedDays.has(day)) {
+            const preview = button.querySelector(".opened-preview");
+            const gift = gifts[day];
+            const imageUrl = safeMediaUrl(gift.imageUrl.trim() || (gift.type === "photo" ? gift.mediaUrl.trim() : ""));
+            if (imageUrl) {
+              const image = document.createElement("img");
+              image.className = "opened-preview-image";
+              image.src = imageUrl;
+              image.alt = "";
+              preview.append(image);
+            } else {
+              const content = gift.text.trim() || gift.title.trim() || "Tu sorpresa";
+              preview.textContent = content.length > 42 ? `${content.slice(0, 39)}…` : content;
+            }
+          }
+          button.addEventListener("click", () => openGift(day));
+          grid.append(button);
+        });
+        renderProgress();
+      }
+
+      function openModal(focusReturn = document.activeElement) {
+        lastFocused = focusReturn;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        modal.querySelector(".modal-close").focus();
+      }
+
+      function closeModal() {
+        if (openModalTimer) {
+          window.clearTimeout(openModalTimer);
+          openModalTimer = 0;
+        }
+        modal.hidden = true;
+        modal.classList.remove("gift-opened");
+        document.body.style.overflow = "";
+        modalBody.replaceChildren();
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      function safeExternalUrl(value) {
+        try {
+          const url = new URL(value, window.location.href);
+          return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : "";
+        } catch {
+          return "";
+        }
+      }
+
+      function safeMediaUrl(value) {
+        const path = value.trim().replace(/\\/g, "/");
+        if (!path) return "";
+        let url;
+        try {
+          url = new URL(path, window.location.href);
+        } catch (error) {
+          console.error("No se pudo interpretar la ruta del archivo multimedia.", error);
+          return "";
+        }
+        if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+        const projectDirectory = new URL(".", window.location.href);
+        if (url.protocol === "file:" && url.pathname.startsWith(projectDirectory.pathname)) return url.href;
+        console.warn("Usa una ruta relativa dentro de la carpeta del proyecto para este archivo multimedia.", value);
+        return "";
+      }
+
+      function openGift(day) {
+        if (day > maxAvailable) return;
+        const gift = gifts[day];
+        if (openModalTimer) window.clearTimeout(openModalTimer);
+        if (!openedDays.has(day)) {
+          openedDays.add(day);
+          try { saveOpened(); } catch (error) {
+            openedDays.delete(day);
+            showToast("No se pudo guardar el progreso. Revisa el almacenamiento de tu navegador.");
+            console.error("No se pudo guardar el progreso del calendario.", error);
+            return;
+          }
+        }
+        recentlyOpenedDay = day;
+        if (recentlyOpenedTimer) window.clearTimeout(recentlyOpenedTimer);
+        recentlyOpenedTimer = window.setTimeout(() => { recentlyOpenedDay = null; }, 900);
+        document.getElementById("modal-kicker").textContent = day === 24 ? "24 de diciembre · con todo mi amor" : `Día ${day} · una sorpresa para mi amor`;
+        document.getElementById("modal-title").textContent = gift.title.trim() || (day === 24 ? "Para ti corazón" : "Un detalle de amor");
+        modalBody.replaceChildren();
+
+        if (gift.text.trim()) {
+          const text = document.createElement("div");
+          text.className = "modal-content";
+          text.textContent = gift.text;
+          modalBody.append(text);
+        } else {
+          const text = document.createElement("p");
+          text.className = "modal-content";
+          text.textContent = "Esta cajita todavía guarda su secreto 😏😘";
+          modalBody.append(text);
+        }
+
+        const imageUrl = safeMediaUrl(gift.imageUrl.trim() || (gift.type === "photo" ? gift.mediaUrl.trim() : ""));
+        const audioUrl = safeMediaUrl(gift.audioUrl.trim() || (gift.type === "audio" ? gift.mediaUrl.trim() : ""));
+        const videoUrl = safeMediaUrl(gift.videoUrl.trim() || (gift.type === "video" ? gift.mediaUrl.trim() : ""));
+        if (imageUrl) {
+          const image = document.createElement("img");
+          image.className = "modal-media";
+          image.src = imageUrl;
+          image.alt = gift.title || "Una foto especial";
+          modalBody.append(image);
+        }
+        if (audioUrl) {
+          const audio = document.createElement("audio");
+          audio.className = "modal-media";
+          audio.src = audioUrl;
+          audio.controls = true;
+          audio.preload = "metadata";
+          modalBody.append(audio);
+        }
+        if (videoUrl) {
+          const video = document.createElement("video");
+          video.className = "modal-media";
+          video.src = videoUrl;
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          modalBody.append(video);
+        }
+
+        const actionUrl = safeExternalUrl(gift.actionUrl.trim());
+        if (actionUrl && gift.actionLabel.trim()) {
+          const link = document.createElement("a");
+          link.className = "modal-action";
+          link.href = actionUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = gift.actionLabel;
+          modalBody.append(link);
+        }
+        renderCalendar();
+        const focusReturn = grid.querySelector(`[data-day="${day}"]`);
+        const revealDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
+        openModalTimer = window.setTimeout(() => {
+          openModalTimer = 0;
+          modal.classList.remove("gift-opened");
+          void modal.offsetWidth;
+          modal.classList.add("gift-opened");
+          openModal(focusReturn);
+        }, revealDelay);
+      }
+
+      // CARTA DE NAVIDAD: edita aquí la pregunta y los textos del formulario.
+      function openLetter() {
+        if (openModalTimer) {
+          window.clearTimeout(openModalTimer);
+          openModalTimer = 0;
+        }
+        modal.classList.remove("gift-opened");
+        document.getElementById("modal-kicker").textContent = "Especial Navidad";
+        document.getElementById("modal-title").textContent = "Escribe tu carta";
+        modalBody.innerHTML = `
+          <form class="letter-form" id="letter-form">
+            <label for="letter-message">¿Qué deseas para Navidad?
+              <textarea id="letter-message" name="message" maxlength="3000" placeholder="Querido Sebashs..."></textarea>
+            </label>
+            <p class="letter-error" id="letter-error" role="alert"></p>
+            <button class="utility-button primary" type="submit">Enviar por WhatsApp</button>
+          </form>`;
+
+        document.getElementById("letter-form").addEventListener("submit", event => {
+          event.preventDefault();
+          const form = new FormData(event.currentTarget);
+          const message = String(form.get("message") || "").trim();
+          const error = document.getElementById("letter-error");
+          if (message.length < 3) {
+            error.textContent = "Escribe tu deseo antes de enviarlo.";
+            return;
+          }
+          const letter = `Carta de Navidad:\n\n${message}`;
+          // Número de WhatsApp que recibirá la carta (código de país + número, sin el signo +).
+          const whatsappUrl = `https://wa.me/524622365639?text=${encodeURIComponent(letter)}`;
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        });
+        openModal();
+      }
+
+      function openSebasLetter() {
+        document.getElementById("modal-kicker").textContent = "Con todo mi amor";
+        document.getElementById("modal-title").textContent = "Una carta de Sebas";
+        modalBody.replaceChildren();
+        const letter = document.createElement("div");
+        letter.className = "modal-content";
+        letter.style.whiteSpace = "pre-wrap";
+        letter.textContent = LETTER_FROM_SEBAS;
+        modalBody.append(letter);
+        modal.classList.remove("gift-opened");
+        openModal(document.getElementById("read-sebas-letter"));
+      }
+
+      document.getElementById("season-year").textContent = seasonYear;
+      cabinDoor.addEventListener("click", event => {
+        const cabinUnlocked = Array.from({ length: 24 }, (_, index) => openedDays.has(index + 1)).every(Boolean);
+        if (!cabinUnlocked) return;
+        cabinSection.classList.add("entered");
+        cabinSection.querySelector(".cabin-interior").setAttribute("aria-hidden", "false");
+        event.currentTarget.setAttribute("aria-expanded", "true");
+      });
+      document.getElementById("cabin-exit").addEventListener("click", () => {
+        cabinSection.classList.remove("entered");
+        cabinSection.querySelector(".cabin-interior").setAttribute("aria-hidden", "true");
+        cabinDoor.setAttribute("aria-expanded", "false");
+        cabinDoor.focus();
+      });
+      document.getElementById("read-sebas-letter").addEventListener("click", openSebasLetter);
+      document.getElementById("write-letter").addEventListener("click", openLetter);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          refreshCalendarDate();
+          scheduleMidnightRefresh();
+        }
+      });
+      modal.querySelector(".modal-close").addEventListener("click", closeModal);
+      modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
+      const revealElements = document.querySelectorAll(".christmas-cabin");
+      if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealElements.forEach(element => revealObserver.observe(element));
+      } else {
+        revealElements.forEach(element => element.classList.add("is-visible"));
+      }
+      renderCalendar();
+      scheduleMidnightRefresh();
+    })();
+  </script>
+</body>
+</html>
