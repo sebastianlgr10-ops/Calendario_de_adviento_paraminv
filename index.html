@@ -532,6 +532,7 @@
     .modal-content { color: #705454; line-height: 1.75; white-space: pre-wrap; }
     .modal-media { display: block; width: 100%; max-height: 360px; margin: 18px 0; border-radius: 14px; object-fit: contain; background: #f6eadb; }
     audio.modal-media { width: 100%; }
+    .spotify-player { display: block; width: 100%; height: 152px; margin: 18px 0; border: 0; border-radius: 12px; }
     .modal-action {
       display: inline-flex;
       min-height: 45px;
@@ -585,6 +586,7 @@
       box-shadow: 0 18px 30px #5f4b4226;
     }
     .cabin-roof {
+      display: none;
       position: absolute;
       z-index: 3;
       top: -92px;
@@ -746,9 +748,7 @@
       min-height: 700px;
       border-color: #a9cad3;
       border-radius: 30px;
-      background:
-        radial-gradient(ellipse at 50% 42%, #f6cc8340 0 10%, transparent 44%),
-        linear-gradient(180deg, #10243d 0%, #224665 48%, #b8d7dc 78%, #f8fbf2 79%);
+      background: url("fondo.jpg") center / cover no-repeat;
       box-shadow: 0 24px 60px #253c533b;
       opacity: 0;
       transform: translateY(36px) scale(.985);
@@ -844,6 +844,7 @@
       box-shadow: 0 0 14px #ffe38c;
     }
     .cabin-house .cabin-chimney {
+      display: none;
       z-index: 3;
       top: -155px;
       right: 14%;
@@ -854,6 +855,7 @@
       box-shadow: 5px 8px 10px #142b3c66;
     }
     .cabin-house .cabin-window {
+      display: none;
       z-index: 5;
       top: 90px;
       width: 82px;
@@ -889,6 +891,7 @@
     .cabin-house .cabin-door:disabled { cursor: not-allowed; filter: grayscale(.65) brightness(.72); }
     .cabin-door::after { top: 82px; right: 11px; width: 12px; height: 12px; box-shadow: 0 0 10px #ffd86c; }
     .cabin-garland {
+      display: none;
       position: absolute;
       z-index: 7;
       top: 16px;
@@ -911,6 +914,7 @@
     }
     @keyframes garland-glow { to { filter: brightness(1.7) drop-shadow(0 0 6px #fff); } }
     .cabin-wreath {
+      display: none;
       position: absolute;
       z-index: 7;
       top: 93px;
@@ -958,7 +962,7 @@
       transition: opacity .9s ease .25s, visibility 0s linear 1.15s;
     }
     .christmas-cabin.entered .cabin-interior { opacity: 1; visibility: visible; transition-delay: .1s, 0s; }
-    .christmas-cabin.entered .cabin-house { transform: translateX(-50%) scale(.86); opacity: 0; pointer-events: none; }
+    .christmas-cabin.entered .cabin-house { transform: translateX(-50%); opacity: 0; pointer-events: none; }
     .christmas-cabin.entered .cabin-copy { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
     .interior-room {
       position: relative;
@@ -1083,6 +1087,36 @@
         radial-gradient(ellipse at 90% 30%, #87977a30, transparent 34rem),
         linear-gradient(145deg, #f0e6d5, #faf6ef 54%, #e8ddc9);
     }
+    body::before {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      background: url("fondo_web.jpg") center top / 280px auto repeat;
+      content: "";
+      opacity: .30;
+      pointer-events: none;
+    }
+    .page { z-index: 1; }
+    .hero { isolation: isolate; }
+    .hero-bow {
+      position: absolute;
+      z-index: 1;
+      top: 8px;
+      left: 8px;
+      width: 72px;
+      height: 64px;
+      object-fit: cover;
+      object-position: center 24%;
+      mix-blend-mode: multiply;
+      opacity: .96;
+      pointer-events: none;
+    }
+    .hero > div:first-of-type {
+      position: relative;
+      z-index: 2;
+      padding-top: 22px;
+    }
+    .hero .progress-card { z-index: 2; }
     .brand { color: #315b46; }
     .brand-mark {
       border-color: #d9c49a;
@@ -1118,8 +1152,10 @@
       background:
         radial-gradient(circle at 18% 22%, #a7864f20 0 1px, transparent 2px),
         radial-gradient(circle at 72% 65%, #a7864f18 0 1px, transparent 2px),
-        linear-gradient(135deg, #faf6ef, #f0e6d5);
+        linear-gradient(135deg, #faf6efdd, #f0e6d5d4);
       box-shadow: 0 12px 32px #2447351a, inset 0 0 0 5px #fffaf4a8;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
     }
     .gift {
       --wrap: #a33d4b;
@@ -1178,31 +1214,11 @@
     .christmas-cabin {
       border-color: #315b46;
       border-radius: 28px;
-      background:
-        radial-gradient(ellipse at 52% 59%, #a7864f55 0, transparent 34%),
-        radial-gradient(ellipse at 49% 18%, #87977a30 0, transparent 42%),
-        radial-gradient(circle at 15% 16%, #f0e6d5 0 1px, transparent 2px),
-        radial-gradient(circle at 84% 22%, #faf6ef 0 1.5px, transparent 2.5px),
-        radial-gradient(circle at 36% 35%, #f0e6d5 0 1px, transparent 2px),
-        linear-gradient(180deg, #244735 0%, #315b46 62%, #87977a 100%);
-      background-size: auto, auto, 97px 83px, 131px 107px, 167px 139px, auto;
+      background: url("fondo.jpg") center bottom / cover no-repeat;
       box-shadow: 0 24px 60px #24473538;
     }
-    .cabin-landscape {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .cabin-snow {
-      z-index: 2;
-      height: 31%;
-      background:
-        radial-gradient(ellipse at 20% 28%, #faf6ef 0 18%, transparent 19%),
-        radial-gradient(ellipse at 82% 32%, #f0e6d5 0 23%, transparent 24%),
-        linear-gradient(180deg, transparent 0 10%, #d9c49a 11%, #faf6ef 43%, #f0e6d5 100%);
-    }
+    .cabin-landscape { display: none; }
+    .cabin-snow { display: none; }
     .cabin-copy {
       border-color: #d9c49a;
       border-radius: 16px;
@@ -1216,31 +1232,22 @@
     .christmas-cabin.is-unlocked .cabin-status { color: #315b46 !important; }
     .cabin-house {
       z-index: 3;
-      bottom: 112px;
-      width: min(590px, 94%);
-      height: 315px;
+      top: 59%;
+      bottom: auto;
+      left: 31.8%;
+      width: clamp(48px, 6.6vw, 78px);
+      height: clamp(88px, 18vh, 128px);
+      transform: translateX(-50%);
       border: 0;
-      background:
-        radial-gradient(ellipse at 3% 50%, #382d29 0 7px, transparent 8px) 0 0 / 105px 58px,
-        radial-gradient(ellipse at 97% 50%, #382d29 0 7px, transparent 8px) 0 29px / 105px 58px,
-        repeating-linear-gradient(0deg, transparent 0 27px, #302820 28px 32px),
-        repeating-linear-gradient(0deg, #49362d 0 12px, #644738 13px 26px, #382d29 27px 30px, #74503a 31px 43px);
-      box-shadow: 0 26px 42px #17291f80, inset 0 8px 18px #d9c49a18;
+      background: transparent;
+      box-shadow: none;
     }
     .cabin-house::before {
       display: none;
     }
-    .cabin-house::after {
-      position: absolute;
-      z-index: 6;
-      right: 38%;
-      bottom: -1px;
-      left: 38%;
-      height: 36px;
-      border: 0;
-      background: linear-gradient(180deg, #d9c49a 0 6px, #49362d 7px 13px, #76543d 14px 26px, #a7864f 27px 32px, transparent 33px);
-      box-shadow: 0 12px 20px #17291f66;
-      content: "";
+    .cabin-house::after, .cabin-roof, .cabin-house .cabin-chimney,
+    .cabin-house .cabin-window, .cabin-garland, .cabin-wreath {
+      display: none;
     }
     .cabin-roof {
       top: -135px;
@@ -1301,26 +1308,30 @@
     .cabin-house .cabin-window.left { left: 12%; }
     .cabin-house .cabin-window.right { right: 12%; }
     .cabin-house .cabin-door {
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 0;
       z-index: 6;
-      width: 86px;
-      height: 151px;
-      border: 8px solid #a7864f;
-      border-bottom: 0;
-      border-radius: 5px 5px 0 0;
-      background:
-        repeating-linear-gradient(90deg, transparent 0 22px, #382d29 23px 26px),
-        linear-gradient(90deg, transparent 47%, #a7864f 48% 52%, transparent 53%),
-        linear-gradient(135deg, #853442, #6f2938);
-      box-shadow: inset 0 0 18px #24473555, 0 4px 10px #17291f66;
+      width: 100%;
+      height: 100%;
+      transform: none;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
     }
-    .cabin-door::after {
-      top: 75px;
-      right: 9px;
-      width: 10px;
-      height: 10px;
-      background: #d9c49a;
-      box-shadow: 0 0 10px #d9c49a;
+    .cabin-house .cabin-door:hover:not(:disabled) {
+      transform: none;
+      background: #fff2;
+      box-shadow: 0 0 0 2px #d9c49a, 0 0 18px #fff8;
     }
+    .cabin-house .cabin-door:focus-visible {
+      outline: 3px solid #d9c49a;
+      outline-offset: 3px;
+    }
+    .cabin-door::after { display: none; }
     .cabin-garland {
       z-index: 7;
       top: 8px;
@@ -1363,10 +1374,11 @@
     }
     .interior-room {
       border: 9px solid #244735;
-      background: #244735;
+      background: #160e18 url("fondo_interior.jpg") center / cover no-repeat;
       box-shadow: 0 0 55px #d9c49a38, 0 20px 60px #0009;
+      image-rendering: auto;
     }
-    .interior-scene { display: block; width: 100%; height: 100%; }
+    .interior-scene { display: none; }
     .fire-flame {
       transform-box: fill-box;
       transform-origin: center bottom;
@@ -1392,16 +1404,38 @@
       color: #244735;
     }
     @media (max-width: 700px) {
-      .cabin-house { bottom: 96px; height: 275px; transform: translateX(-50%) scale(.92); transform-origin: bottom center; }
+      .christmas-cabin:not(.entered) {
+        min-height: 300px;
+        aspect-ratio: 1 / 1;
+        background-position: center;
+      }
+      .cabin-house {
+        top: 58%;
+        left: calc(50% - 107px);
+        bottom: auto;
+        width: 48px;
+        height: 88px;
+        transform: translateX(-50%);
+      }
+      .cabin-house .cabin-door .door-label {
+        left: 0;
+        transform: none;
+      }
       .cabin-roof { top: -119px; height: 137px; }
       .cabin-house .cabin-window { top: 64px; width: 62px; height: 76px; }
-      .cabin-house .cabin-door { width: 74px; height: 132px; }
       .cabin-wreath { top: 69px; width: 42px; height: 42px; }
       .cabin-garland { top: 2px; height: 52px; }
       .cabin-house::after { height: 26px; }
       .cabin-house .cabin-chimney { top: -136px; height: 84px; }
-      .christmas-cabin.entered .cabin-house { transform: translateX(-50%) scale(.86); }
+      .christmas-cabin.entered .cabin-house { transform: translateX(-50%); }
       .interior-scene { min-height: 100%; }
+    }
+    @media (max-width: 760px) {
+      .hero > div:first-of-type { padding-top: 44px; }
+    }
+    @media (max-width: 520px) {
+      .hero-bow { top: 3px; left: 3px; width: 58px; height: 50px; }
+      .hero > div:first-of-type { padding-top: 52px; }
     }
 
   </style>
@@ -1413,6 +1447,7 @@
     </header>
 
     <section class="hero" aria-labelledby="page-title">
+      <img class="hero-bow" src="moño.jpg" alt="" aria-hidden="true">
       <div>
         <p class="eyebrow">24 días · 24 sorpresas</p>
         <h1 id="page-title">Un regalo para cada día mi amor.</h1>
@@ -1536,8 +1571,8 @@
       </div>
       <div class="cabin-interior" aria-hidden="true">
         <button class="cabin-exit" id="cabin-exit" type="button">↩ Salir de la cabaña</button>
-        <div class="interior-room">
-          <svg class="interior-scene" viewBox="0 0 960 540" role="img" aria-labelledby="room-title room-desc" preserveAspectRatio="xMidYMid slice">
+        <div class="interior-room" role="group" aria-label="Interior navideño de la cabaña">
+          <svg class="interior-scene" aria-hidden="true" viewBox="0 0 960 540" role="img" aria-labelledby="room-title room-desc" preserveAspectRatio="xMidYMid slice">
             <title id="room-title">Interior navideño de la cabaña</title>
             <desc id="room-desc">Una sala de troncos cálida y detallada, con chimenea de piedra encendida, guirnalda, árbol decorado, regalos y una ventana arqueada con pinos nevados.</desc>
             <defs>
@@ -1666,13 +1701,15 @@
       // Puedes usar varios medios por regalo. Para enlaces extra usa actionLabel y actionUrl.
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
-        1: { type: "photo", title: "Sorpresa · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso o un regalo para esta navidad corazon,tal vez no quieras escoger nada por que ya te conosco, pero quiero darte algo lindo que de verdad quieras y te guste esta navidad JAJAJAJA ☹️💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        1: { type: "photo", title: "Sorpresa · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+
         // REGALO DÍA 2
         2: { type: "photo", title: "Sorpresa · día 2", text: "Holiiiii mi amorcioo lindo hoy es el dia dos de las 24 sorpresas,se me hace mucho 24 dias JAJAJJA no tengo tanta imaginacion para las sorpresas corazon ☹️,hoy de sorpresa son unas pequeñas palabras que te escribi hace poquito:  _______________________________________________________  Jenni,mi vida esto que te escribo es para agradecerte todo lo que tu haces por mi,tal vez esto sea una carta mas, pero en ella te espreso todo el amor,cariño y felicidad que siento por ti,cuando te digo que yo te amo mucho mas no lo digo por que si,lo digo por que de verdad lo siento, cuando estamos sentados en el recreo y te miro me doy cuenta de la suerte que tengo,como algien como yo,tiene algo tan lindo como tu en su vida que realmete lo ama,no se si tedas cuenta pero podria pasarme toda una vida viendote y admirando tu linda carita que me llena de alegria y que tiene la fantastica habilidad de hacerme sonreir nadamas de verla,esta navidad es la segunda junto a ti y espero que no sea la ultima corazon,quiro que algun dia podamos cenar juntos en navidad, armar juntos el arbol de navidad,adornar nuestra casita y tal vez ser los reyes magos no lo cres??JAJAJAJ 🥹 quiero pasar toda mi vida a tu lado Jenni me llenes de alegria y me complemetas tan bien que es impodible decribirlo,te amo mucgo muchooo muchisimooo amor. con cariño,sebas, un loco muy enamorado de ti ❤️. ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 3
         3: { type: "audio", title: "Sorpresa · día 3",text:"Holaaa amor ya es el tercer diaaaa,hoy que es jueves no se a que hora lo vayas a ver esto pero espero en la mañana por que como es el ultimo dia de clases esta sorpresa te la voy a dar ahi 💕,te amoooooo  ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 4
-        4: { type: "ticket", title: "Sorpresa · día 4", text: "Este es el contenido de ejemplo del día 4. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        // Pega el enlace de la canción entre comillas en spotifyUrl.
+        4: { type: "ticket", title: "Sorpresa · día 4", text: "Holaaa otra vez presiosa el día 4,osea hoy, estuve pensado mucho en que ponerte y decidi en dedicarte una cancion ,ayyyyy amor esque son muchos dias no se me ocurren muchas cosaaass, peldonameeeee te amo muchoooo ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "", spotifyUrl: "https://open.spotify.com/intl-es/track/4p0kEgpnSoZR3r1HXeCp9E?si=4a9000e982f04cb8" },
         // REGALO DÍA 5
         5: { type: "date", title: "Sorpresa · día 5", text: "Este es el contenido de ejemplo del día 5. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 6
@@ -1717,7 +1754,7 @@
       const defaultGifts = Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
         const day = index + 1;
         const type = day === 24 ? "letter" : ["text", "photo", "audio", "ticket", "date", "real"][(day - 1) % 6];
-        return [day, { type, title: day === 24 ? "Para ti, mi amor" : "Una sorpresa para ti", text: "", imageUrl: "", audioUrl: "", videoUrl: "", mediaUrl: "", actionLabel: "", actionUrl: "" }];
+        return [day, { type, title: day === 24 ? "Para ti, mi amor" : "Una sorpresa para ti", text: "", imageUrl: "", audioUrl: "", videoUrl: "", mediaUrl: "", actionLabel: "", actionUrl: "", spotifyUrl: "" }];
       }));
       const shuffledDays = [7, 18, 3, 22, 11, 1, 15, 24, 5, 20, 9, 13, 2, 17, 6, 21, 12, 4, 19, 8, 23, 14, 10, 16];
       const sizes = ["", "size-wide", "", "size-tall", "", "size-large", "", "", "size-wide", "", "size-tall", "", "", "size-large", "", "size-wide", "", "size-tall", "", "", "size-large", "", "", "size-wide"];
@@ -1882,6 +1919,25 @@
         }
       }
 
+      function safeSpotifyEmbedUrl(value) {
+        const input = value.trim();
+        if (!input) return "";
+        try {
+          const url = new URL(input);
+          const segments = url.pathname.split("/").filter(Boolean);
+          const trackIndex = segments.indexOf("track");
+          const trackId = segments[trackIndex + 1];
+          if (url.protocol === "https:" && url.hostname === "open.spotify.com" && /^[A-Za-z0-9]{22}$/.test(trackId || "")) {
+            return `https://open.spotify.com/embed/track/${trackId}?utm_source=generator`;
+          }
+        } catch (error) {
+          console.warn("Pega un enlace válido de una canción de Spotify en spotifyUrl.", error);
+          return "";
+        }
+        console.warn("Usa un enlace de canción con formato https://open.spotify.com/track/ID en spotifyUrl.");
+        return "";
+      }
+
       function safeMediaUrl(value) {
         const path = value.trim().replace(/\\/g, "/");
         if (!path) return "";
@@ -1957,6 +2013,20 @@
           video.preload = "metadata";
           video.playsInline = true;
           modalBody.append(video);
+        }
+
+        if (day === 4) {
+          const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
+          if (spotifyUrl) {
+            const player = document.createElement("iframe");
+            player.className = "spotify-player";
+            player.src = spotifyUrl;
+            player.title = "Reproductor de Spotify";
+            player.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+            player.loading = "lazy";
+            player.referrerPolicy = "strict-origin-when-cross-origin";
+            modalBody.append(player);
+          }
         }
 
         const actionUrl = safeExternalUrl(gift.actionUrl.trim());
