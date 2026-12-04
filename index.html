@@ -697,6 +697,88 @@
     .letter-form textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
     .letter-error { min-height: 1.2em; margin: 0; color: #a1303d; font-size: .85rem; }
 
+    .modal.crossword-open .modal-card { width: min(760px, 100%); }
+    .crossword-instructions { margin: 0 0 14px; color: #596c59; font-size: .9rem; line-height: 1.5; }
+    .crossword-grid-wrap { overflow-x: auto; padding: 4px 0 12px; }
+    .crossword-grid {
+      display: grid;
+      width: max-content;
+      margin: 0 auto;
+      grid-template-columns: repeat(var(--crossword-columns), var(--crossword-cell-size));
+      grid-template-rows: repeat(var(--crossword-rows), var(--crossword-cell-size));
+      gap: 2px;
+    }
+    .crossword-cell {
+      position: relative;
+      min-width: 0;
+      aspect-ratio: 1;
+      border: 1px solid #a7864f;
+      border-radius: 3px;
+      background: #fffefa;
+    }
+    .crossword-cell-number {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 2px;
+      color: #725453;
+      font-size: .48rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .crossword-cell input {
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      border: 0;
+      border-radius: inherit;
+      background: transparent;
+      color: #244735;
+      font-size: clamp(.62rem, 2.5vw, .95rem);
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .crossword-cell.has-number input { padding-top: 7px; }
+    .crossword-cell.is-correct { border-color: #34734a; background: #e2f2e5; }
+    .crossword-cell.is-incorrect { border-color: #b42332; background: #fde4e4; }
+    .crossword-clues {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .crossword-clue-group h3 {
+      margin: 0 0 8px;
+      color: #244735;
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .crossword-clue-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .crossword-clue {
+      display: grid;
+      width: 100%;
+      grid-template-columns: 25px minmax(0, 1fr);
+      gap: 2px 6px;
+      padding: 8px;
+      border: 1px solid #d9c49a;
+      border-radius: 10px;
+      background: #faf6ef;
+      color: #244735;
+      cursor: pointer;
+      text-align: left;
+    }
+    .crossword-clue[aria-pressed="true"] { border-color: #853442; box-shadow: 0 0 0 2px #85344222; }
+    .crossword-clue-number { font-weight: 800; }
+    .crossword-clue-status { grid-column: 2; min-height: 1em; font-size: .76rem; font-weight: 800; }
+    .crossword-clue-status.is-correct { color: #287342; }
+    .crossword-clue-status.is-incorrect { color: #b42332; }
+    @media (max-width: 520px) {
+      .crossword-clues { grid-template-columns: 1fr; gap: 12px; }
+      .crossword-clue { font-size: .84rem; }
+    }
+
     .garland-divider {
       display: none;
     }
@@ -1696,24 +1778,34 @@
       const OPENED_KEY = "adviento-amor-abiertos-v2";
       // CARTA DE SEBAS: edita el texto entre las comillas invertidas; puedes escribir varias líneas.
       const LETTER_FROM_SEBAS = `Escribe aquí la carta de Sebas para Jenni.`;
+      const CROSSWORD_WORDS = [
+        { id: "game", number: 1, direction: "vertical", row: 0, column: 14, clue: "Nuestro juego favorito es...", answer: "guerradepulgares" },
+        { id: "first-date", number: 2, direction: "vertical", row: 2, column: 1, clue: "Nuestra primera cita fue en...", answer: "elparqueirekua" },
+        { id: "happy", number: 3, direction: "vertical", row: 4, column: 8, clue: "¿Qué es lo que me hace feliz?", answer: "Jenni" },
+        { id: "nickname", number: 4, direction: "horizontal", row: 5, column: 7, clue: "El apodo favorito que te tengo es...", answer: "pechocha" },
+        { id: "laugh", number: 5, direction: "horizontal", row: 8, column: 3, clue: "¿Qué nos da risa?", answer: "cosquillas" },
+        { id: "greeting", number: 6, direction: "vertical", row: 8, column: 6, clue: "Cuando yo digo «chiichiiii», tú dices...", answer: "queyes?" },
+        { id: "number", number: 7, direction: "horizontal", row: 10, column: 0, clue: "¿Cuál es el número más pro para nosotros?", answer: "sixseven" },
+        { id: "emoji", number: 8, direction: "horizontal", row: 12, column: 5, clue: "¿Cuál es nuestro emoji favorito?", answer: "lenguita" }
+      ];
       // REGALOS: usa rutas relativas desde esta carpeta, por ejemplo "regalos/dia-01.jpg".
       // Extensiones comunes: imagen .jpg/.png/.webp, audio .mp3/.wav/.ogg, video .mp4/.webm.
       // Puedes usar varios medios por regalo. Para enlaces extra usa actionLabel y actionUrl.
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
-        1: { type: "photo", title: "Sorpresa · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
 
         // REGALO DÍA 2
-        2: { type: "photo", title: "Sorpresa · día 2", text: "Holiiiii mi amorcioo lindo hoy es el dia dos de las 24 sorpresas,se me hace mucho 24 dias JAJAJJA no tengo tanta imaginacion para las sorpresas corazon ☹️,hoy de sorpresa son unas pequeñas palabras que te escribi hace poquito:  _______________________________________________________  Jenni,mi vida esto que te escribo es para agradecerte todo lo que tu haces por mi,tal vez esto sea una carta mas, pero en ella te espreso todo el amor,cariño y felicidad que siento por ti,cuando te digo que yo te amo mucho mas no lo digo por que si,lo digo por que de verdad lo siento, cuando estamos sentados en el recreo y te miro me doy cuenta de la suerte que tengo,como algien como yo,tiene algo tan lindo como tu en su vida que realmete lo ama,no se si tedas cuenta pero podria pasarme toda una vida viendote y admirando tu linda carita que me llena de alegria y que tiene la fantastica habilidad de hacerme sonreir nadamas de verla,esta navidad es la segunda junto a ti y espero que no sea la ultima corazon,quiro que algun dia podamos cenar juntos en navidad, armar juntos el arbol de navidad,adornar nuestra casita y tal vez ser los reyes magos no lo cres??JAJAJAJ 🥹 quiero pasar toda mi vida a tu lado Jenni me llenes de alegria y me complemetas tan bien que es impodible decribirlo,te amo mucgo muchooo muchisimooo amor. con cariño,sebas, un loco muy enamorado de ti ❤️. ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        2: { type: "photo", title: "Cartita · día 2", text: "Holiiiii mi amorcioo lindo hoy es el dia dos de las 24 sorpresas,se me hace mucho 24 dias JAJAJJA no tengo tanta imaginacion para las sorpresas corazon ☹️,hoy de sorpresa son unas pequeñas palabras que te escribi hace poquito:  _______________________________________________________  Jenni,mi vida esto que te escribo es para agradecerte todo lo que tu haces por mi,tal vez esto sea una carta mas, pero en ella te espreso todo el amor,cariño y felicidad que siento por ti,cuando te digo que yo te amo mucho mas no lo digo por que si,lo digo por que de verdad lo siento, cuando estamos sentados en el recreo y te miro me doy cuenta de la suerte que tengo,como algien como yo,tiene algo tan lindo como tu en su vida que realmete lo ama,no se si tedas cuenta pero podria pasarme toda una vida viendote y admirando tu linda carita que me llena de alegria y que tiene la fantastica habilidad de hacerme sonreir nadamas de verla,esta navidad es la segunda junto a ti y espero que no sea la ultima corazon,quiro que algun dia podamos cenar juntos en navidad, armar juntos el arbol de navidad,adornar nuestra casita y tal vez ser los reyes magos no lo cres??JAJAJAJ 🥹 quiero pasar toda mi vida a tu lado Jenni me llenes de alegria y me complemetas tan bien que es impodible decribirlo,te amo mucgo muchooo muchisimooo amor. con cariño,sebas, un loco muy enamorado de ti ❤️. ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 3
-        3: { type: "audio", title: "Sorpresa · día 3",text:"Holaaa amor ya es el tercer diaaaa,hoy que es jueves no se a que hora lo vayas a ver esto pero espero en la mañana por que como es el ultimo dia de clases esta sorpresa te la voy a dar ahi 💕,te amoooooo  ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        3: { type: "audio", title: "Peluchitooo · día 3",text:"Holaaa amor ya es el tercer diaaaa,hoy que es jueves no se a que hora lo vayas a ver esto pero espero en la mañana por que como es el ultimo dia de clases esta sorpresa te la voy a dar ahi 💕,te amoooooo  ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 4
         // Pega el enlace de la canción entre comillas en spotifyUrl.
-        4: { type: "ticket", title: "Sorpresa · día 4", text: "Holaaa otra vez presiosa el día 4,osea hoy, estuve pensado mucho en que ponerte y decidi en dedicarte una cancion ,ayyyyy amor esque son muchos dias no se me ocurren muchas cosaaass, peldonameeeee te amo muchoooo ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "", spotifyUrl: "https://open.spotify.com/intl-es/track/4p0kEgpnSoZR3r1HXeCp9E?si=4a9000e982f04cb8" },
+        4: { type: "ticket", title: "Nuestra canción ❤️· día 4", text: "Holaaa otra vez presiosa el día 4,osea hoy, estuve pensado mucho en que ponerte y me acorde que dijiste que querias escuchar esta cancion en nustra boda JAJAJAJ,es una cancion muy bonita corazon te la dedico con mucho amor y yo tambien la quiero escuchar en nuestra boda,pense en poner una cancion navideña pero no JAJAJA mejor una que nos guste a los dos,ayyyyy amor esque son muchos dias no se me ocurren muchas cosaaass, peldonameeeee te amo muchoooo ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "", spotifyUrl: "https://open.spotify.com/intl-es/track/04kdbkyXKEGnbRxqLKjchb?si=8fedbf43d6f44e53" },
         // REGALO DÍA 5
-        5: { type: "date", title: "Sorpresa · día 5", text: "Este es el contenido de ejemplo del día 5. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        5: { type: "date", title: "Robux 👅· día 5", text: "Holaaaa amor,el regalo de hoy es una tarjeta de robox JAJAJAJ,por eso te pedi tu correo,te deveria llegar el viernes en la madrugada o el sabodo en la mañana ya solo cangeas el codigo en roblox, no sabia que mash regalarte JAJAJAJ,disfrulos te amo muchooooo 😚❤️ ", imageUrl: "roblox.png", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 6
-        6: { type: "real", title: "Sorpresa · día 6", text: "Este es el contenido de ejemplo del día 6. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        6: { type: "crossword", title: "crucigrama 💕", text: "Completa las ocho palabras letra por letra. Cada respuesta se revisa al terminarla.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 7
         7: { type: "text", title: "Sorpresa · día 7", text: "Este es el contenido de ejemplo del día 7. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 8
@@ -1905,6 +1997,7 @@
         }
         modal.hidden = true;
         modal.classList.remove("gift-opened");
+        modal.classList.remove("crossword-open");
         document.body.style.overflow = "";
         modalBody.replaceChildren();
         if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
@@ -1955,6 +2048,184 @@
         return "";
       }
 
+      function normalizeCrosswordAnswer(value) {
+        return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleUpperCase("es").replace(/[^A-Z]/g, "");
+      }
+
+      function renderCrossword() {
+        const instructions = document.createElement("p");
+        instructions.className = "crossword-instructions";
+        instructions.textContent = "Toca una pista y escribe la respuesta en las casillas. Se marcará en verde si es correcta y en rojo si no.";
+        modalBody.append(instructions);
+
+        const gridWrap = document.createElement("div");
+        gridWrap.className = "crossword-grid-wrap";
+        const crosswordGrid = document.createElement("div");
+        crosswordGrid.className = "crossword-grid";
+        crosswordGrid.setAttribute("role", "group");
+        crosswordGrid.setAttribute("aria-label", "Tablero del crucigrama");
+        crosswordGrid.style.setProperty("--crossword-columns", "15");
+        crosswordGrid.style.setProperty("--crossword-rows", "16");
+        crosswordGrid.style.setProperty("--crossword-cell-size", "clamp(14px, 4vw, 23px)");
+        gridWrap.append(crosswordGrid);
+        modalBody.append(gridWrap);
+
+        const clues = document.createElement("div");
+        clues.className = "crossword-clues";
+        const clueGroups = {};
+        for (const [direction, title] of [["horizontal", "Horizontales"], ["vertical", "Verticales"]]) {
+          const section = document.createElement("section");
+          section.className = "crossword-clue-group";
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          const list = document.createElement("ul");
+          list.className = "crossword-clue-list";
+          section.append(heading, list);
+          clues.append(section);
+          clueGroups[direction] = list;
+        }
+
+        const wordCells = new Map();
+        const cellRecords = new Map();
+        const cellInputs = new Map();
+        const statusElements = new Map();
+        const wordStatuses = new Map();
+        let activeWordId = CROSSWORD_WORDS[0].id;
+
+        for (const word of CROSSWORD_WORDS) {
+          const answer = normalizeCrosswordAnswer(word.answer);
+          const keys = [];
+          for (let index = 0; index < answer.length; index += 1) {
+            const row = word.row + (word.direction === "vertical" ? index : 0);
+            const column = word.column + (word.direction === "horizontal" ? index : 0);
+            const key = `${row}-${column}`;
+            keys.push(key);
+            const existing = cellRecords.get(key);
+            if (existing) {
+              existing.wordIds.push(word.id);
+              if (index === 0) existing.number = word.number;
+            } else {
+              cellRecords.set(key, { row, column, letter: answer[index], wordIds: [word.id], number: index === 0 ? word.number : null });
+            }
+          }
+          wordCells.set(word.id, keys);
+
+          const item = document.createElement("li");
+          const clueButton = document.createElement("button");
+          clueButton.type = "button";
+          clueButton.className = "crossword-clue";
+          clueButton.setAttribute("aria-pressed", "false");
+          clueButton.setAttribute("aria-label", `${word.number}, ${word.clue}`);
+          const number = document.createElement("span");
+          number.className = "crossword-clue-number";
+          number.textContent = `${word.number}.`;
+          const clueText = document.createElement("span");
+          clueText.id = `crossword-clue-${word.id}`;
+          clueText.textContent = word.clue;
+          const status = document.createElement("span");
+          status.className = "crossword-clue-status";
+          status.id = `crossword-status-${word.id}`;
+          status.setAttribute("aria-live", "polite");
+          clueButton.append(number, clueText, status);
+          item.append(clueButton);
+          clueGroups[word.direction].append(item);
+          statusElements.set(word.id, status);
+
+          clueButton.addEventListener("click", () => {
+            activeWordId = word.id;
+            clues.querySelectorAll(".crossword-clue").forEach(button => button.setAttribute("aria-pressed", String(button === clueButton)));
+            cellInputs.get(keys[0]).focus();
+          });
+        }
+
+        for (const [key, record] of cellRecords) {
+          const cell = document.createElement("div");
+          cell.className = "crossword-cell";
+          cell.style.gridRow = String(record.row + 1);
+          cell.style.gridColumn = String(record.column + 1);
+          if (record.number !== null) {
+            cell.classList.add("has-number");
+            const number = document.createElement("span");
+            number.className = "crossword-cell-number";
+            number.textContent = String(record.number);
+            cell.append(number);
+          }
+
+          const input = document.createElement("input");
+          input.type = "text";
+          input.maxLength = 1;
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.setAttribute("aria-label", `Casilla ${record.row + 1}, ${record.column + 1}`);
+          input.setAttribute("aria-describedby", record.wordIds.map(id => `crossword-clue-${id}`).join(" "));
+          input.dataset.cell = key;
+          cell.append(input);
+          crosswordGrid.append(cell);
+          record.element = cell;
+          cellInputs.set(key, input);
+        }
+
+        function updateWordStatus(word) {
+          const keys = wordCells.get(word.id);
+          const values = keys.map(key => cellInputs.get(key).value);
+          const complete = values.every(Boolean);
+          const status = statusElements.get(word.id);
+          if (!complete) {
+            wordStatuses.delete(word.id);
+            status.textContent = "";
+            status.className = "crossword-clue-status";
+            return;
+          }
+
+          const correct = normalizeCrosswordAnswer(values.join("")) === normalizeCrosswordAnswer(word.answer);
+          wordStatuses.set(word.id, correct);
+          status.textContent = correct ? "¡Correcta!" : "Incorrecta";
+          status.className = `crossword-clue-status ${correct ? "is-correct" : "is-incorrect"}`;
+        }
+
+        function updateCellFeedback() {
+          for (const record of cellRecords.values()) {
+            const states = record.wordIds.map(id => wordStatuses.get(id)).filter(state => state !== undefined);
+            record.element.classList.toggle("is-incorrect", states.includes(false));
+            record.element.classList.toggle("is-correct", states.length > 0 && states.every(Boolean));
+            const input = cellInputs.get(`${record.row}-${record.column}`);
+            if (states.includes(false)) input.setAttribute("aria-invalid", "true");
+            else if (states.length > 0 && states.every(Boolean)) input.setAttribute("aria-invalid", "false");
+            else input.removeAttribute("aria-invalid");
+          }
+        }
+
+        for (const [key, input] of cellInputs) {
+          const record = cellRecords.get(key);
+          input.addEventListener("focus", () => {
+            input.select();
+            if (!record.wordIds.includes(activeWordId)) activeWordId = record.wordIds[0];
+          });
+          input.addEventListener("input", () => {
+            input.value = normalizeCrosswordAnswer(input.value).slice(0, 1);
+            for (const id of record.wordIds) updateWordStatus(CROSSWORD_WORDS.find(word => word.id === id));
+            updateCellFeedback();
+            if (input.value) {
+              const keys = wordCells.get(activeWordId);
+              const nextKey = keys[keys.indexOf(key) + 1];
+              if (nextKey) cellInputs.get(nextKey).focus();
+            }
+          });
+          input.addEventListener("keydown", event => {
+            if (event.key === "Backspace" && !input.value) {
+              const keys = wordCells.get(activeWordId);
+              const previousKey = keys[keys.indexOf(key) - 1];
+              if (previousKey) {
+                event.preventDefault();
+                cellInputs.get(previousKey).focus();
+              }
+            }
+          });
+        }
+
+        modalBody.append(clues);
+      }
+
       function openGift(day) {
         if (day > maxAvailable) return;
         const gift = gifts[day];
@@ -1971,6 +2242,7 @@
         recentlyOpenedDay = day;
         if (recentlyOpenedTimer) window.clearTimeout(recentlyOpenedTimer);
         recentlyOpenedTimer = window.setTimeout(() => { recentlyOpenedDay = null; }, 900);
+        modal.classList.toggle("crossword-open", day === 6);
         document.getElementById("modal-kicker").textContent = day === 24 ? "24 de diciembre · con todo mi amor" : `Día ${day} · una sorpresa para mi amor`;
         document.getElementById("modal-title").textContent = gift.title.trim() || (day === 24 ? "Para ti corazón" : "Un detalle de amor");
         modalBody.replaceChildren();
@@ -2015,6 +2287,8 @@
           modalBody.append(video);
         }
 
+        if (day === 6) renderCrossword();
+
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
           if (spotifyUrl) {
@@ -2058,6 +2332,7 @@
           openModalTimer = 0;
         }
         modal.classList.remove("gift-opened");
+        modal.classList.remove("crossword-open");
         document.getElementById("modal-kicker").textContent = "Especial Navidad";
         document.getElementById("modal-title").textContent = "Escribe tu carta";
         modalBody.innerHTML = `
@@ -2096,6 +2371,7 @@
         letter.textContent = LETTER_FROM_SEBAS;
         modalBody.append(letter);
         modal.classList.remove("gift-opened");
+        modal.classList.remove("crossword-open");
         openModal(document.getElementById("read-sebas-letter"));
       }
 
