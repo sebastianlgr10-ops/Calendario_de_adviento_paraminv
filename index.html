@@ -532,6 +532,81 @@
     .modal-content { color: #705454; line-height: 1.75; white-space: pre-wrap; }
     .modal-media { display: block; width: 100%; max-height: 360px; margin: 18px 0; border-radius: 14px; object-fit: contain; background: #f6eadb; }
     audio.modal-media { width: 100%; }
+    .photobooth-stage {
+      position: relative;
+      width: min(100%, 440px);
+      margin: 20px auto 0;
+    }
+    .photobooth-machine-wrap {
+      position: relative;
+    }
+    .photobooth-machine {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+    }
+    .photobooth-print-strip {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      width: clamp(58px, 17%, 84px);
+      margin-top: -37.6%;
+      margin-left: 13.8%;
+      flex-direction: column;
+      padding: 6px 5px 10px;
+      border: 1px solid #e4d8cb;
+      background: linear-gradient(145deg, #fffefa, #f8f2e9);
+      box-shadow: 0 7px 15px #26171455;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-18px);
+      transition: clip-path .4s ease, transform .6s cubic-bezier(.16,.85,.25,1);
+    }
+    .photobooth-print {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 4px 0 7px;
+      border: 0;
+      border-bottom: 1px dashed #e4d8cb;
+      border-radius: 0;
+      background: transparent;
+      color: #78514a;
+      cursor: zoom-in;
+      font: inherit;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .photobooth-print:last-child { border-bottom: 0; }
+    .photobooth-print:disabled { opacity: 1; color: #78514a; }
+    .photobooth-print:hover,
+    .photobooth-print:focus-visible,
+    .photobooth-print.is-enlarged {
+      position: relative;
+      z-index: 3;
+      background: #fffefa;
+      box-shadow: 0 10px 24px #26171455;
+      transform: scale(2.1);
+      transform-origin: left center;
+    }
+    .photobooth-print:focus-visible { outline: 2px solid #bd6555; outline-offset: 2px; }
+    .photobooth-print img {
+      display: block;
+      width: 100%;
+      height: 78px;
+      object-fit: contain;
+      background: #f0e9e1;
+    }
+    .photobooth-print-caption {
+      margin-top: 3px;
+      color: #78514a;
+      font-family: Georgia, serif;
+      font-size: .62rem;
+      text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .photobooth-print-strip, .photobooth-print { transition: none; }
+    }
     .spotify-player { display: block; width: 100%; height: 152px; margin: 18px 0; border: 0; border-radius: 12px; }
     .modal-action {
       display: inline-flex;
@@ -774,9 +849,73 @@
     .crossword-clue-status { grid-column: 2; min-height: 1em; font-size: .76rem; font-weight: 800; }
     .crossword-clue-status.is-correct { color: #287342; }
     .crossword-clue-status.is-incorrect { color: #b42332; }
+    .modal.sebas-letter-open .modal-card {
+      width: min(780px, 100%);
+      padding: 20px;
+      border-color: #7d3036;
+      background: #571319;
+      box-shadow: 0 24px 70px #17090b99;
+    }
+    .modal.sebas-letter-open .modal-kicker { color: #f1c5a6; }
+    .modal.sebas-letter-open h2 { color: #fff1dc; }
+    .sebas-letter-scene {
+      position: relative;
+      overflow: hidden;
+      padding: 38px 16px 24px;
+      border: 1px solid #381014;
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at center, #8b252b55, transparent 70%),
+        repeating-linear-gradient(90deg, #4d0d13 0 3px, #68141b 3px 6px, #500e15 6px 9px);
+      box-shadow: inset 0 0 28px #21070a, 0 8px 18px #2c131355;
+    }
+    .sebas-letter-paper {
+      position: relative;
+      width: min(620px, 100%);
+      min-height: 480px;
+      margin: 0 auto;
+      padding: 64px clamp(28px, 6vw, 58px) 48px;
+      clip-path: polygon(3% 2%, 10% 1%, 17% 2%, 25% 1%, 33% 2%, 42% 1%, 51% 2%, 59% 1%, 68% 2%, 78% 1%, 87% 2%, 97% 1%, 98% 8%, 99% 16%, 98% 24%, 99% 33%, 98% 42%, 99% 50%, 98% 61%, 99% 70%, 98% 80%, 99% 91%, 97% 98%, 88% 99%, 78% 98%, 69% 99%, 60% 98%, 50% 99%, 40% 98%, 31% 99%, 21% 98%, 10% 99%, 2% 97%, 1% 88%, 2% 78%, 1% 68%, 2% 57%, 1% 48%, 2% 39%, 1% 29%, 2% 19%, 1% 10%);
+      background:
+        radial-gradient(ellipse at 50% 0, #fffdf6aa, transparent 55%),
+        radial-gradient(circle at 20% 30%, #a88b7020 0 1px, transparent 2px),
+        radial-gradient(circle at 75% 68%, #a88b7020 0 1px, transparent 2px),
+        linear-gradient(145deg, #f3eadb, #e5d7c3 55%, #f5ecde);
+      background-size: auto, 19px 17px, 23px 21px, auto;
+      box-shadow: 0 12px 25px #170e0e88, inset 0 0 35px #987c6040;
+      color: #44332a !important;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(.95rem, 2vw, 1.08rem);
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+    .sebas-letter-seal {
+      position: absolute;
+      z-index: 2;
+      top: 4px;
+      left: 50%;
+      display: grid;
+      width: 72px;
+      height: 72px;
+      transform: translateX(-50%);
+      place-items: center;
+      border: 3px solid #a34a55;
+      border-radius: 48% 52% 50% 49% / 51% 48% 52% 49%;
+      background: radial-gradient(circle at 34% 26%, #d47c83, #a23a48 38%, #741b28 72%, #4f1018);
+      box-shadow: 0 4px 8px #2c101588, inset 0 0 0 2px #d8888a66, inset 0 -5px 8px #3d0a1288;
+      filter: drop-shadow(0 2px 2px #2c101588);
+    }
+    .sebas-letter-seal svg { width: 56px; height: 56px; overflow: visible; filter: drop-shadow(1px 2px 1px #4c0d15) drop-shadow(-1px -1px 1px #e18b8b); }
+    .sebas-letter-seal-petal { fill: #8f2936; stroke: #d98488; stroke-width: 1.2; }
+    .sebas-letter-seal-vein { fill: none; stroke: #e6a1a1; stroke-width: .7; stroke-linecap: round; opacity: .65; }
+    .sebas-letter-seal-center { fill: #701823; stroke: #e19a9c; stroke-width: 1.5; }
+    .sebas-letter-seal-center-dot { fill: #df9296; }
     @media (max-width: 520px) {
       .crossword-clues { grid-template-columns: 1fr; gap: 12px; }
       .crossword-clue { font-size: .84rem; }
+      .modal.sebas-letter-open .modal-card { padding: 12px; }
+      .sebas-letter-scene { padding: 34px 8px 12px; }
+      .sebas-letter-paper { min-height: 420px; padding: 58px 25px 38px; }
     }
 
     .garland-divider {
@@ -1531,7 +1670,7 @@
     <section class="hero" aria-labelledby="page-title">
       <img class="hero-bow" src="moño.jpg" alt="" aria-hidden="true">
       <div>
-        <p class="eyebrow">24 días · 24 sorpresas</p>
+        <p class="eyebrow">24 días · 25 sorpresas</p>
         <h1 id="page-title">Un regalo para cada día mi amor.</h1>
         <p class="hero-copy">Preparé pequeñas sorpresas para hacer más bonita nuestra navidad, Hay una caja para cada día, pero tendrás que esperar para abrirlos todos. ♡</p>
       </div>
@@ -1628,7 +1767,7 @@
     <section class="christmas-cabin" id="christmas-cabin" aria-labelledby="cabin-title">
       <div class="cabin-copy">
         <h2 id="cabin-title">Una cabañita </h2>
-        <p>Una sorpresa más te espera detrás de la puerta amor ❤️</p>
+        <p>La sorpresa 25 te espera detrás de la puerta, amor ❤️</p>
         <p class="cabin-status" id="cabin-status" aria-live="polite"></p>
       </div>
       <svg class="cabin-landscape" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -1753,7 +1892,7 @@
           </svg>
           <div class="letter-entry">
             <!-- CARTA DE SEBAS: su texto se personaliza en LETTER_FROM_SEBAS, en el script. -->
-            <button class="utility-button read-letter-button" id="read-sebas-letter" type="button">💌 Ver la carta de Sebas</button>
+            <button class="utility-button read-letter-button" id="read-sebas-letter" type="button">💌 leer la carta de Sebas</button>
             <!-- CARTA DE NAVIDAD: formulario y preguntas configurables en openLetter(), en el script. -->
             <button class="utility-button primary" id="write-letter" type="button">Escribir mi carta de Navidad 👅</button>
           </div>
@@ -1777,7 +1916,7 @@
     (() => {
       const OPENED_KEY = "adviento-amor-abiertos-v2";
       // CARTA DE SEBAS: edita el texto entre las comillas invertidas; puedes escribir varias líneas.
-      const LETTER_FROM_SEBAS = `Escribe aquí la carta de Sebas para Jenni.`;
+      const LETTER_FROM_SEBAS = `Mi vida...                                 ________________________                                     hoy seria el ultimo dia de este pequeño regalo que he preparado para ti mientras esperabamos juntos el dia de navidad,esta epoca del año es unas de mis favoritas sabes,en realidad me gustan todas pero en invierno es la que mas disfruto,por que tengo recuerdo muy lindo y tu eres con quien mas disfruto estar tu compañia es la mejor de todas corazon,me encanta cuando me abrazas y me dices que me amas,quiero seguir pasando mil y un millon de navidades mas a tu lado amor por toda la eternidad,siento que aveces soy muy repetitivo en las cartas ,pero qen esta aparte de decirte que te amo mucho muhisimoooooo tambien quiero decirte lo muy especial ,importante,increible,hermosa y todo lo que mas que ya sabes por que de verdad lo eres corazon ,me duele que no lo cres pero a mis ojos eres la mujer perfecta ,cuando estamos juntos y te veo me doy cuenta de la suerte que tuve de conoserte y de que seas mi novia ,jenni esta es una carta mash de amor para ti, espero que tengas una muy bonita navidad,una linda noche buena y un buen año nuevo,no sabes cuanto te extraño solo quieroi verte es en lo unico que pienso duante todo el dia ,en fin te amo muchisimo espero con ansias la primera de muchas navidades mas que pasemos juntos de verda donde en nuestra casita podamos decorar juntos    ________________________                                            PD:me encantas chiquita pechocha,amo cuando nos reimos juntos,cuando hacemos cosas graciosas,nos hacemos cosquillas, besos muy pros y ricos JAJAJAJ en fin me encanta estar contigo espero nunca se apage nuestro amor y nunca dejemos de reir te amooooo.`;
       const CROSSWORD_WORDS = [
         { id: "game", number: 1, direction: "vertical", row: 0, column: 14, clue: "Nuestro juego favorito es...", answer: "guerradepulgares" },
         { id: "first-date", number: 2, direction: "vertical", row: 2, column: 1, clue: "Nuestra primera cita fue en...", answer: "elparqueirekua" },
@@ -1791,6 +1930,13 @@
       // REGALOS: usa rutas relativas desde esta carpeta, por ejemplo "regalos/dia-01.jpg".
       // Extensiones comunes: imagen .jpg/.png/.webp, audio .mp3/.wav/.ogg, video .mp4/.webm.
       // Puedes usar varios medios por regalo. Para enlaces extra usa actionLabel y actionUrl.
+      // TEXTOS DEBAJO DE CADA FOTO DE LA CABINA: cambia estas frases entre comillas.
+      const PHOTO_BOOTH_CAPTIONS = {
+        1: "muaaak😚",
+        2: "Te amooo",
+        3: "🫪",
+        4: "😏😘"
+      };
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
         1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
@@ -1807,9 +1953,9 @@
         // REGALO DÍA 6
         6: { type: "crossword", title: "crucigrama 💕", text: "Completa las ocho palabras letra por letra. Cada respuesta se revisa al terminarla.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 7
-        7: { type: "text", title: "Sorpresa · día 7", text: "Este es el contenido de ejemplo del día 7. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        7: { type: "audio", title: "Mensaje de voz 😚· día 7", text: "Escha el audio corazon esta es la unica sorpresa de este dia,lo siento te amoooo ☹️💕", imageUrl: "", audioUrl: "audio.mp3", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 8
-        8: { type: "photo", title: "Sorpresa · día 8", text: "Este es el contenido de ejemplo del día 8. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        8: { type: "photo", title: "Cabina de fotos · día 8", text: "Holiiii amor,JAJAJAJ ya con esto es un poco que me estoy copiando de tuds regalos pero a mi forma sabes ,das unos regalos increibles corazon,grasioas te amo muchisimo,en la mia te enseño mis fotos favoritas juntos me encantas mucho bebe ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 9
         9: { type: "audio", title: "Sorpresa · día 9", text: "Este es el contenido de ejemplo del día 9. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 10
@@ -1840,8 +1986,8 @@
         22: { type: "ticket", title: "Sorpresa · día 22", text: "Este es el contenido de ejemplo del día 22. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 23
         23: { type: "date", title: "Sorpresa · día 23", text: "Este es el contenido de ejemplo del día 23. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
-        // REGALO DÍA 24: conserva type "letter" para que el calendario lo trate como carta.
-        24: { type: "letter", title: "Sorpresa · día 24", text: "Este regalo estará disponible mañana.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" }
+        // REGALO DÍA 24: conserva type "letter" para la tarjeta independiente del día 24.
+        24: { type: "letter", title: "Sorpresa navideña · día 24", text: "¡Feliz Navidad, mi amor! Gracias por hacer cada día tan especial. Te amo muchísimo y espero que disfrutes esta sorpresa. ❤️🎄", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" }
       };
       const defaultGifts = Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
         const day = index + 1;
@@ -1856,6 +2002,7 @@
       let seasonStoreKey = `${OPENED_KEY}-${seasonYear}`;
       const grid = document.getElementById("gift-grid");
       const modal = document.getElementById("gift-modal");
+      const modalCard = modal.querySelector(".modal-card");
       const modalBody = document.getElementById("modal-body");
       const toast = document.getElementById("toast");
       const cabinSection = document.getElementById("christmas-cabin");
@@ -1866,6 +2013,8 @@
       let recentlyOpenedTimer = 0;
       let openModalTimer = 0;
       let midnightRefreshTimer = 0;
+      let photoBoothRevealState = null;
+      modalCard.addEventListener("scroll", updatePhotoBoothReveal, { passive: true });
 
       function readGifts() {
         return Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
@@ -1998,6 +2147,8 @@
         modal.hidden = true;
         modal.classList.remove("gift-opened");
         modal.classList.remove("crossword-open");
+        modal.classList.remove("sebas-letter-open");
+        photoBoothRevealState = null;
         document.body.style.overflow = "";
         modalBody.replaceChildren();
         if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
@@ -2229,6 +2380,7 @@
       function openGift(day) {
         if (day > maxAvailable) return;
         const gift = gifts[day];
+        photoBoothRevealState = null;
         if (openModalTimer) window.clearTimeout(openModalTimer);
         if (!openedDays.has(day)) {
           openedDays.add(day);
@@ -2242,10 +2394,15 @@
         recentlyOpenedDay = day;
         if (recentlyOpenedTimer) window.clearTimeout(recentlyOpenedTimer);
         recentlyOpenedTimer = window.setTimeout(() => { recentlyOpenedDay = null; }, 900);
+        modal.classList.remove("sebas-letter-open");
         modal.classList.toggle("crossword-open", day === 6);
         document.getElementById("modal-kicker").textContent = day === 24 ? "24 de diciembre · con todo mi amor" : `Día ${day} · una sorpresa para mi amor`;
         document.getElementById("modal-title").textContent = gift.title.trim() || (day === 24 ? "Para ti corazón" : "Un detalle de amor");
         modalBody.replaceChildren();
+        if (day === 8) {
+          modalCard.scrollTop = 0;
+          modal.scrollTop = 0;
+        }
 
         if (gift.text.trim()) {
           const text = document.createElement("div");
@@ -2287,6 +2444,7 @@
           modalBody.append(video);
         }
 
+        if (day === 8) renderPhotoBooth();
         if (day === 6) renderCrossword();
 
         if (day === 4) {
@@ -2325,6 +2483,82 @@
         }, revealDelay);
       }
 
+      function updatePhotoBoothReveal() {
+        if (!photoBoothRevealState) return;
+        const { machine, strip, prints } = photoBoothRevealState;
+        const machineTop = machine.getBoundingClientRect().top - modalCard.getBoundingClientRect().top + modalCard.scrollTop;
+        const outputOffset = machineTop + machine.offsetHeight * .722;
+        const maxScroll = Math.max(0, modalCard.scrollHeight - modalCard.clientHeight);
+        const revealStart = Math.min(maxScroll, Math.max(0, outputOffset - modalCard.clientHeight * .82));
+        const revealDistance = Math.max(1, maxScroll - revealStart);
+        const distanceScrolled = modalCard.scrollTop - revealStart;
+        const revealProgress = Math.min(1, Math.max(0, distanceScrolled / revealDistance));
+        const progress = revealProgress >= .99 ? 1 : revealProgress;
+        strip.style.clipPath = progress === 1 ? "none" : `inset(0 0 ${(1 - progress) * 100}% 0)`;
+        strip.style.transform = `translateY(${(1 - progress) * -18}px)`;
+        const revealedHeight = strip.clientHeight * progress;
+        prints.forEach(print => {
+          const printed = progress === 1 || print.offsetTop + print.offsetHeight <= revealedHeight;
+          print.classList.toggle("is-printed", printed);
+          print.disabled = !printed;
+          print.setAttribute("aria-hidden", printed ? "false" : "true");
+          if (!printed) {
+            print.classList.remove("is-enlarged");
+            print.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      function renderPhotoBooth() {
+        const stage = document.createElement("div");
+        stage.className = "photobooth-stage";
+        const machineWrap = document.createElement("div");
+        machineWrap.className = "photobooth-machine-wrap";
+        const machine = document.createElement("img");
+        machine.className = "photobooth-machine";
+        machine.src = safeMediaUrl("cabina-recortada.png");
+        machine.alt = "Cabina de fotos con salida para las fotografías";
+        const strip = document.createElement("div");
+        strip.className = "photobooth-print-strip";
+        strip.setAttribute("role", "group");
+        strip.setAttribute("aria-label", "Fotos que van saliendo de la cabina");
+        const prints = [4, 3, 2, 1].map(photoNumber => {
+          const print = document.createElement("button");
+          print.type = "button";
+          print.className = "photobooth-print";
+          print.disabled = true;
+          print.setAttribute("aria-hidden", "true");
+          print.setAttribute("aria-expanded", "false");
+          print.setAttribute("aria-label", `Ampliar foto ${photoNumber}`);
+          const image = document.createElement("img");
+          image.src = safeMediaUrl(`foto${photoNumber}.jpeg`);
+          image.alt = `Foto ${photoNumber}`;
+          const caption = document.createElement("span");
+          caption.className = "photobooth-print-caption";
+          caption.textContent = PHOTO_BOOTH_CAPTIONS[photoNumber];
+          print.append(image, caption);
+          strip.append(print);
+          return print;
+        });
+        prints.forEach(print => {
+          print.addEventListener("click", () => {
+            const shouldEnlarge = !print.classList.contains("is-enlarged");
+            prints.forEach(other => {
+              other.classList.remove("is-enlarged");
+              other.setAttribute("aria-expanded", "false");
+            });
+            if (shouldEnlarge) {
+              print.classList.add("is-enlarged");
+              print.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+        machineWrap.append(machine, strip);
+        stage.append(machineWrap);
+        modalBody.append(stage);
+        photoBoothRevealState = { machine, strip, prints };
+      }
+
       // CARTA DE NAVIDAD: edita aquí la pregunta y los textos del formulario.
       function openLetter() {
         if (openModalTimer) {
@@ -2333,6 +2567,7 @@
         }
         modal.classList.remove("gift-opened");
         modal.classList.remove("crossword-open");
+        modal.classList.remove("sebas-letter-open");
         document.getElementById("modal-kicker").textContent = "Especial Navidad";
         document.getElementById("modal-title").textContent = "Escribe tu carta";
         modalBody.innerHTML = `
@@ -2362,16 +2597,34 @@
       }
 
       function openSebasLetter() {
-        document.getElementById("modal-kicker").textContent = "Con todo mi amor";
-        document.getElementById("modal-title").textContent = "Una carta de Sebas";
+        document.getElementById("modal-kicker").textContent = "Con todo mi amor para:Jenni";
+        document.getElementById("modal-title").textContent = "De:Sebas";
         modalBody.replaceChildren();
-        const letter = document.createElement("div");
-        letter.className = "modal-content";
+        const scene = document.createElement("div");
+        scene.className = "sebas-letter-scene";
+        const letter = document.createElement("article");
+        letter.className = "modal-content sebas-letter-paper";
         letter.style.whiteSpace = "pre-wrap";
         letter.textContent = LETTER_FROM_SEBAS;
-        modalBody.append(letter);
+        const seal = document.createElement("span");
+        seal.className = "sebas-letter-seal";
+        seal.setAttribute("aria-hidden", "true");
+        const flowerPetals = Array.from({ length: 5 }, (_, index) => `
+          <g transform="rotate(${index * 72} 36 36)">
+            <path class="sebas-letter-seal-petal" d="M36 38 C31 33 22 26 24 17 C26 8 34 9 36 15 C39 8 47 8 49 17 C51 26 41 33 36 38Z" />
+            <path class="sebas-letter-seal-vein" d="M36 34 Q33 25 36 14 M35 31 Q30 25 29 20 M37 31 Q42 25 43 20" />
+          </g>`).join("");
+        seal.innerHTML = `
+          <svg viewBox="0 0 72 72">
+            <g>${flowerPetals}</g>
+            <circle class="sebas-letter-seal-center" cx="36" cy="36" r="8" />
+            <circle class="sebas-letter-seal-center-dot" cx="36" cy="36" r="3" />
+          </svg>`;
+        scene.append(letter, seal);
+        modalBody.append(scene);
         modal.classList.remove("gift-opened");
         modal.classList.remove("crossword-open");
+        modal.classList.add("sebas-letter-open");
         openModal(document.getElementById("read-sebas-letter"));
       }
 
