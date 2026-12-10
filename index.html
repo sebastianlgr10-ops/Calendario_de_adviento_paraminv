@@ -746,6 +746,15 @@
     }
     .modal-media { display: block; width: 100%; max-height: 360px; margin: 18px 0; border-radius: 14px; object-fit: contain; background: #f6eadb; }
     audio.modal-media { width: 100%; }
+    .day12-vertical-video { width: auto; height: min(70vh, 560px); max-width: 100%; max-height: none; margin: 18px auto; aspect-ratio: 9 / 16; object-fit: cover; }
+    .photo-album { width: min(100%, 440px); margin: 20px auto 0; }
+    .photo-album-frame { padding: 10px 10px 14px; border: 1px solid #efcfaa; border-radius: 10px; background: #fffdf7; box-shadow: 0 8px 20px #63373a1c; }
+    .photo-album-image { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 5px; background: #f6eadb; object-fit: contain; }
+    .photo-album-caption { min-height: 3em; margin: 12px 4px 0; color: #705454; line-height: 1.5; text-align: center; }
+    .photo-album-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+    .photo-album-count { color: #705454; font-size: .88rem; font-weight: 800; text-align: center; }
+    .photo-album-controls .utility-button { margin: 0; }
+    .photo-album-empty { color: #705454; line-height: 1.5; }
     .photobooth-stage {
       position: relative;
       width: min(100%, 440px);
@@ -2162,6 +2171,29 @@
         { id: "wildcard", lead: "Vale para", title: "Comodín", tone: "red" },
         { id: "message", lead: "Vale por", title: "hacer lo que dices por mensaje cuando nos veamos 😏", tone: "rose" }
       ];
+      // Edita aquí las fotos y el texto de cada página del álbum del día 11.
+      // Para añadir o quitar páginas, agrega o elimina objetos de esta lista.
+      const DAY11_ALBUM_PAGES = [
+        { image: "primera cita.jpeg", text: "ese dia estaba lleno de nervios pero muy emocionado de verte corazon,esa fue nuestra primera cita y gracias a ti fue uno de mis dias mas felices de mi vida ❤️ " },
+        { image: "manita.jpeg", text: "Cada foto contigo es mi favorita y tu la haces linda " },
+        { image: "navidad.jpeg", text: "esta fue otra de nuestras citas y donde nos besamos por primera vez,fue riquisimo y ahora no paramos de hacerlo JAJAJAJ te amo corazon ese dia tambien fue muy lindo" },
+        { image: "foto1.jpeg", text: "nuestro primer 14 de febrero corazon y hiciste q mi cumpleaños sea mas especial,gracias por hacerme tan feliz 💕" },
+        { image: "foto3.jpeg", text: "esta cita tambien fue muy linda corazon,me acuerdo y me da felicidad,cuando salimos del cine te pregunte si te habia gustado y tu dijiste que si pero no sabias que me referia a la pelicula por q nos la pasamos besando JAJAJAJ,te amo tanto pequeña ❤️" },
+        { image: "foto4.jpeg", text: "esta es una de mis fotos favoritas tambien corazon ,todas contigo me encantan pero esta un poquito mashh" },
+        { image: "cumple.jpeg", text: "el dia de tu cumpleaños,estaba muy emocionado corazon fue muy bonito ver una de mis peliculas favoritas con mi persona favorita, y que escojieras estar conmigo en tu cumpleaños me hizo aun mas feliz 🥹💕" },
+        { image: "love.jpeg", text: "JAJAJAJAJ LOVE, me encantash" },
+        { image: "carita.jpeg", text: "ese dia me gusto mucho, te veias increible muy hermosa y sepsi corazon,me justo mucho ir tuins y espero con ansias volver a hacerlo❤️" },
+        { image: "haloween.jpeg", text: "muaaaaamuaaaaa" },
+        { image: "playa.jpeg", text: "Y pues no en todas las fotos estoy yo, y esta foto me encanta de ti corazon al igual que todas las que tengo de tieres demasiado linda y de verdad tienes unos ojos preciosos " },
+        { image: "playa2.jpeg", text: "eres la mujer mas hermosa del universo" },
+        { image: "bebita.jpeg", text: "tambien eres la bebe mas hermosa,mi bebita linda 💕" },
+        { image: "beso.jpeg", text: "me encantan tus fotos corazon gracias por tus lindos besos,pero me encanta que me beses de verdad" },
+        { image: "changito.jpeg", text: "tambien me encanta verte y ver que te gustan las cosas que te regaloo,eres tan linda " },
+        { image: "sepsi.jpeg", text: "tambien hay fotos que uffff me vuelven loquito sabes,esque esa mirada que tienes puede ser linda o  muy etsitante y sepsi sabes y esta es una de ellas que me vuelve loquito de muchas otras JAJAJAJ,no sabes cuato me encantas" },
+        { image: "mi niña.jpeg", text: "me encanta verte faliz mi vida, me gusta que te guste cuidar a los niñitos y que me platiques tan emocionada sobre ellos, vas a ser una gran mamá ❤️" },
+        { image: "mi todo.jpeg", text: "Gracias por todos estos recuerdos corazon de melon,te amo demasiadoooooooo 🥹💕" }
+
+      ];
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
         1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
@@ -2184,11 +2216,11 @@
         // REGALO DÍA 9
         9: { type: "game", title: "cupones · día 9", text: "Holiii amor, en esta sorpresa tendras que rascar para descubrir que te toco,creo q todas las sorpresas son buenas pero tendras que encontrar el mismo cupon para que sea valido despues de encontrar el par esa sera tu sorpresa y ya no podras abrir mas, me ispire del token de fornite q no pude encontrar ☹️, pero tu si puedes ganar,suerte amor te amooooo 😘❤️ ", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 10
-        10: { type: "ticket", title: "Elige nuestro plan · día 10", text: "Responde las preguntas para elegir a dónde ir, qué hacer y qué día te queda mejor ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        10: { type: "ticket", title: "Elige nuestro plan · día 10", text: "Responde las preguntas para elegir a dónde ir, qué hacer y qué día te queda mejor corazon,puedes ver odas las opciones antes de decidir por completo ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 11
-        11: { type: "date", title: "Sorpresa · día 11", text: "Este es el contenido de ejemplo del día 11. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        11: { type: "album", title: "Nuestro álbum de fotos · día 11", text: "Un pequeño álbum de nuestros recuerdos mas bonitos ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 12
-        12: { type: "real", title: "Sorpresa  · día 12", text: "Este es el contenido de ejemplo del día 12. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        12: { type: "real", title: "videitoo  · día 12", text: "te hice un pequeño videito corazon espero que te guste mucho si te gusta de lo paso por whats,quedaron un poquito mal los subtitulos JAJAJAJ ,te amo muchisimoo 💕 ", imageUrl: "", audioUrl: "", videoUrl: "Video Project 1.mp4", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 13
         13: { type: "text", title: "Sorpresa  · día 13", text: "Este es el contenido de ejemplo del día 13. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 14
@@ -2837,7 +2869,8 @@
             const activities = selection.location === "irekua"
               ? [
                 { id: "movie-picnic", label: "Ver una película en mi laptop con un mini picnic" },
-                { id: "crafts", label: "Hacer manualidades juntos" }
+                { id: "crafts", label: "Hacer manualidades juntos" },
+                { id: "both", label: "O ambas cosas" }
               ]
               : [
                 { id: "hunger-games-movie", label: "ir al cine y ver los juegos del hambre" },
@@ -2860,15 +2893,16 @@
               const dateQuestion = createQuestion("¿Qué día te gustaría ir?");
               const calendarNote = document.createElement("p");
               calendarNote.className = "day10-calendar-note";
-              calendarNote.textContent = `Diciembre de ${seasonYear}. El 16 y el 17 están ocupados.`;
+              calendarNote.textContent = `Diciembre de ${seasonYear}. El 16 está ocupado; el 12 y el 19 son tentativos.`;
               dateQuestion.fieldset.append(calendarNote);
               const dateGrid = document.createElement("div");
               dateGrid.className = "day10-date-grid";
               dateGrid.setAttribute("role", "group");
               dateGrid.setAttribute("aria-label", "Días disponibles para elegir");
 
-              for (let day = 12; day <= 19; day += 1) {
-                const unavailable = day === 16 || day === 17;
+              for (let day = 12; day <= 20; day += 1) {
+                const unavailable = day === 16;
+                const tentative = day === 12 || day === 19;
                 const date = new Date(seasonYear, 11, day);
                 const weekday = new Intl.DateTimeFormat("es-MX", { weekday: "short" }).format(date).replace(".", "");
                 const button = document.createElement("button");
@@ -2876,7 +2910,9 @@
                 button.className = "day10-date";
                 button.disabled = unavailable;
                 button.setAttribute("aria-pressed", String(selection.day === day));
-                button.setAttribute("aria-label", unavailable ? `${day} de diciembre, ocupado` : `${day} de diciembre, ${weekday}`);
+                button.setAttribute("aria-label", unavailable
+                  ? `${day} de diciembre, ocupado`
+                  : `${day} de diciembre${tentative ? ", tal vez" : ""}, ${weekday}`);
                 if (!unavailable) {
                   const focus = `date-${day}`;
                   button.dataset.focusKey = focus;
@@ -2890,10 +2926,10 @@
                 const dayLabel = document.createElement("strong");
                 dayLabel.textContent = String(day);
                 button.append(weekdayLabel, dayLabel);
-                if (unavailable) {
+                if (unavailable || tentative) {
                   const status = document.createElement("small");
                   status.className = "day10-date-status";
-                  status.textContent = "Ocupado";
+                  status.textContent = unavailable ? "Ocupado" : "Tal vez";
                   button.append(status);
                 }
                 dateGrid.append(button);
@@ -2938,7 +2974,7 @@
           if (selection.location === "irekua") {
             const note = document.createElement("p");
             note.className = "day10-note";
-            note.textContent = "Nota: Tengo la película de Obsecion que no pudimos ver en el cine para verla en el picnic.";
+            note.textContent = "Nota: Tengo la película de Obsecion que no pudimos ver en el cine para verla en el picnic. También tengo unos lienzos pequeños para pintar juntos.";
             quiz.append(note);
           }
 
@@ -3013,7 +3049,7 @@
         }
         if (videoUrl) {
           const video = document.createElement("video");
-          video.className = "modal-media";
+          video.className = day === 12 ? "modal-media day12-vertical-video" : "modal-media";
           video.src = videoUrl;
           video.controls = true;
           video.preload = "metadata";
@@ -3025,6 +3061,7 @@
         if (day === 6) renderCrossword();
         if (day === 9) renderTicketScratchCard();
         if (day === 10) renderDateQuiz();
+        if (day === 11) renderPhotoAlbum();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
@@ -3136,6 +3173,68 @@
         stage.append(machineWrap);
         modalBody.append(stage);
         photoBoothRevealState = { machine, strip, prints };
+      }
+
+      function renderPhotoAlbum() {
+        if (DAY11_ALBUM_PAGES.length === 0) {
+          const emptyMessage = document.createElement("p");
+          emptyMessage.className = "photo-album-empty";
+          emptyMessage.textContent = "Agrega al menos una foto a DAY11_ALBUM_PAGES para mostrar el álbum.";
+          modalBody.append(emptyMessage);
+          return;
+        }
+
+        const album = document.createElement("section");
+        album.className = "photo-album";
+        album.setAttribute("aria-label", "Álbum de fotos");
+        const frame = document.createElement("div");
+        frame.className = "photo-album-frame";
+        const image = document.createElement("img");
+        image.className = "photo-album-image";
+        const caption = document.createElement("p");
+        caption.className = "photo-album-caption";
+        const controls = document.createElement("div");
+        controls.className = "photo-album-controls";
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "utility-button";
+        previousButton.textContent = "← Anterior";
+        const pageCount = document.createElement("span");
+        pageCount.className = "photo-album-count";
+        pageCount.setAttribute("aria-live", "polite");
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "utility-button primary";
+        nextButton.textContent = "Siguiente →";
+        let currentPage = 0;
+
+        const showPage = () => {
+          const page = DAY11_ALBUM_PAGES[currentPage];
+          image.src = safeMediaUrl(page.image);
+          image.alt = page.text || `Foto de la página ${currentPage + 1}`;
+          caption.textContent = page.text;
+          pageCount.textContent = `Página ${currentPage + 1} de ${DAY11_ALBUM_PAGES.length}`;
+          previousButton.disabled = currentPage === 0;
+          nextButton.disabled = currentPage === DAY11_ALBUM_PAGES.length - 1;
+        };
+
+        previousButton.addEventListener("click", () => {
+          if (currentPage > 0) {
+            currentPage -= 1;
+            showPage();
+          }
+        });
+        nextButton.addEventListener("click", () => {
+          if (currentPage < DAY11_ALBUM_PAGES.length - 1) {
+            currentPage += 1;
+            showPage();
+          }
+        });
+        controls.append(previousButton, pageCount, nextButton);
+        frame.append(image, caption);
+        album.append(frame, controls);
+        modalBody.append(album);
+        showPage();
       }
 
       // CARTA DE NAVIDAD: edita aquí la pregunta y los textos del formulario.
