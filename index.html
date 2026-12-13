@@ -755,6 +755,20 @@
     .photo-album-count { color: #705454; font-size: .88rem; font-weight: 800; text-align: center; }
     .photo-album-controls .utility-button { margin: 0; }
     .photo-album-empty { color: #705454; line-height: 1.5; }
+    .day13-book { width: min(100%, 440px); margin: 20px auto 0; }
+    .day13-book-sheet { box-sizing: border-box; min-height: 450px; padding: clamp(22px, 5vw, 34px); border: 1px solid #e7d2b2; border-radius: 8px 18px 18px 8px; background: linear-gradient(90deg, #ecdfca 0 10px, #fffdf7 10px); box-shadow: 0 12px 26px #63373a24; animation: day13-book-page-in .35s ease both; }
+    .day13-book-cover, .day13-book-back { display: grid; align-content: center; justify-items: center; gap: 18px; border: 8px double #f1d59b; background: linear-gradient(145deg, #71323e, #b34e60); color: #fff9ed; text-align: center; }
+    .day13-book-cover-title { max-width: 13ch; margin: 0; color: inherit; font-family: Georgia, serif; font-size: clamp(1.9rem, 7vw, 2.7rem); font-weight: 500; line-height: 1.15; }
+    .day13-book-cover-note, .day13-book-page-number { margin: 0; color: inherit; font-size: .88rem; font-weight: 800; letter-spacing: .08em; }
+    .day13-book-page-number { color: #9c5b52; text-transform: uppercase; }
+    .day13-book-page-title { margin: 8px 0 14px; color: #63373a; font-family: Georgia, serif; font-size: 1.45rem; }
+    .day13-book-reasons { display: grid; margin: 0; padding-left: 1.8em; gap: 5px; }
+    .day13-book-reasons li { min-height: 1.65em; padding: 3px 4px; border-bottom: 1px solid #e5d6c1; color: #705454; line-height: 1.4; }
+    .day13-book-back-phrase { max-width: 26ch; margin: 0; color: inherit; font-family: Georgia, serif; font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.45; }
+    .day13-book-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+    .day13-book-controls .utility-button { margin: 0; }
+    @keyframes day13-book-page-in { from { opacity: 0; transform: perspective(900px) rotateY(-8deg); } to { opacity: 1; transform: perspective(900px) rotateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .day13-book-sheet { animation: none; } }
     .photobooth-stage {
       position: relative;
       width: min(100%, 440px);
@@ -2194,6 +2208,22 @@
         { image: "mi todo.jpeg", text: "Gracias por todos estos recuerdos corazon de melon,te amo demasiadoooooooo 🥹💕" }
 
       ];
+      // Reemplaza cada texto vacío con una razón. Cada fila es una página con 10 razones.
+      const DAY13_BOOK_COVER_TITLE = "100 razones por las que te amo, Jenni";
+      const DAY13_BOOK_PAGES = [
+        ["Me haces reir ", "Me haces sentir especil", "contigo me siento seguro", "tus abrazos me dan tranquilidad ", "tus ojos me enamoran siempre", "tu sonrisa me encanta", "amo tus cachetitos", "me escuchas ", "nunca nos enojamos", "somos tuinss "], // Página 1: razones 1-10
+        ["me complemetas demasiado bien", "me conoses ", "te impora lo que hago", "te preocupas por mi ", "eres el angelito de mi guarda", "decimos trabesuras juntos jeje", "pensamos igual", "nos gusta lo mismooo casi casi", "nos extrañamos", "eres muy pro"], // Página 2: razones 11-20
+        ["eres hermosa", "tienes una carita presiosa", "tu voz es bellisima ", "tu nariz es muy bonita", "me encanta tu cabello", "hueles riquisimo", "besas muy ricolin jeje", "te gustan los niños", "ers buena persona", "eres muy sigma"], // Página 3: razones 21-30
+        ["nos reimos juntos", "jugamos juntos", "siempre pierdes pero no lo haceptas", "me gusta tus berrinches", "me gusta cuando te haces la sentida ", "eres linda", "muy tierna", "te gusta lo que te regalo", "me consientes", "me alagas"], // Página 4: razones 31-40
+        ["me respetas", "por que siempre te pienso", "me gusta la cara que haces cuan dices ahhhh", "me gusta tu ñioooo", "me gusta cuando levantas la ceja", "me gusta cuando me callas", "me gusta que me hables como bebe", "odioo cuando estas seria", "amo que me mandes fotos sin pedirtelas", "amo tus manitas"], // Página 5: razones 41-50
+        ["me encantan tus piernas", "me pones nervioso", " me calientas jeje", "me gusta que te tomes fotos conmigo", "las cansiones de amor me hacen pensar en ti,", "me ezfuerso por ti", "me gustas", "me encantas", "eres mi vida", "eres mi todo"], // Página 6: razones 51-60
+        ["me comprendes", "me esperas", "me dash besos", "te acorucas en mii", "me buscas", "me preguntas", "te importo", "me ayudas", "me apoyas", "me tienes confiansa"], // Página 7: razones 61-70
+        ["me cuentas cosas", "me das los buenos dias", "me gusta hacemos sixseven", "me sonries", "me miras", "te me acercas", "me llevas de la mano", "vamos abrazados", "me mandas audios", "siempre tienes tiempo para mi"], // Página 8: razones 71-80
+        ["me cuentas tus lobros", "me gusta que jueges con los niños", "que siempre me escojes a mi", "te esfuerzas en mi", "te acuerdas de mi", "se nos va el tiempo cuando estamos juntos", "me gusta que me desh besitos en toda mi cara", "siempre me estas viendo", "yo siemope te estoy viendo", "me gusta los gestos que hacemos cuando estamos lejos y nos hablamos"], // Página 9: razones 81-90
+        ["me gusta que me saques la lengua", "me gusta que infles tus cachetitos", "me gusta tu carita cuando le haces que estas triste", "me pongo triste si te noto rara", "siempre quiero saber que te pasa", "no me gusta que te sientas mal", "daria todo por ti", "en mi corazon vives tu", "te tengo en todos lados como fondo de pantalla", "te amo muchisio enserio corazon,no te imaginas cuanto"]  // Página 10: razones 91-100
+      ];
+      // Frase editable de la contraportada.
+      const DAY13_BOOK_BACK_PHRASE = "Y aun me faltan muchismas mas razones,pero no me alcanzaria la vida para decirte todo lo que siento por ti,te amo muchisimo corazon de melon 💕";
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
         1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
@@ -2222,7 +2252,7 @@
         // REGALO DÍA 12
         12: { type: "real", title: "videitoo  · día 12", text: "te hice un pequeño videito corazon espero que te guste mucho si te gusta de lo paso por whats,quedaron un poquito mal los subtitulos JAJAJAJ ,te amo muchisimoo 💕 ", imageUrl: "", audioUrl: "", videoUrl: "Video Project 1.mp4", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 13
-        13: { type: "text", title: "Sorpresa  · día 13", text: "Este es el contenido de ejemplo del día 13. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        13: { type: "book", title: "100 razones por las que te amo, Jenni · día 13", text: "te escribi 100 razones por las que te amo corzon ayer ya estaba muy cansado y no sabia que mas hacerte perdoname,te amo demasiadoo ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 14
         14: { type: "photo", title: "Sorpresa · día 14", text: "Este es el contenido de ejemplo del día 14. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 15
@@ -3062,6 +3092,7 @@
         if (day === 9) renderTicketScratchCard();
         if (day === 10) renderDateQuiz();
         if (day === 11) renderPhotoAlbum();
+        if (day === 13) renderDay13Book();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
@@ -3235,6 +3266,102 @@
         album.append(frame, controls);
         modalBody.append(album);
         showPage();
+      }
+
+      function renderDay13Book() {
+        const book = document.createElement("section");
+        book.className = "day13-book";
+        book.setAttribute("aria-label", "Libro interactivo: 100 razones por las que te amo");
+        const sheet = document.createElement("article");
+        sheet.className = "day13-book-sheet";
+        sheet.setAttribute("aria-live", "polite");
+        const controls = document.createElement("div");
+        controls.className = "day13-book-controls";
+        let pageIndex = 0;
+        let isOpen = false;
+        let isBackCover = false;
+
+        const makeButton = (label, primary, onClick) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = primary ? "utility-button primary" : "utility-button";
+          button.textContent = label;
+          button.addEventListener("click", onClick);
+          return button;
+        };
+
+        const showBook = () => {
+          sheet.replaceChildren();
+          controls.replaceChildren();
+          sheet.className = "day13-book-sheet";
+
+          if (!isOpen) {
+            sheet.classList.add("day13-book-cover");
+            const coverNote = document.createElement("p");
+            coverNote.className = "day13-book-cover-note";
+            coverNote.textContent = "Un librito hecho con todo mi amor";
+            const coverTitle = document.createElement("h3");
+            coverTitle.className = "day13-book-cover-title";
+            coverTitle.textContent = DAY13_BOOK_COVER_TITLE;
+            const pageCount = document.createElement("p");
+            pageCount.className = "day13-book-cover-note";
+            pageCount.textContent = "10 páginas · 10 razones en cada una";
+            sheet.append(coverNote, coverTitle, pageCount);
+            controls.append(makeButton("Abrir el libro →", true, () => {
+              isOpen = true;
+              showBook();
+            }));
+          } else if (isBackCover) {
+            sheet.classList.add("day13-book-back");
+            const phrase = document.createElement("p");
+            phrase.className = "day13-book-back-phrase";
+            phrase.textContent = DAY13_BOOK_BACK_PHRASE;
+            sheet.append(phrase);
+            controls.append(makeButton("Volver a leer", false, () => {
+              isOpen = false;
+              isBackCover = false;
+              pageIndex = 0;
+              showBook();
+            }));
+          } else {
+            const firstReason = pageIndex * 10 + 1;
+            const pageNumber = document.createElement("p");
+            pageNumber.className = "day13-book-page-number";
+            pageNumber.textContent = `Página ${pageIndex + 1} de ${DAY13_BOOK_PAGES.length}`;
+            const pageTitle = document.createElement("h3");
+            pageTitle.className = "day13-book-page-title";
+            pageTitle.textContent = `Razones ${firstReason}–${firstReason + 9}`;
+            const reasons = document.createElement("ol");
+            reasons.className = "day13-book-reasons";
+            for (let reasonIndex = 0; reasonIndex < 10; reasonIndex += 1) {
+              const reason = DAY13_BOOK_PAGES[pageIndex][reasonIndex] || "";
+              const item = document.createElement("li");
+              item.textContent = reason.trim() || `Escribe aquí la razón ${firstReason + reasonIndex}.`;
+              reasons.append(item);
+            }
+            sheet.append(pageNumber, pageTitle, reasons);
+            controls.append(makeButton(pageIndex === 0 ? "← Portada" : "← Anterior", false, () => {
+              if (pageIndex === 0) {
+                isOpen = false;
+              } else {
+                pageIndex -= 1;
+              }
+              showBook();
+            }));
+            controls.append(makeButton(pageIndex === DAY13_BOOK_PAGES.length - 1 ? "Cerrar libro" : "Siguiente →", true, () => {
+              if (pageIndex === DAY13_BOOK_PAGES.length - 1) {
+                isBackCover = true;
+              } else {
+                pageIndex += 1;
+              }
+              showBook();
+            }));
+          }
+        };
+
+        book.append(sheet, controls);
+        modalBody.append(book);
+        showBook();
       }
 
       // CARTA DE NAVIDAD: edita aquí la pregunta y los textos del formulario.
