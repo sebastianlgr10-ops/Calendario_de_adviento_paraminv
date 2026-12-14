@@ -2254,7 +2254,7 @@
         // REGALO DÍA 13
         13: { type: "book", title: "100 razones por las que te amo, Jenni · día 13", text: "te escribi 100 razones por las que te amo corzon ayer ya estaba muy cansado y no sabia que mas hacerte perdoname,te amo demasiadoo ☹️❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 14
-        14: { type: "photo", title: "Sorpresa · día 14", text: "Este es el contenido de ejemplo del día 14. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        14: { type: "photo", title: "Sorpresa · día 14", text: "Holaaa amorcito,este fin de semana sabes que estuve muy ocupadito y se que no es pretexto por que aun asi hice todo lo que pude,la verdad tu te mereses mucho más, pero sabes que todo lo que hago por ti y para ti es con mucho amor, perdona el sonido del video creo que se le habia caido algo a mi mama en ese momento JAJAJAJA y como que el sonido so se sincronisa con mi boca 😔,solo es para recordarte cuanto te amo y lo mucgo que te extraño,casi se me sale una lagrima jeje,y la foto de nosotros de bebes la hice con tu foto que me diiste que esta en el librito de cuando cumplimos un año,ya la tenia hecha desde hace muchito pero me dio como pena por que ya habian pasado de moda ese estilo de fotos,ademas salimos como diferentes JAJAJAJ mugre gemini, y la puse para que no se sintira tan vacio,te amo mi vida,gracias por todo y perdon por tan poco ☹️❤️", imageUrl: "bebes.jpeg", audioUrl: "", videoUrl: "video.mp4", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 15
         15: { type: "audio", title: "Sorpresa · día 15", text: "Este es el contenido de ejemplo del día 15. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 16
@@ -3062,6 +3062,17 @@
         const imageUrl = safeMediaUrl(gift.imageUrl.trim() || (gift.type === "photo" ? gift.mediaUrl.trim() : ""));
         const audioUrl = safeMediaUrl(gift.audioUrl.trim() || (gift.type === "audio" ? gift.mediaUrl.trim() : ""));
         const videoUrl = safeMediaUrl(gift.videoUrl.trim() || (gift.type === "video" ? gift.mediaUrl.trim() : ""));
+        const appendVideo = () => {
+          if (!videoUrl) return;
+          const video = document.createElement("video");
+          video.className = day === 12 ? "modal-media day12-vertical-video" : "modal-media";
+          video.src = videoUrl;
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          modalBody.append(video);
+        };
+        if (day === 14) appendVideo();
         if (imageUrl) {
           const image = document.createElement("img");
           image.className = "modal-media";
@@ -3077,15 +3088,7 @@
           audio.preload = "metadata";
           modalBody.append(audio);
         }
-        if (videoUrl) {
-          const video = document.createElement("video");
-          video.className = day === 12 ? "modal-media day12-vertical-video" : "modal-media";
-          video.src = videoUrl;
-          video.controls = true;
-          video.preload = "metadata";
-          video.playsInline = true;
-          modalBody.append(video);
-        }
+        if (day !== 14) appendVideo();
 
         if (day === 8) renderPhotoBooth();
         if (day === 6) renderCrossword();
