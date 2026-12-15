@@ -736,6 +736,18 @@
     .day10-summary strong { color: #244735; }
     .day10-note { margin: 2px 0 0; padding: 12px 14px; border-left: 4px solid #bd6555; border-radius: 8px; background: #fff1e9; color: #704b48; line-height: 1.55; }
     .day10-whatsapp-note { margin: 8px 0 0; color: #705454; font-size: .82rem; line-height: 1.45; }
+    .day15-quiz { display: grid; gap: 14px; margin-top: 20px; }
+    .day15-intro, .day15-result { margin: 0; padding: 14px; border-radius: 14px; background: #eaf1e4; color: #315b46; line-height: 1.55; }
+    .day15-form { display: grid; gap: 12px; }
+    .day15-question { min-width: 0; margin: 0; padding: 14px; border: 1px solid #c9d8bd; border-radius: 16px; background: #fffdf7; }
+    .day15-question legend { padding: 0 5px; color: #315b46; font-family: Georgia, serif; font-size: 1.08rem; font-weight: 700; }
+    .day15-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .day15-option { display: flex; min-height: 46px; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid #c9d8bd; border-radius: 12px; background: #f5f8f1; color: #315b46; cursor: pointer; line-height: 1.4; }
+    .day15-option input { flex: 0 0 auto; accent-color: #527a50; }
+    .day15-submit { min-height: 48px; padding: 12px 18px; border: 0; border-radius: 999px; background: #527a50; color: white; font: inherit; font-weight: 800; cursor: pointer; }
+    .day15-submit:hover { background: #3d633d; }
+    .day15-result.is-won { border: 1px solid #a9c49b; background: #e5f1dc; font-weight: 700; }
+    @media (max-width: 520px) { .day15-options { grid-template-columns: 1fr; } }
     @media (max-width: 520px) {
       .day10-choice-list { grid-template-columns: 1fr; }
       .day10-date-grid { gap: 6px; }
@@ -2224,6 +2236,20 @@
       ];
       // Frase editable de la contraportada.
       const DAY13_BOOK_BACK_PHRASE = "Y aun me faltan muchismas mas razones,pero no me alcanzaria la vida para decirte todo lo que siento por ti,te amo muchisimo corazon de melon 💕";
+      const DAY15_QUIZ_QUESTIONS = [
+        { prompt: "¿Cuál es mi color favorito?", options: ["Verde", "Azul", "Rojo"], answer: "Verde" },
+        { prompt: "¿Cuál es mi comida favorita?", options: ["Pizza", "Tacos al pastor", "Hamburguesas"], answer: "Tacos al pastor" },
+        { prompt: "¿Cuál es mi clima favorito?", options: ["Soleado", "Nublado", "Lluvioso"], answer: "Lluvioso" },
+        { prompt: "¿Qué es lo que más me gusta hacer?", options: ["Hacerte feliz a ti", "Ver la tele", "Estar con mis amigos"], answer: "Hacerte feliz a ti" },
+        { prompt: "¿Cuál es mi pasatiempo favorito?", options: ["Ver Instagram", "Jugar videojuegos", "Hablar contigo"], answer: "Hablar contigo" },
+        { prompt: "¿Cuál es mi película favorita en primer lugar?", options: ["Iron Man 1", "Guardianes de la Galaxia", "Harry Potter"], answer: "Iron Man 1" },
+        { prompt: "¿Cuál es mi película favorita en segundo lugar?", options: ["Harry Potter", "Iron Man 1", "Guardianes de la Galaxia"], answer: "Guardianes de la Galaxia" },
+        { prompt: "¿Cuál es mi película favorita en tercer lugar?", options: ["Harry Potter", "Guardianes de la Galaxia", "Iron Man 1"], answer: "Harry Potter" },
+        { prompt: "¿Qué es lo que más me gusta de ti?", options: ["Tu sonrisa", "Tu cabello", "Tus hermosos ojos"], answer: "Tus hermosos ojos" },
+        { prompt: "¿Qué fue lo primero que noté de ti?", options: ["Tus ojos", "Tu sonrisa", "Tu cabello"], answer: "Tu sonrisa" }
+      ];
+      const DAY15_QUIZ_PASSING_SCORE = Math.floor(DAY15_QUIZ_QUESTIONS.length / 2) + 1;
+      const DAY15_QUIZ_REWARD = "¡Ganaste! Te espera una sorpresa especial preparada con mucho amor 💚";
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
         1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
@@ -2256,7 +2282,7 @@
         // REGALO DÍA 14
         14: { type: "photo", title: "Sorpresa · día 14", text: "Holaaa amorcito,este fin de semana sabes que estuve muy ocupadito y se que no es pretexto por que aun asi hice todo lo que pude,la verdad tu te mereses mucho más, pero sabes que todo lo que hago por ti y para ti es con mucho amor, perdona el sonido del video creo que se le habia caido algo a mi mama en ese momento JAJAJAJA y como que el sonido so se sincronisa con mi boca 😔,solo es para recordarte cuanto te amo y lo mucgo que te extraño,casi se me sale una lagrima jeje,y la foto de nosotros de bebes la hice con tu foto que me diiste que esta en el librito de cuando cumplimos un año,ya la tenia hecha desde hace muchito pero me dio como pena por que ya habian pasado de moda ese estilo de fotos,ademas salimos como diferentes JAJAJAJ mugre gemini, y la puse para que no se sintira tan vacio,te amo mi vida,gracias por todo y perdon por tan poco ☹️❤️", imageUrl: "bebes.jpeg", audioUrl: "", videoUrl: "video.mp4", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 15
-        15: { type: "audio", title: "Sorpresa · día 15", text: "Este es el contenido de ejemplo del día 15. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        15: { type: "quiz", title: "preguntas sobre sebas · día 15", text: "te hice un par de preguntas sobre mi a ver cuanto me conoses realmente preciosa aunque soy un poco basico se me hizo divertido,si contestas bien la mayoria te doy una sorpesaaa,suertee te amooooo ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 16
         16: { type: "ticket", title: "Sorpresa · día 16", text: "Este es el contenido de ejemplo del día 16. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 17
@@ -3020,6 +3046,80 @@
         render();
       }
 
+      function renderDay15Quiz() {
+        const quiz = document.createElement("section");
+        quiz.className = "day15-quiz";
+        quiz.setAttribute("aria-label", "Trivia: cuánto me conoces");
+
+        const intro = document.createElement("p");
+        intro.className = "day15-intro";
+        intro.textContent = `Son ${DAY15_QUIZ_QUESTIONS.length} preguntas. Si aciertas ${DAY15_QUIZ_PASSING_SCORE} o más, ganas la sorpresa. ¡Suerte, amor!`;
+
+        const form = document.createElement("form");
+        form.className = "day15-form";
+        form.noValidate = true;
+        DAY15_QUIZ_QUESTIONS.forEach((question, questionIndex) => {
+          const fieldset = document.createElement("fieldset");
+          fieldset.className = "day15-question";
+          const legend = document.createElement("legend");
+          legend.textContent = `${questionIndex + 1}. ${question.prompt}`;
+          const options = document.createElement("div");
+          options.className = "day15-options";
+
+          question.options.forEach(option => {
+            const label = document.createElement("label");
+            label.className = "day15-option";
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = `day15-question-${questionIndex}`;
+            input.value = option;
+            const optionText = document.createElement("span");
+            optionText.textContent = option;
+            label.append(input, optionText);
+            options.append(label);
+          });
+
+          fieldset.append(legend, options);
+          form.append(fieldset);
+        });
+
+        const submitButton = document.createElement("button");
+        submitButton.type = "submit";
+        submitButton.className = "day15-submit";
+        submitButton.textContent = "Comprobar respuestas";
+        form.append(submitButton);
+
+        const result = document.createElement("p");
+        result.className = "day15-result";
+        result.setAttribute("role", "status");
+        result.setAttribute("aria-live", "polite");
+        result.hidden = true;
+
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          let score = 0;
+          let unanswered = 0;
+          DAY15_QUIZ_QUESTIONS.forEach((question, questionIndex) => {
+            const selected = form.querySelector(`input[name="day15-question-${questionIndex}"]:checked`);
+            if (!selected) unanswered += 1;
+            else if (selected.value === question.answer) score += 1;
+          });
+
+          result.hidden = false;
+          result.classList.toggle("is-won", unanswered === 0 && score >= DAY15_QUIZ_PASSING_SCORE);
+          if (unanswered > 0) {
+            result.textContent = `Te faltan ${unanswered} ${unanswered === 1 ? "pregunta" : "preguntas"} por responder.`;
+          } else if (score >= DAY15_QUIZ_PASSING_SCORE) {
+            result.textContent = DAY15_QUIZ_REWARD;
+          } else {
+            result.textContent = `Tuviste ${score} de ${DAY15_QUIZ_QUESTIONS.length} correctas. Necesitas ${DAY15_QUIZ_PASSING_SCORE} para ganar. ¡Inténtalo otra vez!`;
+          }
+        });
+
+        quiz.append(intro, form, result);
+        modalBody.append(quiz);
+      }
+
       function openGift(day) {
         if (day > maxAvailable) return;
         const gift = gifts[day];
@@ -3096,6 +3196,7 @@
         if (day === 10) renderDateQuiz();
         if (day === 11) renderPhotoAlbum();
         if (day === 13) renderDay13Book();
+        if (day === 15) renderDay15Quiz();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
