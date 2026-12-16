@@ -1098,6 +1098,21 @@
     .crossword-clue-status { grid-column: 2; min-height: 1em; font-size: .76rem; font-weight: 800; }
     .crossword-clue-status.is-correct { color: #287342; }
     .crossword-clue-status.is-incorrect { color: #b42332; }
+    .modal.wordsearch-open .modal-card { width: min(760px, 100%); }
+    .wordsearch-instructions { margin: 0 0 14px; color: #596c59; font-size: .9rem; line-height: 1.5; }
+    .wordsearch-progress { margin: 0 0 10px; color: #315b46; font-weight: 800; text-align: center; }
+    .wordsearch-grid-wrap { overflow-x: auto; padding: 4px 0 12px; }
+    .wordsearch-grid { display: grid; width: max-content; margin: 0 auto; grid-template-columns: repeat(15, var(--wordsearch-cell-size)); gap: 2px; }
+    .wordsearch-cell { display: grid; width: var(--wordsearch-cell-size); height: var(--wordsearch-cell-size); place-items: center; padding: 0; border: 1px solid #a7864f; border-radius: 4px; background: #fffefa; color: #244735; cursor: pointer; font-size: clamp(.65rem, 2.8vw, .95rem); font-weight: 800; }
+    .wordsearch-cell.is-selected { border-color: #9c4954; background: #f7dfe0; }
+    .wordsearch-cell.is-found { border-color: #34734a; background: #e2f2e5; color: #244735; }
+    .wordsearch-clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .wordsearch-question { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 10px; border: 1px solid #d9c49a; border-radius: 10px; background: #faf6ef; color: #244735; line-height: 1.4; }
+    .wordsearch-question.is-found { border-color: #8eb997; background: #eaf4e9; }
+    .wordsearch-status { flex: 0 0 auto; color: #287342; font-size: .76rem; font-weight: 800; }
+    .wordsearch-feedback, .wordsearch-complete { margin: 10px 0 0; color: #315b46; line-height: 1.5; text-align: center; }
+    .wordsearch-complete { padding: 12px; border-radius: 12px; background: #e5f1dc; font-weight: 800; }
+    @media (max-width: 520px) { .wordsearch-clues { grid-template-columns: 1fr; } }
     .modal.sebas-letter-open .modal-card {
       width: min(780px, 100%);
       padding: 20px;
@@ -2176,6 +2191,17 @@
         { id: "number", number: 7, direction: "horizontal", row: 10, column: 0, clue: "¿Cuál es el número más pro para nosotros?", answer: "sixseven" },
         { id: "emoji", number: 8, direction: "horizontal", row: 12, column: 5, clue: "¿Cuál es nuestro emoji favorito?", answer: "lenguita" }
       ];
+      // Edita aquí las pistas y respuestas de la sopa; las respuestas se colocan en una cuadrícula de 15 × 15.
+      const DAY16_WORDS = [
+        { id: "sixseven", clue: "Siempre ganamos los juegos con un...", answer: "sixseven", row: 0, column: 14, rowStep: 1, columnStep: 0 },
+        { id: "quesepsi", clue: "Nos respondemos las fotos con un...", answer: "quesepsi", row: 3, column: 1, rowStep: 0, columnStep: 1 },
+        { id: "pibbles", clue: "Nos encantan los...", answer: "pibbles", row: 1, column: 0, rowStep: 1, columnStep: 0 },
+        { id: "papita", clue: "Tenemos el apodo de...", answer: "papita", row: 12, column: 1, rowStep: 0, columnStep: 1 },
+        { id: "guapillo", clue: "¿Cuál fue el primer apodo que me diste?", answer: "guapillo", row: 7, column: 2, rowStep: 1, columnStep: 1 },
+        { id: "stranger-things", clue: "Nuestra serie favorita es...", answer: "strangerthings", row: 0, column: 0, rowStep: 0, columnStep: 1 },
+        { id: "elparque", clue: "Nuestra primera cita fue en...", answer: "elparque", row: 6, column: 10, rowStep: 1, columnStep: 0 },
+        { id: "nada", clue: "Te amo más que a...", answer: "nada ni a nadie", row: 2, column: 12, rowStep: 1, columnStep: 0 }
+      ];
       // REGALOS: usa rutas relativas desde esta carpeta, por ejemplo "regalos/dia-01.jpg".
       // Extensiones comunes: imagen .jpg/.png/.webp, audio .mp3/.wav/.ogg, video .mp4/.webm.
       // Puedes usar varios medios por regalo. Para enlaces extra usa actionLabel y actionUrl.
@@ -2284,7 +2310,7 @@
         // REGALO DÍA 15
         15: { type: "quiz", title: "preguntas sobre sebas · día 15", text: "te hice un par de preguntas sobre mi a ver cuanto me conoses realmente preciosa aunque soy un poco basico se me hizo divertido,si contestas bien la mayoria te doy una sorpesaaa,suertee te amooooo ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 16
-        16: { type: "ticket", title: "Sorpresa · día 16", text: "Este es el contenido de ejemplo del día 16. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        16: { type: "wordsearch", title: "Sopa de letras · día 16", text: "Encuentra las ocho palabras escondidash amor es como en el cruzigrama,tiene que ver con nosotros son muy faciles pero si no sabes yo te doy las palabras que yienes q encontrar,te amo muchisimooooooo suerte chiquita emoshaaa 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 17
         17: { type: "date", title: "Sorpresa · día 17", text: "Este es el contenido de ejemplo del día 17. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 18
@@ -2462,6 +2488,7 @@
         modal.hidden = true;
         modal.classList.remove("gift-opened");
         modal.classList.remove("crossword-open");
+        modal.classList.remove("wordsearch-open");
         modal.classList.remove("sebas-letter-open");
         photoBoothRevealState = null;
         document.body.style.overflow = "";
@@ -2690,6 +2717,157 @@
         }
 
         modalBody.append(clues);
+      }
+
+      function renderWordSearch() {
+        const size = 15;
+        const letters = Array.from({ length: size }, () => Array(size).fill(""));
+        for (const word of DAY16_WORDS) {
+          const answer = normalizeCrosswordAnswer(word.answer);
+          for (let index = 0; index < answer.length; index += 1) {
+            const row = word.row + word.rowStep * index;
+            const column = word.column + word.columnStep * index;
+            letters[row][column] = answer[index];
+          }
+        }
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let row = 0; row < size; row += 1) {
+          for (let column = 0; column < size; column += 1) {
+            if (!letters[row][column]) letters[row][column] = alphabet[Math.floor(Math.random() * alphabet.length)];
+          }
+        }
+
+        const instructions = document.createElement("p");
+        instructions.className = "wordsearch-instructions";
+        instructions.textContent = "Encuentra la respuesta de cada pregunta. Toca la primera y la última letra de cada palabra; pueden ir en horizontal, vertical o diagonal, y algunas al revés. Las respuestas compuestas aparecen sin espacios.";
+
+        const progress = document.createElement("p");
+        progress.className = "wordsearch-progress";
+        progress.setAttribute("aria-live", "polite");
+
+        const gridWrap = document.createElement("div");
+        gridWrap.className = "wordsearch-grid-wrap";
+        const grid = document.createElement("div");
+        grid.className = "wordsearch-grid";
+        grid.setAttribute("role", "group");
+        grid.setAttribute("aria-label", "Cuadrícula de la sopa de letras");
+        grid.style.setProperty("--wordsearch-cell-size", "clamp(16px, 4vw, 25px)");
+
+        const cells = new Map();
+        for (let row = 0; row < size; row += 1) {
+          for (let column = 0; column < size; column += 1) {
+            const key = `${row}-${column}`;
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "wordsearch-cell";
+            cell.textContent = letters[row][column];
+            cell.dataset.row = String(row);
+            cell.dataset.column = String(column);
+            cell.setAttribute("aria-label", `Fila ${row + 1}, columna ${column + 1}, letra ${letters[row][column]}`);
+            grid.append(cell);
+            cells.set(key, cell);
+          }
+        }
+        gridWrap.append(grid);
+
+        const clueList = document.createElement("ol");
+        clueList.className = "wordsearch-clues";
+        const clueItems = new Map();
+        for (const word of DAY16_WORDS) {
+          const item = document.createElement("li");
+          item.className = "wordsearch-question";
+          const clue = document.createElement("span");
+          clue.textContent = word.clue;
+          const status = document.createElement("span");
+          status.className = "wordsearch-status";
+          status.setAttribute("aria-live", "polite");
+          item.append(clue, status);
+          clueList.append(item);
+          clueItems.set(word.id, { item, status });
+        }
+
+        const feedback = document.createElement("p");
+        feedback.className = "wordsearch-feedback";
+        feedback.setAttribute("role", "status");
+        feedback.setAttribute("aria-live", "polite");
+        feedback.textContent = "Toca la primera letra de una respuesta para empezar.";
+
+        const complete = document.createElement("p");
+        complete.className = "wordsearch-complete";
+        complete.setAttribute("role", "status");
+        complete.textContent = "¡Encontraste las ocho palabras! 💚";
+        complete.hidden = true;
+
+        const foundWords = new Set();
+        let selectedStart = null;
+        function clearSelection() {
+          grid.querySelectorAll(".wordsearch-cell.is-selected").forEach(cell => cell.classList.remove("is-selected"));
+          selectedStart = null;
+        }
+        function updateProgress() {
+          progress.textContent = `Palabras encontradas: ${foundWords.size} de ${DAY16_WORDS.length}`;
+          complete.hidden = foundWords.size !== DAY16_WORDS.length;
+        }
+        function selectCell(row, column) {
+          const key = `${row}-${column}`;
+          const cell = cells.get(key);
+          if (!selectedStart) {
+            selectedStart = { row, column };
+            cell.classList.add("is-selected");
+            feedback.textContent = "Ahora toca la última letra de esa palabra.";
+            return;
+          }
+
+          const rowDifference = row - selectedStart.row;
+          const columnDifference = column - selectedStart.column;
+          const distance = Math.max(Math.abs(rowDifference), Math.abs(columnDifference));
+          if (distance === 0) {
+            clearSelection();
+            feedback.textContent = "Selección cancelada. Toca la primera letra de una respuesta.";
+            return;
+          }
+          if (rowDifference !== 0 && columnDifference !== 0 && Math.abs(rowDifference) !== Math.abs(columnDifference)) {
+            clearSelection();
+            feedback.textContent = "Elige letras en una misma fila, columna o diagonal.";
+            return;
+          }
+
+          const rowStep = Math.sign(rowDifference);
+          const columnStep = Math.sign(columnDifference);
+          const selectedKeys = [];
+          let selectedAnswer = "";
+          for (let index = 0; index <= distance; index += 1) {
+            const selectedRow = selectedStart.row + rowStep * index;
+            const selectedColumn = selectedStart.column + columnStep * index;
+            selectedKeys.push(`${selectedRow}-${selectedColumn}`);
+            selectedAnswer += letters[selectedRow][selectedColumn];
+          }
+          const reversedAnswer = selectedAnswer.split("").reverse().join("");
+          const foundWord = DAY16_WORDS.find(word => {
+            if (foundWords.has(word.id)) return false;
+            const answer = normalizeCrosswordAnswer(word.answer);
+            return answer === selectedAnswer || answer === reversedAnswer;
+          });
+          clearSelection();
+          if (!foundWord) {
+            feedback.textContent = "Esa línea no corresponde a una respuesta. ¡Prueba otra!";
+            return;
+          }
+
+          foundWords.add(foundWord.id);
+          selectedKeys.forEach(selectedKey => cells.get(selectedKey).classList.add("is-found"));
+          const clueItem = clueItems.get(foundWord.id);
+          clueItem.item.classList.add("is-found");
+          clueItem.status.textContent = "Encontrada ✓";
+          feedback.textContent = `¡Encontraste la respuesta de: ${foundWord.clue}`;
+          updateProgress();
+        }
+
+        for (const cell of cells.values()) {
+          cell.addEventListener("click", () => selectCell(Number(cell.dataset.row), Number(cell.dataset.column)));
+        }
+        updateProgress();
+        modalBody.append(instructions, progress, gridWrap, feedback, clueList, complete);
       }
 
       function createTicketArtwork(prize, isLarge = false) {
@@ -3139,6 +3317,7 @@
         recentlyOpenedTimer = window.setTimeout(() => { recentlyOpenedDay = null; }, 900);
         modal.classList.remove("sebas-letter-open");
         modal.classList.toggle("crossword-open", day === 6);
+        modal.classList.toggle("wordsearch-open", day === 16);
         document.getElementById("modal-kicker").textContent = day === 24 ? "24 de diciembre · con todo mi amor" : `Día ${day} · una sorpresa para mi amor`;
         document.getElementById("modal-title").textContent = gift.title.trim() || (day === 24 ? "Para ti corazón" : "Un detalle de amor");
         modalBody.replaceChildren();
@@ -3197,6 +3376,7 @@
         if (day === 11) renderPhotoAlbum();
         if (day === 13) renderDay13Book();
         if (day === 15) renderDay15Quiz();
+        if (day === 16) renderWordSearch();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
