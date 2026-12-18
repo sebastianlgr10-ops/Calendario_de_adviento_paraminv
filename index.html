@@ -3330,18 +3330,16 @@
           modal.scrollTop = 0;
         }
 
-        if (day !== 18) {
-          if (gift.text.trim()) {
-            const text = document.createElement("div");
-            text.className = "modal-content";
-            text.textContent = gift.text;
-            modalBody.append(text);
-          } else {
-            const text = document.createElement("p");
-            text.className = "modal-content";
-            text.textContent = "Esta cajita todavía guarda su secreto 😏😘";
-            modalBody.append(text);
-          }
+        if (gift.text.trim()) {
+          const text = document.createElement("div");
+          text.className = "modal-content";
+          text.textContent = gift.text;
+          modalBody.append(text);
+        } else if (day !== 18) {
+          const text = document.createElement("p");
+          text.className = "modal-content";
+          text.textContent = "Esta cajita todavía guarda su secreto 😏😘";
+          modalBody.append(text);
         }
 
         const imageUrl = safeMediaUrl(gift.imageUrl.trim() || (gift.type === "photo" ? gift.mediaUrl.trim() : ""));
