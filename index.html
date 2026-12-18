@@ -767,6 +767,8 @@
     .photo-album-count { color: #705454; font-size: .88rem; font-weight: 800; text-align: center; }
     .photo-album-controls .utility-button { margin: 0; }
     .photo-album-empty { color: #705454; line-height: 1.5; }
+    .day18-photo-list { display: grid; width: min(100%, 560px); gap: 18px; margin: 18px auto 0; padding: 0; list-style: none; }
+    .day18-photo-list img { display: block; width: 100%; height: auto; max-height: 75vh; border-radius: 14px; background: #f6eadb; box-shadow: 0 8px 20px #63373a1c; object-fit: contain; }
     .day13-book { width: min(100%, 440px); margin: 20px auto 0; }
     .day13-book-sheet { box-sizing: border-box; min-height: 450px; padding: clamp(22px, 5vw, 34px); border: 1px solid #e7d2b2; border-radius: 8px 18px 18px 8px; background: linear-gradient(90deg, #ecdfca 0 10px, #fffdf7 10px); box-shadow: 0 12px 26px #63373a24; animation: day13-book-page-in .35s ease both; }
     .day13-book-cover, .day13-book-back { display: grid; align-content: center; justify-items: center; gap: 18px; border: 8px double #f1d59b; background: linear-gradient(145deg, #71323e, #b34e60); color: #fff9ed; text-align: center; }
@@ -2246,6 +2248,8 @@
         { image: "mi todo.jpeg", text: "Gracias por todos estos recuerdos corazon de melon,te amo demasiadoooooooo 🥹💕" }
 
       ];
+      // Fotos en orden vertical para la sorpresa del día 18; no se muestran textos ni pies de foto.
+      const DAY18_PHOTOS = ["yo1.jpeg", "yo2.jpeg", "yo3.jpeg", "yo4.jpeg", "yo5.jpeg", "yo6.jpeg", "yo7.jpeg", "yo8.jpeg"];
       // Reemplaza cada texto vacío con una razón. Cada fila es una página con 10 razones.
       const DAY13_BOOK_COVER_TITLE = "100 razones por las que te amo, Jenni";
       const DAY13_BOOK_PAGES = [
@@ -2275,7 +2279,7 @@
         { prompt: "¿Qué fue lo primero que noté de ti?", options: ["Tus ojos", "Tu sonrisa", "Tu cabello"], answer: "Tu sonrisa" }
       ];
       const DAY15_QUIZ_PASSING_SCORE = Math.floor(DAY15_QUIZ_QUESTIONS.length / 2) + 1;
-      const DAY15_QUIZ_REWARD = "¡Ganaste! Te espera una sorpresa especial preparada con mucho amor 💚";
+      const DAY15_QUIZ_REWARD = "¡Ganaste! Te espera una sorpresa especial preparada con mucho amor 💕";
       const PRELOADED_GIFTS = {
         // REGALO DÍA 1
         1: { type: "photo", title: "Nuestra primera foto juntos · día 1", text: "Holaaa corazon de melon,espero que cuando leaas esto sea primero de diciembre por que la verdad enpece esto un poco tarde pero queria hacerte algo lindo para esta navidad,cada dia puedes entrar a esta pagina para desbloquear una nueva sorpresa en el calendario,la verdad no es mucho pero lo hago con amor,la sorpresa de este dia es recordar la primera foto que tubimos juntos ❤️,al final se abrira la cabaña de abajo donde te escribi una pequeña cartita y donde tu me podras escribir una a mi pidiendo un deso,un regalo que quieras o simplemente la cartita para esta navidad corazon,💕", imageUrl: "primerafotojuntos.jpeg", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
@@ -2314,7 +2318,7 @@
         // REGALO DÍA 17
         17: { type: "date", title: "Sorpresa · día 17", text: "Holiiiii preciosa hermosa ,como sabes ayer fui al cine,pero tambiente compre un pequeño regalo,esa es la sorpresa de hoy pero tendras que esperar hasta el domingo,ya falta poquito jejejej to te desesperes, espero que te guste mucho,te amoooooo muaaaamuaaaaa 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 18
-        18: { type: "real", title: "Sorpresa · día 18", text: "Este es el contenido de ejemplo del día 18. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        18: { type: "photo-list", title: "Fotos · día 18", text: "Holiiiii mi amorcitoooo,me tome estas fotos para ti hace unos dias,en realidad todas las fotos q me tomo son para ti JAJAJAJ pero lo quise meter en una sorpresa ya que las fui acumulando,espero te gustan que sorpresa tan caquita JAJAJAJ te amo presiosaaa muaaamuaaaa 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 19
         19: { type: "text", title: "Sorpresa  · día 19", text: "Este es el contenido de ejemplo del día 19. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 20
@@ -3326,16 +3330,18 @@
           modal.scrollTop = 0;
         }
 
-        if (gift.text.trim()) {
-          const text = document.createElement("div");
-          text.className = "modal-content";
-          text.textContent = gift.text;
-          modalBody.append(text);
-        } else {
-          const text = document.createElement("p");
-          text.className = "modal-content";
-          text.textContent = "Esta cajita todavía guarda su secreto 😏😘";
-          modalBody.append(text);
+        if (day !== 18) {
+          if (gift.text.trim()) {
+            const text = document.createElement("div");
+            text.className = "modal-content";
+            text.textContent = gift.text;
+            modalBody.append(text);
+          } else {
+            const text = document.createElement("p");
+            text.className = "modal-content";
+            text.textContent = "Esta cajita todavía guarda su secreto 😏😘";
+            modalBody.append(text);
+          }
         }
 
         const imageUrl = safeMediaUrl(gift.imageUrl.trim() || (gift.type === "photo" ? gift.mediaUrl.trim() : ""));
@@ -3377,6 +3383,7 @@
         if (day === 13) renderDay13Book();
         if (day === 15) renderDay15Quiz();
         if (day === 16) renderWordSearch();
+        if (day === 18) renderDay18PhotoList();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
@@ -3550,6 +3557,23 @@
         album.append(frame, controls);
         modalBody.append(album);
         showPage();
+      }
+
+      function renderDay18PhotoList() {
+        const list = document.createElement("ul");
+        list.className = "day18-photo-list";
+        list.setAttribute("aria-label", "Lista de fotos de la sorpresa del día 18");
+        DAY18_PHOTOS.forEach((path, index) => {
+          const item = document.createElement("li");
+          const image = document.createElement("img");
+          image.src = safeMediaUrl(path);
+          image.alt = `Foto ${index + 1}`;
+          image.loading = "lazy";
+          image.decoding = "async";
+          item.append(image);
+          list.append(item);
+        });
+        modalBody.append(list);
       }
 
       function renderDay13Book() {
