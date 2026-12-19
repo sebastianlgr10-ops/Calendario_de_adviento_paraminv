@@ -769,6 +769,14 @@
     .photo-album-empty { color: #705454; line-height: 1.5; }
     .day18-photo-list { display: grid; width: min(100%, 560px); gap: 18px; margin: 18px auto 0; padding: 0; list-style: none; }
     .day18-photo-list img { display: block; width: 100%; height: auto; max-height: 75vh; border-radius: 14px; background: #f6eadb; box-shadow: 0 8px 20px #63373a1c; object-fit: contain; }
+    .modal.day19-open .modal-card { width: min(900px, 100%); }
+    .day19-scene { width: 100%; margin: 18px auto 0; }
+    .day19-photo-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #392e29; border-radius: 14px; background: #090b10; box-shadow: 0 12px 30px #16101455; }
+    .day19-photo-frame canvas { display: block; width: 100%; height: 100%; }
+    .day19-controls { display: grid; justify-items: center; gap: 8px; margin-top: 14px; }
+    .day19-controls .utility-button { margin: 0; }
+    .day19-status { min-height: 1.4em; margin: 0; color: #705454; font-size: .88rem; line-height: 1.5; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { .day19-photo-frame { scroll-behavior: auto; } }
     .day13-book { width: min(100%, 440px); margin: 20px auto 0; }
     .day13-book-sheet { box-sizing: border-box; min-height: 450px; padding: clamp(22px, 5vw, 34px); border: 1px solid #e7d2b2; border-radius: 8px 18px 18px 8px; background: linear-gradient(90deg, #ecdfca 0 10px, #fffdf7 10px); box-shadow: 0 12px 26px #63373a24; animation: day13-book-page-in .35s ease both; }
     .day13-book-cover, .day13-book-back { display: grid; align-content: center; justify-items: center; gap: 18px; border: 8px double #f1d59b; background: linear-gradient(145deg, #71323e, #b34e60); color: #fff9ed; text-align: center; }
@@ -2250,6 +2258,21 @@
       ];
       // Fotos en orden vertical para la sorpresa del día 18; no se muestran textos ni pies de foto.
       const DAY18_PHOTOS = ["yo1.jpeg", "yo2.jpeg", "yo3.jpeg", "yo4.jpeg", "yo5.jpeg", "yo6.jpeg", "yo7.jpeg", "yo8.jpeg"];
+      // Escribe aquí el mensaje que se revelará encendiendo las letras del abecedario en lucesS.png.
+      const DAY19_SECRET_MESSAGE = "te amo Jenni";
+      const DAY19_LIGHT_COLORS = ["255, 202, 92", "255, 95, 115", "103, 205, 255", "103, 222, 143", "196, 128, 255", "255, 242, 190"];
+      const DAY19_FLICKER_INTERVAL_MS = 140;
+      const DAY19_FLICKER_FRAME_COUNT = 40;
+      const DAY19_LETTER_HOLD_MS = 2000;
+      const DAY19_WORD_PAUSE_MS = 1100;
+      const DAY19_REPEAT_FLASH_MS = 260;
+      const DAY19_LETTER_FADE_STEPS = 4;
+      const DAY19_LETTER_FADE_STEP_MS = 70;
+      const DAY19_LIGHT_ROWS = [
+        { letters: "ABCDEFGH", y: 0.16, xStart: 0.30, xEnd: 0.68 },
+        { letters: "IJKLMNOPQ", y: 0.315, xStart: 0.23, xEnd: 0.72 },
+        { letters: "RSTUVWXYZ", y: 0.47, xStart: 0.30, xEnd: 0.73 }
+      ];
       // Reemplaza cada texto vacío con una razón. Cada fila es una página con 10 razones.
       const DAY13_BOOK_COVER_TITLE = "100 razones por las que te amo, Jenni";
       const DAY13_BOOK_PAGES = [
@@ -2320,7 +2343,7 @@
         // REGALO DÍA 18
         18: { type: "photo-list", title: "Fotos · día 18", text: "Holiiiii mi amorcitoooo,me tome estas fotos para ti hace unos dias,en realidad todas las fotos q me tomo son para ti JAJAJAJ pero lo quise meter en una sorpresa ya que las fui acumulando,espero te gustan que sorpresa tan caquita JAJAJAJ te amo presiosaaa muaaamuaaaa 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 19
-        19: { type: "text", title: "Sorpresa  · día 19", text: "Este es el contenido de ejemplo del día 19. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        19: { type: "night-lights", title: "stranger things · día 19", text:"Holaaa mi amor,te quise haver una sorpresa con tu serie favorita espero te guste,la frase es corta para que no dure tanto las luces,me quedo medio mal el acomo pero espero te guste,te amoooooo 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 20
         20: { type: "photo", title: "Sorpresa · día 20", text: "Este es el contenido de ejemplo del día 20. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 21
@@ -2357,6 +2380,7 @@
       let openModalTimer = 0;
       let midnightRefreshTimer = 0;
       let photoBoothRevealState = null;
+      let day19EffectCleanup = null;
       let ticketGameState = null;
       let ticketGameStateYear = null;
       modalCard.addEventListener("scroll", updatePhotoBoothReveal, { passive: true });
@@ -2485,6 +2509,7 @@
       }
 
       function closeModal() {
+        stopDay19Effect();
         if (openModalTimer) {
           window.clearTimeout(openModalTimer);
           openModalTimer = 0;
@@ -2493,6 +2518,7 @@
         modal.classList.remove("gift-opened");
         modal.classList.remove("crossword-open");
         modal.classList.remove("wordsearch-open");
+        modal.classList.remove("day19-open");
         modal.classList.remove("sebas-letter-open");
         photoBoothRevealState = null;
         document.body.style.overflow = "";
@@ -2543,6 +2569,13 @@
         if (url.protocol === "file:" && url.pathname.startsWith(projectDirectory.pathname)) return url.href;
         console.warn("Usa una ruta relativa dentro de la carpeta del proyecto para este archivo multimedia.", value);
         return "";
+      }
+
+      function stopDay19Effect() {
+        if (day19EffectCleanup) {
+          day19EffectCleanup();
+          day19EffectCleanup = null;
+        }
       }
 
       function normalizeCrosswordAnswer(value) {
@@ -2799,7 +2832,7 @@
         const complete = document.createElement("p");
         complete.className = "wordsearch-complete";
         complete.setAttribute("role", "status");
-        complete.textContent = "¡Encontraste las ocho palabras! 💚";
+        complete.textContent = "¡Encontraste las ocho palabras! ";
         complete.hidden = true;
 
         const foundWords = new Set();
@@ -3304,6 +3337,7 @@
 
       function openGift(day) {
         if (day > maxAvailable) return;
+        stopDay19Effect();
         const gift = gifts[day];
         photoBoothRevealState = null;
         if (openModalTimer) window.clearTimeout(openModalTimer);
@@ -3322,6 +3356,7 @@
         modal.classList.remove("sebas-letter-open");
         modal.classList.toggle("crossword-open", day === 6);
         modal.classList.toggle("wordsearch-open", day === 16);
+        modal.classList.toggle("day19-open", day === 19);
         document.getElementById("modal-kicker").textContent = day === 24 ? "24 de diciembre · con todo mi amor" : `Día ${day} · una sorpresa para mi amor`;
         document.getElementById("modal-title").textContent = gift.title.trim() || (day === 24 ? "Para ti corazón" : "Un detalle de amor");
         modalBody.replaceChildren();
@@ -3382,6 +3417,7 @@
         if (day === 15) renderDay15Quiz();
         if (day === 16) renderWordSearch();
         if (day === 18) renderDay18PhotoList();
+        if (day === 19) renderDay19Message();
 
         if (day === 4) {
           const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
@@ -3572,6 +3608,243 @@
           list.append(item);
         });
         modalBody.append(list);
+      }
+
+      function renderDay19Message() {
+        const scene = document.createElement("section");
+        scene.className = "day19-scene";
+        scene.setAttribute("aria-label", "Mensaje secreto en las luces del abecedario");
+        const frame = document.createElement("div");
+        frame.className = "day19-photo-frame";
+        const canvas = document.createElement("canvas");
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "La foto del abecedario con sus luces apagadas");
+        frame.append(canvas);
+
+        const controls = document.createElement("div");
+        controls.className = "day19-controls";
+        const revealButton = document.createElement("button");
+        revealButton.type = "button";
+        revealButton.className = "utility-button primary";
+        revealButton.textContent = "Revelar el mensaje secreto";
+        revealButton.disabled = true;
+        const status = document.createElement("p");
+        status.className = "day19-status";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        status.textContent = "Las luces están buscando el mensaje...";
+        controls.append(revealButton, status);
+        scene.append(frame, controls);
+        modalBody.append(scene);
+
+        const context = canvas.getContext("2d");
+        if (!context) {
+          status.textContent = "No se pudo preparar la animación de las luces.";
+          console.error("No se pudo crear el contexto de dibujo para la sorpresa del día 19.");
+          return;
+        }
+
+        const backgroundCanvas = document.createElement("canvas");
+        const backgroundContext = backgroundCanvas.getContext("2d");
+        if (!backgroundContext) {
+          status.textContent = "No se pudo preparar la foto de las luces.";
+          console.error("No se pudo crear el contexto de dibujo de fondo para la sorpresa del día 19.");
+          return;
+        }
+
+        const image = new Image();
+        image.alt = "";
+        let animationTimer = 0;
+        let messageTimer = 0;
+        let stopped = false;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const cleanup = () => {
+          stopped = true;
+          if (animationTimer) window.clearInterval(animationTimer);
+          if (messageTimer) window.clearTimeout(messageTimer);
+        };
+        day19EffectCleanup = cleanup;
+
+        const bulbs = new Map();
+        DAY19_LIGHT_ROWS.forEach(row => {
+          Array.from(row.letters).forEach((letter, index) => {
+            const fraction = row.letters.length === 1 ? 0 : index / (row.letters.length - 1);
+            bulbs.set(letter, {
+              x: row.xStart + (row.xEnd - row.xStart) * fraction,
+              y: row.y
+            });
+          });
+        });
+        const dimmedBulbs = [...bulbs.values()];
+        DAY19_LIGHT_ROWS.forEach(row => {
+          dimmedBulbs.push({ x: Math.max(0, row.xStart - 0.06), y: row.y });
+          dimmedBulbs.push({ x: Math.min(1, row.xEnd + 0.06), y: row.y });
+        });
+
+        function paintBulb(position, color, strength) {
+          const x = canvas.width * position.x;
+          const y = canvas.height * position.y;
+          const radius = canvas.width * 0.026;
+          const glow = context.createRadialGradient(x, y, 1, x, y, radius);
+          glow.addColorStop(0, `rgba(${color}, ${strength})`);
+          glow.addColorStop(0.25, `rgba(${color}, ${strength * 0.42})`);
+          glow.addColorStop(1, `rgba(${color}, 0)`);
+          context.fillStyle = glow;
+          context.beginPath();
+          context.arc(x, y, radius, 0, Math.PI * 2);
+          context.fill();
+          context.beginPath();
+          context.arc(x, y, Math.max(4, canvas.width * 0.0045), 0, Math.PI * 2);
+          context.fillStyle = `rgba(${color}, ${Math.min(1, strength + 0.2)})`;
+          context.fill();
+        }
+
+        function dimBulb(position) {
+          const x = canvas.width * position.x;
+          const y = canvas.height * position.y;
+          const radius = canvas.width * 0.018;
+          const shade = context.createRadialGradient(x, y, 0, x, y, radius);
+          shade.addColorStop(0, "rgba(5, 7, 12, 0.84)");
+          shade.addColorStop(0.45, "rgba(5, 7, 12, 0.4)");
+          shade.addColorStop(1, "rgba(5, 7, 12, 0)");
+          context.fillStyle = shade;
+          context.beginPath();
+          context.arc(x, y, radius, 0, Math.PI * 2);
+          context.fill();
+        }
+
+        function prepareBackground() {
+          backgroundCanvas.width = canvas.width;
+          backgroundCanvas.height = canvas.height;
+          backgroundContext.save();
+          backgroundContext.translate(0, backgroundCanvas.height);
+          backgroundContext.rotate(-Math.PI / 2);
+          backgroundContext.filter = "grayscale(1)";
+          backgroundContext.drawImage(image, 0, 0);
+          backgroundContext.restore();
+          backgroundContext.filter = "none";
+          backgroundContext.fillStyle = "rgba(5, 7, 12, 0.58)";
+          backgroundContext.fillRect(0, 0, backgroundCanvas.width, backgroundCanvas.height);
+        }
+
+        function drawScene(litLetters = new Map(), flicker = false) {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          context.drawImage(backgroundCanvas, 0, 0);
+          dimmedBulbs.forEach(dimBulb);
+
+          if (flicker) {
+            for (const [letter, position] of bulbs) {
+              if (Math.random() < 0.52) {
+                const color = DAY19_LIGHT_COLORS[Math.floor(Math.random() * DAY19_LIGHT_COLORS.length)];
+                paintBulb(position, color, 0.9 + Math.random() * 0.1);
+              }
+            }
+            return;
+          }
+
+          litLetters.forEach((strength, letter) => {
+            const position = bulbs.get(letter);
+            if (position) {
+              const colorIndex = letter.charCodeAt(0) % DAY19_LIGHT_COLORS.length;
+              paintBulb(position, DAY19_LIGHT_COLORS[colorIndex], strength);
+            }
+          });
+        }
+
+        image.addEventListener("load", () => {
+          if (stopped) return;
+          canvas.width = image.naturalHeight;
+          canvas.height = image.naturalWidth;
+          prepareBackground();
+          drawScene();
+          if (reducedMotion) {
+            revealButton.disabled = false;
+            status.textContent = "Puedes revelar el mensaje cuando quieras.";
+            return;
+          }
+          let flickerFrames = 0;
+          animationTimer = window.setInterval(() => {
+            if (stopped) return;
+            flickerFrames += 1;
+            if (flickerFrames >= DAY19_FLICKER_FRAME_COUNT) {
+              window.clearInterval(animationTimer);
+              animationTimer = 0;
+              drawScene();
+              revealButton.disabled = false;
+              status.textContent = "Las luces se calmaron. Ya puedes revelar el mensaje.";
+              return;
+            }
+            drawScene(new Set(), true);
+          }, DAY19_FLICKER_INTERVAL_MS);
+        }, { once: true });
+
+        image.addEventListener("error", () => {
+          status.textContent = "No se pudo cargar lucesS.png. Revisa que la foto esté en la carpeta de la página.";
+          revealButton.disabled = true;
+          console.error("No se pudo cargar la foto lucesS.png de la sorpresa del día 19.");
+        }, { once: true });
+        image.src = safeMediaUrl("lucesS.png");
+
+        revealButton.addEventListener("click", () => {
+          if (revealButton.disabled || stopped) return;
+          const normalizedMessage = DAY19_SECRET_MESSAGE.toLocaleUpperCase("es")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+          const sequence = Array.from(normalizedMessage).filter(character => /[A-Z ]/.test(character));
+          if (!sequence.some(character => /[A-Z]/.test(character))) {
+            status.textContent = "Escribe tu mensaje en DAY19_SECRET_MESSAGE, en el código de la página.";
+            return;
+          }
+
+          revealButton.disabled = true;
+          let index = 0;
+          const fadeLetter = (character, step) => {
+            if (stopped) return;
+            if (reducedMotion) {
+              drawScene();
+              messageTimer = window.setTimeout(revealNextLetter, 0);
+              return;
+            }
+            if (step > DAY19_LETTER_FADE_STEPS) {
+              drawScene();
+              messageTimer = window.setTimeout(revealNextLetter, 0);
+              return;
+            }
+            const strength = 1 - step / DAY19_LETTER_FADE_STEPS;
+            drawScene(new Map([[character, strength]]));
+            messageTimer = window.setTimeout(
+              () => fadeLetter(character, step + 1),
+              DAY19_LETTER_FADE_STEP_MS
+            );
+          };
+          const revealNextLetter = () => {
+            if (stopped) return;
+            if (index >= sequence.length) {
+              revealButton.disabled = false;
+              status.textContent = "El mensaje terminó. Puedes volver a revelar las letras. ";
+              return;
+            }
+            const character = sequence[index];
+            const isRepeatedLetter = character !== " " && sequence[index - 1] === character;
+            index += 1;
+            if (character === " ") {
+              status.textContent = "Pausa entre palabras...";
+              messageTimer = window.setTimeout(revealNextLetter, reducedMotion ? 0 : DAY19_WORD_PAUSE_MS);
+              return;
+            }
+            drawScene(new Map([[character, 1]]));
+            status.textContent = isRepeatedLetter
+              ? `La letra ${character} se enciende otra vez...`
+              : `Encendiendo la letra ${character}...`;
+            const holdDuration = reducedMotion
+              ? 0
+              : isRepeatedLetter
+                ? DAY19_REPEAT_FLASH_MS
+                : DAY19_LETTER_HOLD_MS;
+            messageTimer = window.setTimeout(() => fadeLetter(character, 1), holdDuration);
+          };
+          revealNextLetter();
+        });
       }
 
       function renderDay13Book() {
