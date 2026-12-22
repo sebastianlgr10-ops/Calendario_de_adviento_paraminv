@@ -767,8 +767,8 @@
     .photo-album-count { color: #705454; font-size: .88rem; font-weight: 800; text-align: center; }
     .photo-album-controls .utility-button { margin: 0; }
     .photo-album-empty { color: #705454; line-height: 1.5; }
-    .day18-photo-list { display: grid; width: min(100%, 560px); gap: 18px; margin: 18px auto 0; padding: 0; list-style: none; }
-    .day18-photo-list img { display: block; width: 100%; height: auto; max-height: 75vh; border-radius: 14px; background: #f6eadb; box-shadow: 0 8px 20px #63373a1c; object-fit: contain; }
+    .photo-list { display: grid; width: min(100%, 560px); gap: 18px; margin: 18px auto 0; padding: 0; list-style: none; }
+    .photo-list img { display: block; width: 100%; height: auto; max-height: 75vh; border-radius: 14px; background: #f6eadb; box-shadow: 0 8px 20px #63373a1c; object-fit: contain; }
     .modal.day19-open .modal-card { width: min(900px, 100%); }
     .day19-scene { width: 100%; margin: 18px auto 0; }
     .day19-photo-frame { position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 9; border: 1px solid #392e29; border-radius: 14px; background: #090b10; box-shadow: 0 12px 30px #16101455; }
@@ -2258,6 +2258,7 @@
       ];
       // Fotos en orden vertical para la sorpresa del día 18; no se muestran textos ni pies de foto.
       const DAY18_PHOTOS = ["yo1.jpeg", "yo2.jpeg", "yo3.jpeg", "yo4.jpeg", "yo5.jpeg", "yo6.jpeg", "yo7.jpeg", "yo8.jpeg"];
+      const DAY22_PHOTOS = ["ca1.jpeg", "ca2.jpeg", "ca3.jpeg", "ca4.jpeg", "ca5.jpeg"];
       // Escribe aquí el mensaje que se revelará encendiendo las letras del abecedario en lucesS.png.
       const DAY19_SECRET_MESSAGE = "te amo Jenni";
       const DAY19_LIGHT_COLORS = ["255, 202, 92", "255, 95, 115", "103, 205, 255", "103, 222, 143", "196, 128, 255", "255, 242, 190"];
@@ -2345,11 +2346,11 @@
         // REGALO DÍA 19
         19: { type: "night-lights", title: "stranger things · día 19", text:"Holaaa mi amor,te quise haver una sorpresa con tu serie favorita espero te guste,la frase es corta para que no dure tanto las luces,me quedo medio mal el acomo pero espero te guste,te amoooooo 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 20
-        20: { type: "photo", title: "Sorpresa · día 20", text: "hoy es nuestra cita chiquita,ya quiero verete te estraño muchisimo,esa seria toda la spr´presa de hoy jejeje,te amo pechochaaaa ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        20: { type: "photo", title: "Sorpresa · día 20", text: "hoy es nuestra cita chiquita,ya quiero verete te estraño muchisimo,esa seria toda la sorpresa de hoy jejeje,te amo pechochaaaa ❤️", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 21
         21: { type: "audio", title: "Sorpresa · día 21", text: "Holiiiiiii mi amor, perdóname hoy es domingo el día de nuestra cita en el q te escribo esto y no tengo una sorpresa preparada para este día 21, mañana si te pondr una sorpresa corazón pero espero que ayer te la hayas pasado increíble al igual q yo ,ya te extrañaba demasiado y no sabeslo feliz q me hiciste ,te amo Jenni te amo demasiado 🥺💗", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 22
-        22: { type: "ticket", title: "Sorpresa · día 22", text: "Este es el contenido de ejemplo del día 22. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
+        22: { type: "ticket", title: "Sorpresa · día 22", text: "Holiii chiquita presiosaaaaa,me acabo de salir de bañar para tomarme la foto y que vieras como me queda la playera q me regalaste de verdad muchas gracias mme encanto esta muy comodaaaa, tus regalos siempre son los mejores mi amor 😚💕", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 23
         23: { type: "date", title: "Sorpresa · día 23", text: "Este es el contenido de ejemplo del día 23. Puedes cambiarlo desde el código.", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 24: conserva type "letter" para la tarjeta independiente del día 24.
@@ -3417,6 +3418,7 @@
         if (day === 15) renderDay15Quiz();
         if (day === 16) renderWordSearch();
         if (day === 18) renderDay18PhotoList();
+        if (day === 22) renderDay22PhotoList();
         if (day === 19) renderDay19Message();
 
         if (day === 4) {
@@ -3593,11 +3595,11 @@
         showPage();
       }
 
-      function renderDay18PhotoList() {
+      function renderPhotoList(photos, day) {
         const list = document.createElement("ul");
-        list.className = "day18-photo-list";
-        list.setAttribute("aria-label", "Lista de fotos de la sorpresa del día 18");
-        DAY18_PHOTOS.forEach((path, index) => {
+        list.className = "photo-list";
+        list.setAttribute("aria-label", `Lista de fotos de la sorpresa del día ${day}`);
+        photos.forEach((path, index) => {
           const item = document.createElement("li");
           const image = document.createElement("img");
           image.src = safeMediaUrl(path);
@@ -3608,6 +3610,14 @@
           list.append(item);
         });
         modalBody.append(list);
+      }
+
+      function renderDay18PhotoList() {
+        renderPhotoList(DAY18_PHOTOS, 18);
+      }
+
+      function renderDay22PhotoList() {
+        renderPhotoList(DAY22_PHOTOS, 22);
       }
 
       function renderDay19Message() {
