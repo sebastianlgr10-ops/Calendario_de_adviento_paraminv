@@ -2354,7 +2354,7 @@
         // REGALO DÍA 23
         23: { type: "date", title: "Sorpresa · día 23", text: "holiiii beitaaaa,la sorpresa del dia de hoy es un mapa de como fue el cielo de estrellas el dia en el que empesamos a ser novios del 23 de septiembre del 2025 a las 1:30 de la tarde que fue en el recreo jeje cuando te lo pedi,no fue de la mejor manera ni como me hubiese gustado pediretelo,pero juntos hemos mejorado y ahora se como demostrarte mi verdadero amor cada dia corazon y eso me hace muy feliz y se y espero que a ti tambien corazon,el cilo estaba lleno de estrellas pero entre todas ellas tu fuiste eres y siempre seras la mashh hermosaaaa 😚💕", imageUrl: "estrellas.png", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" },
         // REGALO DÍA 24: conserva type "letter" para la tarjeta independiente del día 24.
-        24: { type: "letter", title: "Sorpresa navideña · día 24", text: "¡Feliz Navidad, mi amor! Gracias por hacer cada día tan especial. Te amo muchísimo y espero que disfrutes esta sorpresa. ❤️🎄", imageUrl: "", audioUrl: "", videoUrl: "", actionLabel: "", actionUrl: "" }
+        24: { type: "letter", title: "Sorpresa navideña · día 24", text: "¡Feliz Navidad, mi amor! Gracias por hacer cada día de esta espera tan especial,asi termina mi regalito de mi para ti ,de verdad espero que te haya gustado mucho a mi mellena de felicidad saber que sii,y pues es poquito para ser el ultimo dia pero al final lo que importa es que a ti te haya gustado,has de cuenta que el pibble soy yo amor tu papitaaa muy contento,te hice un pequeño audio para que no todo fuera texto y quiero dedicarte esa cansion etre navideña y de amor por que siento que habla mucho de mi y de como quiero vivir la navidad junto a ti,espero te guste,te amo muchisimoo corazon,feliz navidad y adelantado feliz año nuevoooooo te amooooo mutititiimooooo 😚💕________________________________________________ PD:perdona se me escucha muy feita mi voz 😔", imageUrl: "pibble1.jpg", audioUrl: "audio2.ogg", videoUrl: "", actionLabel: "", actionUrl: "",spotifyUrl:"https://open.spotify.com/intl-es/track/4p0kEgpnSoZR3r1HXeCp9E?si=4504a658e8ec4c7e" }
       };
       const defaultGifts = Object.fromEntries(Array.from({ length: 24 }, (_, index) => {
         const day = index + 1;
@@ -3421,18 +3421,16 @@
         if (day === 22) renderDay22PhotoList();
         if (day === 19) renderDay19Message();
 
-        if (day === 4) {
-          const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
-          if (spotifyUrl) {
-            const player = document.createElement("iframe");
-            player.className = "spotify-player";
-            player.src = spotifyUrl;
-            player.title = "Reproductor de Spotify";
-            player.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-            player.loading = "lazy";
-            player.referrerPolicy = "strict-origin-when-cross-origin";
-            modalBody.append(player);
-          }
+        const spotifyUrl = safeSpotifyEmbedUrl(gift.spotifyUrl);
+        if (spotifyUrl) {
+          const player = document.createElement("iframe");
+          player.className = "spotify-player";
+          player.src = spotifyUrl;
+          player.title = "Reproductor de Spotify";
+          player.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+          player.loading = "lazy";
+          player.referrerPolicy = "strict-origin-when-cross-origin";
+          modalBody.append(player);
         }
 
         const actionUrl = safeExternalUrl(gift.actionUrl.trim());
